@@ -45,22 +45,20 @@ header{position:sticky;top:0;background:white;border-bottom:1px solid var(--line
 nav{display:flex;flex-direction:column;gap:3px}
 .nav-link{position:relative;justify-content:flex-start;border-radius:9px;padding:0 15px;gap:13px;height:43px;flex:none;color:#484e61;font-weight:500;font-size:15px;white-space:nowrap}
 .nav-link .icon{width:19px;height:19px;color:#70778a}
-.nav-link small,.browsing .nav-heading,#expandSteps{display:none}
+.nav-link small,#expandSteps{display:none}
 .nav-link:hover,.tools #clear:hover{background:var(--bg);color:var(--ink)}
 .nav-link.active{color:#393bd7;background:#edeeff;font-weight:650}
 .nav-link.active .icon{color:inherit}
 .nav-link[data-cat=all]{order:1;margin-top:27px}
 .nav-link[data-cat=all]:before{content:'';position:absolute;top:-15px;left:12px;right:12px;height:1px;background:var(--line)}
-.browsing [data-cat=all]{order:-1;margin:0}
-.browsing [data-cat=all]:before{display:none}
 .layout,footer{margin-left:var(--side);padding-inline:var(--g)}
 main,.footer-inner{max-width:var(--max);margin:auto;min-width:0}
 main{padding:34px 0 32px}
 .results-head{gap:16px;margin-bottom:23px}
 h1{font-size:clamp(29px,2.25vw,36px);font-weight:710;letter-spacing:-.04em;line-height:1.3}
 #count{color:var(--faint);font-variant-numeric:tabular-nums}
-#count:empty,#refView:empty{display:none}
-#compare,#explore,#refView{margin-left:auto}
+#count:empty{display:none}
+#compare,#explore{margin-left:auto}
 #compare,#explore{min-height:36px;border-radius:9px;padding:0 12px;background:white;border:1px solid #dfe2ea;color:#484d60;font-size:13px;font-weight:550}
 #compare .icon,#explore .icon{width:16px}
 #compare .icon:last-child{width:14px}
@@ -69,7 +67,7 @@ h1{font-size:clamp(29px,2.25vw,36px);font-weight:710;letter-spacing:-.04em;line-
 #choices button{justify-content:flex-start;gap:10px;padding-block:14px;font-size:14px;text-align:left;color:var(--sub)}
 #choices strong{margin-left:auto;color:var(--ink);font-weight:600;text-align:right}
 #choices button+button:not(:nth-child(2)){border-top:1px solid var(--line)}
-#choices button:hover strong,#choices button:hover,#moreTips:hover,.open-skill:hover,.link-list a:hover,.peek:hover,.related:hover{color:var(--blue)}
+#choices button:hover strong,#choices button:hover,#moreTips:hover,.open-skill:hover,.link-list a:hover,.related:hover{color:var(--blue)}
 /* Feature and prompts */
 #lead,#promptSection{min-width:0;border-radius:var(--radius)}
 #lead{position:relative;overflow:hidden;background:linear-gradient(116deg,#141731 4%,#222364 63%,#35399a);color:#fff}
@@ -130,12 +128,11 @@ article p{font-size:14px;line-height:1.72;color:var(--sub);overflow-wrap:anywher
 .card-actions button,.card-actions a{font-weight:550;white-space:nowrap}
 .card-actions .icon{width:16px;height:16px}
 .use-tip,.copy-skill,.copy-pack,.copy-tip{color:var(--blue);height:35px;border-radius:8px;gap:6px}
-.peek,.link-list a,.related{color:var(--sub);min-height:34px}
+.link-list a,.related{color:var(--sub);min-height:34px}
 .related{color:var(--faint);width:28px}
 #content .related .icon{width:18px;height:18px}
-#content article:not(.reference-card) .link-list a{display:none}
+#content article .link-list a{display:none}
 #content :is(.copy-skill,.copy-pack):hover,.preview:hover,#compare:hover,#explore:hover{color:#2425b0}
-#content .reference-card .link-list a:first-child{color:var(--blue)}
 .add-basket{position:relative;display:grid;place-items:center;width:34px;height:34px;border:1px solid #dfe3eb;border-radius:50%;color:#555d6e;flex:none}
 .add-basket:before,.add-basket:after{content:'';position:absolute;width:14px;height:1.7px;border-radius:3px;background:currentColor}
 .add-basket:after{transform:rotate(90deg);transition:transform .18s}
@@ -146,8 +143,6 @@ article p{font-size:14px;line-height:1.72;color:var(--sub);overflow-wrap:anywher
 #content .card-top{padding-right:40px}
 #content .add-basket{position:absolute;right:18px;top:22px}
 #content .card-actions{margin-top:auto;justify-content:space-between}
-#content .reference-card .card-top{padding:0}
-#content .reference-card .link-list{margin-right:auto}
 main.list #content{display:block;background:white;border-radius:var(--radius);border:1px solid var(--line)}
 main.list #content article{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-items:center;gap:4px 17px;border-radius:0;border:none;background:transparent;padding:20px 24px}
 main.list #content article:first-child{border-radius:var(--radius) var(--radius) 0 0}
@@ -161,9 +156,6 @@ main.list #content .trigger-badge{grid-area:1/2/3/3;min-width:86px}
 main.list #content .card-actions{grid-area:1/3/3/4;margin:0;justify-content:flex-end;gap:10px}
 main.list #content .add-basket{position:relative;inset:auto;grid-area:1/4/3/5}
 main.list #content article>p{grid-area:2/1;margin-left:58px;max-width:70ch}
-main.list #content .reference-card .card-actions{grid-area:1/2/3/5}
-main.list #content .reference-card .link-list{flex-direction:column;align-items:flex-end;gap:0}
-main.list #content .reference-card .link-list a+a{display:none}
 .footer-inner{color:var(--faint);padding:12px 0 28px;font-size:12px}
 /* Secondary surfaces */
 #basketFab{position:fixed;z-index:16;left:18px;bottom:20px;width:calc(var(--side) - 36px);height:50px;border-radius:12px;justify-content:flex-start;gap:10px;padding-inline:14px;background:#242638;color:white;box-shadow:0 0 0 14px white;font-weight:550}
@@ -220,8 +212,8 @@ body:has(dialog[open]){overflow:hidden}
 .tip-note,.readmore{font-size:13px;color:var(--sub);margin-top:10px}
 .readmore{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--blue)}
 #connections>h3{border-top:1px solid var(--line);margin-top:18px;padding:18px 0 6px;font-size:15px}
-#suggestions button{width:100%;justify-content:flex-start;text-align:left;gap:12px;padding-block:10px}
-#suggestions button:hover strong{color:var(--blue)}
+#suggestions :is(button,a){width:100%;justify-content:flex-start;text-align:left;gap:12px;padding-block:10px}
+#suggestions :is(button,a):hover strong{color:var(--blue)}
 #suggestions small{flex:0 0 61px;font-size:12px;color:var(--faint)}
 #suggestions span{display:block;color:var(--sub);font-size:13px}
 #suggestions .icon{margin-left:auto;color:var(--faint)}
@@ -259,7 +251,6 @@ main.list #content .identity h3{line-height:1.4}
  .nav-heading{margin-top:14px}
  .nav-link{height:38px}
  .nav-link[data-cat=all]{margin-top:21px}
- .browsing .nav-link[data-cat=all]{margin:0}
 }
 @media(max-width:1270px){
  :root{--g:30px;--side:214px;--bar:66px}
@@ -301,8 +292,6 @@ main.list #content .identity h3{line-height:1.4}
  .skill-head h2{font-size:19px}
  #content .trigger-badge{font-size:11px;min-width:76px}
  main.list #content .trigger-badge{min-width:76px}
- #content .reference-card .link-list a{font-size:12px}
- #content .reference-card .peek{font-size:12px}
 }
 @media(max-width:980px){
  :root{--side:0px;--bar:62px}
@@ -351,7 +340,6 @@ main.list #content .identity h3{line-height:1.4}
  .mark{width:36px;height:36px;border-radius:10px}
  main.list #content .identity{padding-left:48px}
  main.list #content article>p{margin-left:48px}
- .peek{display:none}
 }
 @media(max-width:720px){
  :root{--bar:59px;--g:16px;--radius:14px}
@@ -378,12 +366,9 @@ main.list #content .identity h3{line-height:1.4}
  main.list #content .add-basket{grid-area:1/2}
  main.list #content .trigger-badge{grid-area:3/1;min-width:0;margin:0;font-size:12px}
  main.list #content .card-actions{grid-area:3/1/4/3;justify-self:end}
- main.list #content .reference-card .card-actions{grid-area:3/1/4/3;justify-self:stretch;justify-content:space-between}
- main.list #content .reference-card .identity{grid-column:1/-1}
- main.list #content .reference-card .link-list{align-items:flex-start}
  main.list #content article>p{grid-column:1/-1;margin:0;font-size:14px}
  #content .identity h3{font-size:16px}
- #content :is(.copy-skill,.copy-pack),#content .reference-card .link-list a{font-size:13px}
+ #content :is(.copy-skill,.copy-pack){font-size:13px}
  .use-tip{min-height:36px}
  .basket-head,.basket-foot{padding:16px}
  .basket-actions button{padding-inline:6px}
@@ -464,7 +449,6 @@ main.list #content .identity h3{line-height:1.4}
 #content .trigger-badge{font-size:12px}
 #suggestions span{white-space:normal}
 #lead .mark{flex-shrink:0}
-#content .reference-card .peek{flex:none}
 #lead .add-basket{background:#1a1e5bba}
 @media(min-width:981px){
  .searching .layout:before{display:none}
@@ -540,14 +524,14 @@ main.list #content .identity h3{line-height:1.4}
 /* Keep actions and summaries legible when the column narrows. */
 #lead article>p.summary{text-wrap:pretty}
 @media(min-width:1101px){
- #content .resource-card:not(.reference-card) .related span{display:inline;font-size:13px}
- #content .resource-card:not(.reference-card) .related{gap:0;width:auto;margin-left:5px;min-width:48px}
- #content .resource-card:not(.reference-card) .related .icon{width:13px}
+ #content .resource-card .related span{display:inline;font-size:13px}
+ #content .resource-card .related{gap:0;width:auto;margin-left:5px;min-width:48px}
+ #content .resource-card .related .icon{width:13px}
 }
 @media(max-width:720px){
- #content .resource-card:not(.reference-card) .related span{display:inline;font-size:13px}
- #content .resource-card:not(.reference-card) .related{width:auto;margin-left:9px;gap:1px;min-width:42px}
- #content .resource-card:not(.reference-card) .related .icon{width:14px}
+ #content .resource-card .related span{display:inline;font-size:13px}
+ #content .resource-card .related{width:auto;margin-left:9px;gap:1px;min-width:42px}
+ #content .resource-card .related .icon{width:14px}
  #content .trigger-badge{font-size:11px}
  #lead article[data-key="58"] .summary{max-width:67%}
  #lead .add-basket{background:#222665}
@@ -749,6 +733,47 @@ main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;alig
  .pack-head h3 small{display:block;margin:0}
 }
 @media(max-width:385px){.extra-tools{display:none}}
+/* A browsable index: one destination and one focus stop per resource. */
+.browsing .layout:before{display:none}
+.browsing .layout,.browsing footer{margin:auto;max-width:1300px}
+.browsing .results-head{margin-bottom:30px}
+#referenceLibrary{display:grid;gap:28px}
+.site-group h2{margin-bottom:13px;font-size:19px;letter-spacing:-.015em}
+.site-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.site-grid article{min-width:0}
+.site-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;height:100%;min-height:100px;padding:18px 19px;border:1px solid var(--line);border-radius:15px;background:#fff;transition:border-color .16s,background-color .16s}
+.site-link .mark{width:42px;height:42px}
+.site-link h3{font-size:16px;font-weight:650;line-height:1.45;letter-spacing:-.015em}
+.site-link p{margin-top:4px;font-size:13px;line-height:1.55;color:var(--sub);text-wrap:pretty}
+.site-link>.icon{color:#82899b;width:17px;height:17px;transition:transform .16s}
+.site-link:hover,.site-link:focus-visible{border-color:#b7bcff;background:#fdfdff;color:var(--blue)}
+.site-link:is(:hover,:focus-visible)>.icon{color:var(--blue);transform:translate(2px,-2px)}
+@media(min-width:981px){
+ .browsing.has-picks .layout,.browsing.has-picks footer{padding-inline:max(var(--g),78px)}
+ .browsing #basketFab{width:48px;height:48px;justify-content:center;box-shadow:0 4px 18px #12142622}
+ .browsing #basketFab .icon:last-child,.browsing .basket-label{display:none}
+ .browsing #basketCount:not(:empty){position:absolute;right:-4px;top:-4px}
+}
+@media(max-width:1170px){
+ .site-link{padding:16px 14px;gap:10px}
+ .site-link .mark{width:37px;height:37px}
+ .site-link h3{font-size:15px}
+}
+@media(max-width:1020px){
+ .site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .site-link{min-height:92px}
+}
+@media(max-width:700px){
+ .site-grid{display:block;background:white;border:1px solid var(--line);border-radius:15px}
+ .site-grid article:not([hidden])~article:not([hidden]){border-top:1px solid var(--line)}
+ .site-link{min-height:79px;gap:12px;padding:14px;border:0;border-radius:14px}
+ .site-link .mark{width:38px;height:38px}
+ .site-link h3{font-size:16px}
+ .site-link p{margin-top:2px}
+ .site-group h2{font-size:17px;margin-bottom:10px}
+ #referenceLibrary{gap:22px}
+ .browsing .results-head{margin-bottom:20px}
+}
 </style></head>
 <body id="top" class="modern">
 
@@ -762,7 +787,7 @@ main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;alig
 <h3>按工作步骤找资源</h3><p>每个步骤优先展示 GitHub 仓库星数最高的资源（统计于 <time id="starsDate"></time>）。共用仓库的技能按仓库星数计算，同分优先单项 Skill，再按步骤原有顺序选择。点「怎么选」比较不同场景。点提示词标题预览正文，点右侧复制。按 / 搜索整个目录，按 Esc 返回。</p>
 <h3>使用资源</h3><p>复制后粘贴到 Codex，让它检查环境、安装或配置资源并验证。登录和授权可能需要你操作。点卡片查看详情与来源。合集卡片复制全部技能，打开后可逐条复制。标有「需主动调用」的技能请在请求中写出名称。</p>
 <h3>收集与安装</h3><p>点 ＋ 加入技能篮，点 − 移出。选择会保存在当前浏览器。可复制资源清单或整篮的 Codex 指令。安装前请核对项目要求和权限，加入技能篮不会自动安装。</p>
-<h3>灵感与参考</h3><p>浏览案例、模板、设计规范和工具网站。电脑端可点「小窗预览」打开独立窗口。手机点站点链接打开。</p></aside>
+<h3>灵感与参考</h3><p>按网页与交互、影像与三维、创作工具浏览。点击卡片，在新标签页打开对应网站。</p></aside>
 <div class="wrap layout">
 <aside class="sidebar"><h2>设计过程</h2><nav id="steps" aria-label="设计过程">
 <button class="nav-link" data-cat="group-4" data-lib="work" data-step="brief" data-tips="33 32" data-order="59 60 22 16 24 25 23" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg><span>需求梳理</span><small></small></button>
@@ -777,14 +802,9 @@ main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;alig
 <button class="nav-link" data-cat="qa" data-lib="work" data-step="review" data-tips="figma-check responsive 31 36 35" data-order="29 45 61 14 64 65" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg><span>测试验收</span><small></small></button>
 <button class="nav-link" data-cat="group-5" data-lib="work" data-step="dev" data-tips="34 35 37 38 42 44 36" data-order="46 23 66 62 63 64 65 61" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg><span>开发协作</span><small></small></button>
 <button class="nav-link" data-cat="all" data-lib="" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>全部资源</span><small></small></button>
-<button class="nav-link" data-cat="group-7" data-lib="references" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><span>网站案例</span><small></small></button>
-<button class="nav-link" data-cat="effects" data-lib="references" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z"/></svg><span>交互动效</span><small></small></button>
-<button class="nav-link" data-cat="inspo" data-lib="references" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg><span>插画风格</span><small></small></button>
-<button class="nav-link" data-cat="world" data-lib="references" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>三维场景</span><small></small></button>
-<button class="nav-link" data-cat="spec" data-lib="references" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z"/><path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7"/><path d="M7 17h.01"/><path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8"/></svg><span>设计规范</span><small></small></button>
-<button class="nav-link" data-cat="group-8" data-lib="references" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg><span>创作工具</span><small></small></button></nav><button id="expandSteps" aria-label="展开全部分类" aria-expanded="false" aria-controls="steps"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></aside>
+</nav><button id="expandSteps" aria-label="展开全部分类" aria-expanded="false" aria-controls="steps"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></aside>
 <main class="list">
-<div class="results-head"><h1 id="heading">界面设计</h1><span id="count" role="status"></span><button id="compare" aria-controls="choices" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/></svg>怎么选<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button id="explore" hidden aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>随便逛逛</button><div id="refView"></div></div>
+<div class="results-head"><h1 id="heading">界面设计</h1><span id="count" role="status"></span><button id="compare" aria-controls="choices" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/></svg>怎么选<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button id="explore" hidden aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>随便逛逛</button></div>
 <section id="choices" hidden aria-label="按场景选择工具"></section>
 <section id="highlights"><div id="lead" hidden><canvas id="orbit" width="820" height="640" aria-hidden="true"></canvas></div><section id="promptSection" aria-labelledby="promptTitle">
 <div class="prompt-head"><h2 id="promptTitle">提示词 <small></small></h2>
@@ -792,6 +812,26 @@ main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;alig
 </section></section>
 <div class="skill-head"><h2><span id="listHeading">Skill 与工具</span><small></small></h2>
 <label class="mode-box"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></svg><select class="modes" aria-label="按资源类型或触发方式筛选"><option data-trigger-filter="all" value="all">全部类型</option><option data-trigger-filter="skill" value="skill">仅看 Skill</option><option data-trigger-filter="pack" value="pack">Skill 合集</option><option data-trigger-filter="manual" value="manual">需主动调用</option><option data-trigger-filter="collection" value="collection">其他工具</option><option data-trigger-filter="workflow" value="workflow">工作流</option></select><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label><div class="view" role="group" aria-label="显示方式"><button id="grid" aria-label="网格视图" aria-pressed="false" title="网格视图"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></button><button id="list" aria-label="列表视图" aria-pressed="true" title="列表视图"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg></button></div></div>
+<div id="referenceLibrary" hidden>
+<section class="site-group" aria-labelledby="sites-web"><h2 id="sites-web">网页与交互</h2><div class="site-grid">
+<article data-library="references" data-kind="灵感与参考" data-key="top" data-group="web" data-tags="网页设计 灵感 官网 品牌 案例 设计灵感库 Topinspo design inspiration" class="reference-card"><a class="site-link" href="https://topinspo.design/" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true" style="background:#f1eaff;color:#6b46c1"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1"/></svg></span><div><h3>Topinspo</h3><p>浏览网页、品牌和插画案例</p></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
+<article data-library="references" data-kind="灵感与参考" data-key="framer" data-group="web" data-tags="落地页 有动效 官网 模板 网站模板" class="reference-card"><a class="site-link" href="https://www.framer.com/marketplace/templates/" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true" style="background:#f1f5fc;color:#0e86ff"><svg fill="currentColor" viewBox="0 0 40 40"><path d="M11 4h18v9z" fill="#2bcbff"/><path d="M11 13h18v9h-9l-9-1z"/><path d="M11 22h9v10z" fill="#164cfc"/></svg></span><div><h3>Framer Marketplace</h3><p>挑选网站模板，预览完整页面</p></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
+<article data-library="references" data-kind="灵感与参考" data-key="design" data-group="web" data-tags="设计系统 设计规范 样式 配色 设计还原 设计规范样本 DESIGN.md GitHub" class="reference-card"><a class="site-link" href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true" style="background:#edf3ff;color:#2859c8"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10h10M7 14h7"/></svg></span><div><h3>Awesome DESIGN.md</h3><p>参考配色、字体和组件规范</p></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
+<article data-library="references" data-kind="灵感与参考" data-key="bencho" data-group="web" data-tags="微交互 动效 动画 案例 微交互案例" class="reference-card"><a class="site-link" href="https://bencho.dev/finds" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true" style="background:#141824;color:#fff"><svg fill="currentColor" viewBox="0 0 40 40"><path d="M10 8h13c9 0 9 10 3 11 8 1 7 13-2 13H10l5-9h8q3-2 0-3H11l4-8h7q3-2 0-2H10z"/></svg></span><div><h3>Bencho Finds</h3><p>看按钮反馈和卡片切换的细节</p></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
+<article data-library="references" data-kind="灵感与参考" data-key="codrops" data-group="web" data-tags="网页动效 动画 教程 网页动效教程" class="reference-card"><a class="site-link" href="https://tympanus.net/codrops/" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true" style="background:#ff5942;color:#fff"><svg fill="currentColor" viewBox="0 0 40 40"><path fill-rule="evenodd" d="M20 5C17 11 9 18 9 24a11 11 0 1 0 22 0c0-6-8-13-11-19Zm-6 19c0 8 11 8 12 0-2 4-10 4-12-2Z"/></svg></span><div><h3>Codrops</h3><p>拆解网页动效，查看教程与代码</p></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
+<article data-library="references" data-kind="灵感与参考" data-key="react" data-group="web" data-tags="组件库 动效 动画 React 动效组件" class="reference-card"><a class="site-link" href="https://reactbits.dev/" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true" style="background:#19202c;color:#56cdf6"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5"/></svg></span><div><h3>React Bits</h3><p>在线调试 React 动效并复制代码</p></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
+</div></section>
+<section class="site-group" aria-labelledby="sites-visual"><h2 id="sites-visual">影像与三维</h2><div class="site-grid">
+<article data-library="references" data-kind="灵感与参考" data-key="atlas" data-group="visual" data-tags="插画 风格 视频 画风 视频风格图鉴 Hailey" class="reference-card"><a class="site-link" href="https://lhlgithub.github.io/frame-atlas/" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true" style="background:#e8efff;color:#2256ca"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1"/></svg></span><div><h3>Frame Atlas 画风志</h3><p>按画风找参考图和视频提示词</p></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
+<article data-library="references" data-kind="灵感与参考" data-key="astra" data-group="visual" data-tags="3D 游戏 YC 三维 案例 案例网站 YC Labs Astra" class="reference-card"><a class="site-link" href="https://astra-games.ycombinator.com/" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true" style="background:#e7f7ef;color:#2256ca"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M7 12h4M9 10v4M16 11h.01M18 14h.01"/></svg></span><div><h3>Astra Games</h3><p>案例网站 · 体验游戏和三维世界</p></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
+<article data-library="references" data-kind="灵感与参考" data-key="gaku" data-group="visual" data-tags="3D 建模 材质 示例 可下载的场景文件 Gaku Tada CC BY-SA Blender 4.0" class="reference-card"><a class="site-link" href="https://www.blender.org/download/demo-files/#:~:text=Gaku" target="_blank" rel="noopener noreferrer" title="Gaku Tada · CC BY-SA"><span class="mark" aria-hidden="true" style="background:#fff1df;color:#2256ca"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5v8l-8 5-8-5V8z"/><path d="m4 8 8 5 8-5M12 13v8"/></svg></span><div><h3>Blender 4.0 – Gaku</h3><p>搜索 Gaku，下载场景研究灯光与材质</p></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
+</div></section>
+<section class="site-group" aria-labelledby="sites-tools"><h2 id="sites-tools">创作工具</h2><div class="site-grid">
+<article data-library="references" data-kind="灵感与参考" data-key="montage" data-group="tools" data-tags="视频 剪辑 视频制作工具" class="reference-card"><a class="site-link" href="https://openmontage.video/" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true" style="background:#1f2030;color:#7de8c3"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg></span><div><h3>OpenMontage</h3><p>分析视频节奏，生成脚本和剪辑</p></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
+<article data-library="references" data-kind="灵感与参考" data-key="popost" data-group="tools" data-tags="轮播图 图文 社媒 社媒图文工具" class="reference-card"><a class="site-link" href="https://popost.ai/" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true" style="background:#edf3ff;color:#2859c8"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10h10M7 14h7"/></svg></span><div><h3>Popost</h3><p>把参考帖改编成社媒图文和短片</p></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
+<article data-library="references" data-kind="灵感与参考" data-key="coco" data-group="tools" data-tags="技能商店 找技能 OpenClaw 技能目录" class="reference-card"><a class="site-link" href="https://hub.cocoloop.cn/" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true" style="background:#f9e4f1;color:#b43583"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8"/></svg></span><div><h3>CocoLoop 技能商店</h3><p>按任务查找 OpenClaw 技能</p></div><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>
+</div></section>
+</div>
 <div id="content" class="card-grid">
 <article data-kind="Skill" data-key="4" data-summary="给出产品和受众，快速搭出可预览的首页。" data-library="agent" data-group="group-1" data-related="11 page-layout framer" data-tags="网站 官网 首页 落地页 品牌页 排版 搭网站 新建网页" data-use="请使用 hallmark。根据我提供的产品介绍和目标用户，设计一个可预览的首页。先确定首屏信息、主行动和内容顺序，再给出适配手机的布局。缺少的图片和数据请标注。" data-reason="新项目要先搭出第一版页面" class="resource-card" data-basket-id="item-4" data-trigger="auto" data-search="Hallmark hallmark https://github.com/Nutlope/hallmark" data-skill="hallmark"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#fff1cf;color:#f28b14"><svg fill="currentColor" viewBox="0 0 40 40"><rect x="18.45" y="5" width="3.1" height="11" rx=".8" transform="rotate(0 20 20)"/><rect x="18.45" y="5" width="3.1" height="11" rx=".8" transform="rotate(30 20 20)"/><rect x="18.45" y="5" width="3.1" height="11" rx=".8" transform="rotate(60 20 20)"/><rect x="18.45" y="5" width="3.1" height="11" rx=".8" transform="rotate(90 20 20)"/><rect x="18.45" y="5" width="3.1" height="11" rx=".8" transform="rotate(120 20 20)"/><rect x="18.45" y="5" width="3.1" height="11" rx=".8" transform="rotate(150 20 20)"/><rect x="18.45" y="5" width="3.1" height="11" rx=".8" transform="rotate(180 20 20)"/><rect x="18.45" y="5" width="3.1" height="11" rx=".8" transform="rotate(210 20 20)"/><rect x="18.45" y="5" width="3.1" height="11" rx=".8" transform="rotate(240 20 20)"/><rect x="18.45" y="5" width="3.1" height="11" rx=".8" transform="rotate(270 20 20)"/><rect x="18.45" y="5" width="3.1" height="11" rx=".8" transform="rotate(300 20 20)"/><rect x="18.45" y="5" width="3.1" height="11" rx=".8" transform="rotate(330 20 20)"/></svg></span><div class="identity"><h3>从零设计一个新网页</h3><span class="purpose">Hallmark</span></div></div><p>说清网页要介绍什么、给谁看，它会安排首屏图文、字体和配色，做出可预览的页面。改已有页面时要主动调用 Hallmark。</p><div class="card-actions"><div class="link-list"><button class="use-tip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span aria-live="polite">复制</span></button><a href="https://github.com/Nutlope/hallmark#install" target="_blank" rel="noopener noreferrer">安装说明<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button class="add-basket" data-add-basket="item-4" aria-pressed="false"></button></div></article>
 <article data-kind="Skill" data-key="13" data-summary="先试玩动效，再把选中的组件接入现有项目。" data-library="agent" data-group="group-1" data-related="20 31 react" data-tags="组件库 动效 动画 加载效果" data-use="请使用 leibox。给当前页面的图片生成过程加一个等待动画。先检查项目框架，再选择兼容的加载组件，说明等待、成功和失败时分别如何切换。" data-reason="已有项目，想直接用组件" class="resource-card" data-basket-id="item-13" data-trigger="auto" data-search="LeiBox leibox https://github.com/leishifu666/LeiBox https://leibox.pantoria.cn/components" data-skill="leibox"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#e3f6f0;color:#108067"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><div class="identity"><h3>试用并接入交互动效</h3><span class="purpose">LeiBox</span></div></div><p>在组件库里点按、拖动，找到喜欢的效果后复制代码。装上技能后，也可以直接说“给图片生成加一个等待动画”，让助手按项目框架找组件。</p><div class="card-actions"><div class="link-list"><button class="use-tip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span aria-live="polite">复制</span></button><a href="https://github.com/leishifu666/LeiBox#让-ai-自动搜索接入" target="_blank" rel="noopener noreferrer">安装说明<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://leibox.pantoria.cn/components" target="_blank" rel="noopener noreferrer">试玩组件<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button class="add-basket" data-add-basket="item-13" aria-pressed="false"></button></div></article>
@@ -847,18 +887,6 @@ main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;alig
 <article data-kind="提示词" data-key="37" data-library="prompts" data-group="assistant" data-related="66 38 44" data-tags="规则整理 AGENTS.md" class="tip-card" data-search="按 Astra 能力复查 Agent 规则"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#e2f6ef;color:#0a795e"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg></span><div class="identity"><h3>检查助手的项目规则</h3></div></div><p>在项目里发送，找出互相冲突、触发过宽或让助手重复工作的规则。先拿到修改建议，文件保持原样。</p><div class="prompt-text" id="text-37" hidden><div class="tip-body">只读检查本项目适用的 AGENTS.md、技能说明和工作流。找出触发范围过宽、相互冲突或强制重复工作的规则。用具体任务说明影响，列出保留理由、建议修改和验证方式。保留权限、数据安全与业务约束。先提交建议，暂不修改文件。</div><p class="tip-note">优先看项目专属知识和验收标准。对同类审美技能，按任务选择主要技能。</p><div class="readmore"><a href="https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra" target="_blank" rel="noopener noreferrer">OpenAI 的 Astra 提示词与技能建议 ↗</a>　<a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener noreferrer">技能与插件 ↗</a></div></div><div class="card-actions"><button class="copy-tip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span aria-live="polite">复制</span></button><button class="preview" aria-expanded="false" aria-controls="text-37">查看提示词<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
 <article data-kind="提示词" data-key="38" data-library="prompts" data-group="assistant" data-related="46 37 35" data-tags="清理规则 文档整理" class="tip-card" data-search="精简项目文档与技能"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#e2f6ef;color:#0a795e"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg></span><div class="identity"><h3>找出重复的文档和技能</h3></div></div><p>让助手对照项目里实际用到的说明、脚本和技能，列出哪些可以合并、合并后怎么验证和恢复。</p><div class="prompt-text" id="text-38" hidden><div class="tip-body">只盘点项目实际使用的规则、技能和脚本。区分可由测试验证的约束、稳定的项目约定和依赖人工判断的要求。为重复规则给出差异对照、小范围验证办法和回退方案。取得批准后再修改。</div><p class="tip-note">不要单凭文档长度删规则。保留安全边界、用户偏好和业务限制。</p><div class="readmore"><a href="https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra" target="_blank" rel="noopener noreferrer">OpenAI 的 Astra 提示词与技能建议 ↗</a></div></div><div class="card-actions"><button class="copy-tip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span aria-live="polite">复制</span></button><button class="preview" aria-expanded="false" aria-controls="text-38">查看提示词<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
 <article data-kind="命令" data-key="42" data-library="prompts" data-group="assistant" data-related="46 34 37" data-tags="命令 快捷键" class="tip-card" data-search="Codex 桌面端常用命令"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#e2f6ef;color:#0a795e"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg></span><div class="identity"><h3>Codex 桌面端命令速查</h3></div></div><p>想另开分支、压缩对话或评审代码时，展开查找对应命令。在 Codex 输入框里单独输入要用的那一条。</p><div class="prompt-text" id="text-42" hidden><div class="tip-body">/side 临时询问其他问题。/plan 切换计划模式。/fork 从本地对话分支。/compact 压缩当前上下文。/review 发起代码评审。支持持续模式时，/goal 和 /persistent 可启用 Persistent；不支持时，/goal 会启动 Goal 模式。</div><p class="tip-note">在桌面输入框输入 / 查看可用项。取消误发的任务后可尝试按 ↑ 恢复上一条输入。仅复制本卡不会执行命令。</p><div class="readmore"><a href="https://learn.chatgpt.com/docs/reference/slash-commands" target="_blank" rel="noopener noreferrer">桌面端命令 ↗</a>　<a href="https://learn.chatgpt.com/docs/reference/commands" target="_blank" rel="noopener noreferrer">桌面快捷键 ↗</a>　<a href="https://learn.chatgpt.com/docs/reference/troubleshooting" target="_blank" rel="noopener noreferrer">恢复上一条提示 ↗</a></div></div><div class="card-actions"><button class="copy-tip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span aria-live="polite">复制</span></button><button class="preview" aria-expanded="false" aria-controls="text-42">查看命令表<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
-<article data-kind="灵感与参考" data-key="top" data-summary="浏览网页、品牌和插画作品，寻找视觉方向。" data-library="references" data-group="group-7" data-related="11 39 framer" data-tags="网页设计 灵感 官网 品牌 案例" class="resource-card reference-card" data-search="Topinspo design inspiration 网页 品牌 产品 动效 插画 3D 平面设计 https://topinspo.design/"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#f1eaff;color:#6b46c1"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1"/></svg></span><div class="identity"><h3>Topinspo</h3><span class="purpose">设计灵感库</span></div></div><p>从网页、品牌、插画和动态设计里找视觉方向。看到喜欢的风格，还可以切到设计词汇和工具栏目继续探索。</p><div class="card-actions"><div class="link-list"><a href="https://topinspo.design/" target="_blank" rel="noopener noreferrer">浏览设计灵感<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="peek" title="在独立窗口预览网站"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1m3 0h.1"/></svg>小窗预览</button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
-<article data-kind="灵感与参考" data-key="framer" data-summary="按网站类型浏览模板，打开整页预览和价格说明。" data-library="references" data-group="group-7" data-related="4 11 32" data-tags="落地页 有动效 官网 模板" class="resource-card reference-card" data-search="https://www.framer.com/marketplace/templates/"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#f1f5fc;color:#0e86ff"><svg fill="currentColor" viewBox="0 0 40 40"><path d="M11 4h18v9z" fill="#2bcbff"/><path d="M11 13h18v9h-9l-9-1z"/><path d="M11 22h9v10z" fill="#164cfc"/></svg></span><div class="identity"><h3>Framer Marketplace</h3><span class="purpose">网站模板</span></div></div><p>按网站类型挑作品集、品牌站或产品页。进入模板详情看整页预览和价格，选好后在 Framer 里替换成自己的内容。</p><div class="card-actions"><div class="link-list"><a href="https://www.framer.com/marketplace/templates/" target="_blank" rel="noopener noreferrer">挑选 Framer 模板<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="peek" title="在独立窗口预览网站"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1m3 0h.1"/></svg>小窗预览</button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
-<article data-kind="灵感与参考" data-key="bencho" data-summary="查看按钮反馈、卡片切换和微交互案例，找到原作者。" data-library="references" data-group="effects" data-related="20 13 31" data-tags="微交互 动效 动画 案例" class="resource-card reference-card" data-search="https://bencho.dev/finds"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#141824;color:#fff"><svg fill="currentColor" viewBox="0 0 40 40"><path d="M10 8h13c9 0 9 10 3 11 8 1 7 13-2 13H10l5-9h8q3-2 0-3H11l4-8h7q3-2 0-2H10z"/></svg></span><div class="identity"><h3>Bencho Finds</h3><span class="purpose">微交互案例</span></div></div><p>一个按钮按下去该怎么变？这里收集了设计师和开发者做的点击、切换与卡片交互。选中喜欢的效果还能找到原作者。</p><div class="card-actions"><div class="link-list"><a href="https://bencho.dev/finds" target="_blank" rel="noopener noreferrer">看交互案例<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="peek" title="在独立窗口预览网站"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1m3 0h.1"/></svg>小窗预览</button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
-<article data-kind="灵感与参考" data-key="codrops" data-summary="从滚动、切页和图片变形示例进入教程与代码。" data-library="references" data-group="effects" data-related="17 20 31" data-tags="网页动效 动画 教程" class="resource-card reference-card" data-search="https://tympanus.net/codrops/"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#ff5942;color:#fff"><svg fill="currentColor" viewBox="0 0 40 40"><path fill-rule="evenodd" d="M20 5C17 11 9 18 9 24a11 11 0 1 0 22 0c0-6-8-13-11-19Zm-6 19c0 8 11 8 12 0-2 4-10 4-12-2Z"/></svg></span><div class="identity"><h3>Codrops</h3><span class="purpose">网页动效教程</span></div></div><p>先看滚动、切页和图片变形的在线演示，再顺着教程拆解实现方法。部分文章还提供示例代码。</p><div class="card-actions"><div class="link-list"><a href="https://tympanus.net/codrops/" target="_blank" rel="noopener noreferrer">找演示和教程<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="peek" title="在独立窗口预览网站"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1m3 0h.1"/></svg>小窗预览</button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
-<article data-kind="灵感与参考" data-key="react" data-summary="在线调节文字动画、背景和组件参数，再复制代码。" data-library="references" data-group="effects" data-related="13 17 31" data-tags="组件库 动效 动画" class="resource-card reference-card" data-search="https://reactbits.dev/ https://pro.reactbits.dev/docs/installation"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#19202c;color:#56cdf6"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5"/></svg></span><div class="identity"><h3>React Bits</h3><span class="purpose">React 动效组件</span></div></div><p>在浏览器里试文字动画、动态背景和交互组件。调好参数后复制代码，用到自己的 React 页面里。</p><div class="card-actions"><div class="link-list"><a href="https://reactbits.dev/" target="_blank" rel="noopener noreferrer">预览并取代码<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://pro.reactbits.dev/docs/installation" target="_blank" rel="noopener noreferrer">查看 Pro 接入条件<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="peek" title="在独立窗口预览网站"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1m3 0h.1"/></svg>小窗预览</button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
-<article data-kind="灵感与参考" data-key="atlas" data-summary="按画风浏览作品和参考图，获取对应的图像或视频提示词。" data-library="references" data-group="inspo" data-related="21 39 18" data-tags="插画 风格 视频 画风" class="resource-card reference-card" data-search="Frame Atlas 画风志 lhlGitHub · Hailey 浏览 AI 视频画风、参考图和提示词，按媒介或风格搜索。 https://lhlgithub.github.io/frame-atlas/"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#e8efff;color:#2256ca"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1"/></svg></span><div class="identity"><h3>Frame Atlas 画风志</h3><span class="purpose">视频风格图鉴</span></div></div><p>按媒介浏览 Hailey 收集的画风和参考图。找到喜欢的质感后，复制对应的绘画或视频提示词，换成自己的主题试试。</p><div class="card-actions"><div class="link-list"><a href="https://lhlgithub.github.io/frame-atlas/" target="_blank" rel="noopener noreferrer">查画风和提示词<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="peek" title="在独立窗口预览网站"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1m3 0h.1"/></svg>小窗预览</button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
-<article data-kind="灵感与参考" data-key="astra" data-summary="浏览 YC Labs 的游戏和视频案例，查看部分作者的创作提示词。" data-library="references" data-group="world" data-related="19 7 atlas" data-tags="3D 游戏 YC 三维 案例" class="resource-card reference-card" data-search="Astra Games YC Labs 浏览由 Astra 6.3 等 AI 模型创作的游戏、3D 场景和视频，部分案例附有制作提示词。 https://astra-games.ycombinator.com/"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#e7f7ef;color:#2256ca"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M7 12h4M9 10v4M16 11h.01M18 14h.01"/></svg></span><div class="identity"><h3>Astra Games</h3><span class="purpose">案例网站</span></div></div><p>在 YC Labs 的作品库里看用 Astra 制作的游戏、三维世界和视频。打开感兴趣的作品，还能查看部分作者分享的创作提示词。</p><div class="card-actions"><div class="link-list"><a href="https://astra-games.ycombinator.com/" target="_blank" rel="noopener noreferrer">逛游戏和视频案例<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="peek" title="在独立窗口预览网站"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1m3 0h.1"/></svg>小窗预览</button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
-<article data-kind="灵感与参考" data-key="gaku" data-summary="在 Blender 示例页查找 Gaku，拆解绘画质感的灯光与材质。" data-library="references" data-group="world" data-related="53 49 50" data-tags="3D 建模 材质 示例" class="resource-card reference-card" data-search="Blender 4.0 – Gaku Gaku Tada · CC BY-SA Blender 官方示例场景，可研究绘画风格的三维场景与材质。使用时请遵循原文件的署名和相同方式共享许可。 https://www.blender.org/download/demo-files/"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#fff1df;color:#2256ca"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5v8l-8 5-8-5V8z"/><path d="m4 8 8 5 8-5M12 13v8"/></svg></span><div class="identity"><h3>Blender 4.0 – Gaku</h3><span class="purpose">可下载的场景文件</span></div></div><p>想看三维场景怎样做出绘画质感？在 Blender 官方示例页搜索 Gaku，下载文件后拆看材质和灯光。作者 Gaku Tada，许可为 CC BY-SA。</p><div class="card-actions"><div class="link-list"><a href="https://www.blender.org/download/demo-files/" target="_blank" rel="noopener noreferrer">去示例页找 Gaku<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="peek" title="在独立窗口预览网站"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1m3 0h.1"/></svg>小窗预览</button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
-<article data-kind="灵感与参考" data-key="design" data-summary="参考成熟产品的配色、字体和组件规则，编写设计规范。" data-library="references" data-group="spec" data-related="14 45 31" data-tags="设计系统 设计规范 样式 配色 设计还原" class="resource-card reference-card" data-search="Awesome DESIGN.md 浏览基于不同网站整理的设计规范，参考字体、颜色、组件与布局。 https://github.com/VoltAgent/awesome-design-md"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#edf3ff;color:#2859c8"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10h10M7 14h7"/></svg></span><div class="identity"><h3>Awesome DESIGN.md</h3><span class="purpose">设计规范样本</span></div></div><p>挑一个熟悉的网站，读一读它的配色、字体和组件规则是怎么写成 DESIGN.md 的。适合参考着写自己项目的设计说明。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">查看设计规范样本<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="peek" title="在独立窗口预览网站"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1m3 0h.1"/></svg>小窗预览</button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
-<article data-kind="灵感与参考" data-key="montage" data-summary="用参考视频分析节奏，配合自己的素材生成脚本和剪辑。" data-library="references" data-group="group-8" data-related="52 54 43" data-tags="视频 剪辑" class="resource-card reference-card" data-search="https://github.com/OpenMontageInc/OpenMontage https://openmontage.video/"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#1f2030;color:#7de8c3"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg></span><div class="identity"><h3>OpenMontage</h3><span class="purpose">视频制作工具</span></div></div><p>给一段参考视频，研究它的节奏和镜头，再用自己的素材制作脚本、配音和剪辑。官网介绍成片效果，项目文档提供本地运行步骤。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/OpenMontageInc/OpenMontage#quick-start" target="_blank" rel="noopener noreferrer">本地运行指南<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://openmontage.video/" target="_blank" rel="noopener noreferrer">打开产品官网<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="peek" title="在独立窗口预览网站"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1m3 0h.1"/></svg>小窗预览</button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
-<article data-kind="灵感与参考" data-key="popost" data-summary="把参考内容拆成结构，再围绕自己的文案制作轮播图。" data-library="references" data-group="group-8" data-related="27 40 43" data-tags="轮播图 图文 社媒" class="resource-card reference-card" data-search="Popost 研究视频或图文参考，制作可编辑的社媒内容与轮播图。 https://github.com/PopostAI/popost"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#edf3ff;color:#2859c8"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10h10M7 14h7"/></svg></span><div class="identity"><h3>Popost</h3><span class="purpose">社媒图文工具</span></div></div><p>给一条参考帖或视频链接，拆解它的内容结构，换成自己的文案和素材，再编辑成一组可以逐页滑动的轮播图。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/PopostAI/popost#real-examples" target="_blank" rel="noopener noreferrer">查看作品示例<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://github.com/PopostAI/popost#install-once-start-with-a-link-next-time" target="_blank" rel="noopener noreferrer">查看安装步骤<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="peek" title="在独立窗口预览网站"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1m3 0h.1"/></svg>小窗预览</button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
-<article data-kind="灵感与参考" data-key="coco" data-summary="浏览 OpenClaw 技能榜单，按任务寻找第三方工具。" data-library="references" data-group="group-8" data-related="23 44 37" data-tags="技能商店 找技能" class="resource-card reference-card" data-search="https://hub.cocoloop.cn/"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#f9e4f1;color:#b43583"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8"/></svg></span><div class="identity"><h3>CocoLoop 技能商店</h3><span class="purpose">OpenClaw 技能目录</span></div></div><p>按任务搜索第三方技能，或从热门榜找新工具。点进详情查看用途和获取方式，使用其他助手时先确认是否兼容。</p><div class="card-actions"><div class="link-list"><a href="https://hub.cocoloop.cn/" target="_blank" rel="noopener noreferrer">逛技能商店<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div><button class="peek" title="在独立窗口预览网站"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.1m3 0h.1"/></svg>小窗预览</button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
 <article data-kind="提示词" data-key="refine" data-library="prompts" data-group="check" data-related="45 12 31" data-tags="美化 改版 优化界面 页面太丑" class="tip-card" data-search="优化现有界面"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#e2f6ef;color:#0a795e"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg></span><div class="identity"><h3>优化现有界面</h3></div></div><p>发一张截图或一个可访问的页面，附上用户最重要的操作。</p><div class="prompt-text" id="text-refine" hidden><div class="tip-body">先按真实用户的阅读顺序走一遍页面，指出影响主要任务的三个问题。分别说明位置、原因、具体改法和验证方法。保留品牌和现有功能，优先调整信息层级、布局与交互反馈。先给修改建议，暂不改代码。</div></div><div class="card-actions"><button class="copy-tip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span aria-live="polite">复制</span></button><button class="preview" aria-expanded="false" aria-controls="text-refine">查看提示词<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
 <article data-kind="提示词" data-key="palette" data-library="prompts" data-group="check" data-related="14 11 design" data-tags="配色 提取风格 字体 色板" class="tip-card" data-search="从参考图提取视觉规范"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#e2f6ef;color:#0a795e"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg></span><div class="identity"><h3>从参考图提取视觉规范</h3></div></div><p>附上参考图与目标页面，确定可复用的视觉规则。</p><div class="prompt-text" id="text-palette" hidden><div class="tip-body">分析参考图的主色、中性色、字体层级、间距、圆角和图像处理方式，区分观测值与估算值。给出可用于我当前页面的样式表，说明每个值适用于哪个元素。保留原项目品牌资产，不照搬参考图的文案或标志。</div></div><div class="card-actions"><button class="copy-tip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span aria-live="polite">复制</span></button><button class="preview" aria-expanded="false" aria-controls="text-palette">查看提示词<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
 <article data-kind="提示词" data-key="human" data-library="prompts" data-group="check" data-related="12 45 top" data-tags="去AI味 同质化 美化" class="tip-card" data-search="去掉页面的模板感"><div class="card-top"><span class="mark" aria-hidden="true" style="background:#e2f6ef;color:#0a795e"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></svg></span><div class="identity"><h3>去掉页面的模板感</h3></div></div><p>附上页面，说明想保留的品牌特征。</p><div class="prompt-text" id="text-human" hidden><div class="tip-body">找出当前页面中与内容无关的装饰、重复卡片和空泛文案。对每一处说明可以删掉、合并或替换成什么。保留关键信息和交互，用实际内容建立视觉层级，最后对比修改前后的首屏阅读顺序。</div></div><div class="card-actions"><button class="copy-tip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span aria-live="polite">复制</span></button><button class="preview" aria-expanded="false" aria-controls="text-human">查看提示词<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button class="related" aria-haspopup="dialog" title="查看详情与搭配"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
@@ -1307,9 +1335,15 @@ function recommendation(entries){
   return eligible[0]||null;
 }
 const featured='4 45 58 20 11 13 60 27 31 33 39 34 top bencho framer atlas'.split(' ');
-const cards=[...document.querySelectorAll('#content article')].map(card=>{
+const sites=$('#referenceLibrary');
+const cards=[...document.querySelectorAll('#content article,#referenceLibrary article')].map(card=>{
   const {key,kind,library,group,search,tags}=card.dataset;
   const title=(library==='agent'?card.querySelector('.purpose'):card.querySelector('h3')).textContent;
+  if(library==='references'){
+    const link=card.querySelector('a');
+    const keywords=normalize([title,kind,tags,link.href,card.querySelector('p').textContent,card.closest('section').querySelector('h2').textContent].join(' '));
+    return {key,kind,library,group,card,title,keywords,link,rank:100};
+  }
   if(library==='agent'){
     const repo=Array.from(card.querySelectorAll('.link-list a'),a=>a.hostname==='github.com'?a.pathname.split('/').slice(1,3).join('/'):'').find(Boolean);
     if(repo&&githubStars[repo]!=null){
@@ -1398,23 +1432,22 @@ const tipsOf=b=>b?.dataset.tips?.split(' ')||[];
 const orderOf=b=>b?.dataset.order?.split(' ')||[];
 const belongs=(e,b)=>b.dataset.step?orderOf(b).includes(e.key)||tipsOf(b).includes(e.key):e.group===b.dataset.cat;
 let library='work',category='group-1',trigger='all',expanded=false,searchScope='';
-let lastWork='group-1',lastRef='all';
+let lastWork='group-1';
 function fromHash(){
   const [section,filters]=location.hash.slice(1).split('?');
   const params=new URLSearchParams(filters||'');
   const legacy=params.get('cat')||section;
   const step=steps.find(b=>b.dataset.step===(section.split('/')[1]||params.get('task')));
   const old=categories.find(b=>b.dataset.cat===legacy);
-  library=section==='references'||old?.dataset.lib==='references'||params.get('task')==='ideas'?'references':'work';
-  category=library==='references'?(old?.dataset.lib==='references'?legacy:'all'):
+  library=section==='references'||['group-7','effects','inspo','world','spec','group-8'].includes(legacy)||params.get('task')==='ideas'?'references':'work';
+  category=library==='references'?'all':
     step?.dataset.cat||old?.dataset.cat||(['agent','prompts','work/all'].includes(section)?'all':'group-1');
-  if(library==='work')lastWork=category;else lastRef=category;
+  if(library==='work')lastWork=category;
   trigger=library==='work'?modes.find(b=>b.dataset.triggerFilter===params.get('mode'))?.dataset.triggerFilter||'all':'all';
   expanded=section==='prompts';
 }
 function setURL(){
   const params=new URLSearchParams();
-  if(library==='references'&&category!=='all')params.set('cat',category);
   if(trigger!=='all')params.set('mode',trigger);
   const step=steps.find(b=>b.dataset.cat===category);
   const hash='#'+(library==='work'?'work/'+(step?.dataset.step||'all'):'references')+(params.size?'?'+params:'');
@@ -1488,15 +1521,12 @@ function applyLibrary(){
     tab.querySelector('small').hidden=!q;
     tab.querySelector('small').textContent=totals[tab.dataset.target];
   }
-  $('.sidebar h2').textContent=refs?'参考分类':'设计过程';
-  nav.setAttribute('aria-label',refs?'参考分类':'工作步骤');
-  $('.sidebar').hidden=!!q;document.body.classList.toggle('searching',!!q);
+  $('.sidebar').hidden=!!q||refs;document.body.classList.toggle('searching',!!q);
   for(const b of categories){
     const key=b.dataset.cat,selected=key===active;
     b.hidden=key!=='all'&&b.dataset.lib!==scope;
     b.classList.toggle('active',selected);
     b.setAttribute('aria-pressed',selected);
-    if(key==='all')b.querySelector('span').textContent=refs?'全部参考':'全部资源';
     b.querySelector('small').textContent=cards.filter(e=>sectionOf(e)===scope&&(key==='all'||belongs(e,b))).length;
   }
   document.body.classList.toggle('browsing',refs);
@@ -1527,16 +1557,14 @@ function applyLibrary(){
     heading.append(suffix,'工具');
   }
   $('.skill-head small').textContent=filtered.length;
-  const controls=refs?$('#refView'):$('.skill-head');
-  if(view.parentElement!==controls)controls.append(view);
-  view.hidden=!filtered.length;
+  view.hidden=refs||!filtered.length;
   for(const b of modes){
     const mode=b.dataset.triggerFilter;
     b.hidden=b.disabled=mode!=='all'&&(!remaining.some(e=>fitsMode(e,mode))||mode==='skill'&&remaining.every(e=>fitsMode(e,mode)));
   }
   $('.modes').value=q?'all':trigger;
   $('.mode-box').hidden=!!q||modes.filter(o=>!o.hidden).length<3;
-  $('#heading').textContent=q?'搜索结果':categoryName(active);
+  $('#heading').textContent=q?'搜索结果':refs?'灵感与参考':categoryName(active);
   $('#count').textContent=(q||refs)?results.length+' 项':'';
   $('#clear').hidden=!input.value;
   $('#empty').hidden=!!results.length;
@@ -1547,8 +1575,11 @@ function applyLibrary(){
     $('#empty button').onclick=()=>totals[other]?switchScope(other):focusSearch(true);
   }
   for(const e of filtered)e.card.hidden=false;
-  content.hidden=!filtered.length;
-  content.append(...filtered.map(e=>e.card));
+  sites.hidden=!refs||!filtered.length;
+  content.hidden=refs||!filtered.length;
+  if(refs){
+    for(const section of sites.children)section.hidden=!section.querySelector('article:not([hidden])');
+  }else content.append(...filtered.map(e=>e.card));
 }
 function collapseNav(open=false){
   $('.sidebar').classList.toggle('unfold',open);
@@ -1567,7 +1598,7 @@ function refresh(push=true){
 function switchScope(target){
   expanded=false;
   if(input.value.trim()){searchScope=target;refresh(false);return}
-  hideSearch();library=target;category=target==='work'?lastWork:lastRef;trigger='all';refresh();
+  hideSearch();library=target;category=target==='work'?lastWork:'all';trigger='all';refresh();
 }
 function filter(){
   searchScope='';expanded=false;refresh(false);
@@ -1595,7 +1626,7 @@ $('#moreTips').onclick=()=>{
 for(const b of tabs)b.onclick=()=>switchScope(b.dataset.target);
 for(const b of categories)b.onclick=()=>{
   hideSearch();trigger='all';category=b.dataset.cat;expanded=false;
-  if(library==='work')lastWork=category;else lastRef=category;
+  if(library==='work')lastWork=category;
   refresh();
 };
 $('.modes').onchange=()=>{trigger=$('.modes').value;applyLibrary();setURL()};
@@ -1633,12 +1664,6 @@ compare.onclick=()=>{
   choices.hidden=!choices.hidden;
   compare.setAttribute('aria-expanded',!choices.hidden);
 };
-function previewSite(card){
-  const links=card.querySelectorAll('.link-list a');
-  const target=links[card.dataset.key==='montage'?1:0];
-  const w=Math.min(screen.availWidth-32,1080),h=Math.min(screen.availHeight-64,800);
-  window.open(target.href,'_blank','popup,noopener,noreferrer,width='+w+',height='+h+',left='+Math.round((screen.availWidth-w)/2)+',top=32');
-}
 let exploreQueue=[];
 function explore(){
   if(!exploreQueue.length){
@@ -1765,14 +1790,15 @@ function showDetail(key,back=false){
   $('#prevDetail').hidden=path.length===1;
   $('#suggestions').replaceChildren(...entry.card.dataset.related.split(' ').map(id=>{
     const e=records.get(id);
-    const b=document.createElement('button');
+    const b=e.link?e.link.cloneNode(false):document.createElement('button');
+    b.removeAttribute('class');
     const title=document.createElement('strong'),type=document.createElement('small');
     title.textContent=e.title;type.textContent=e.kind;
     const reason=document.createElement('span');
     reason.textContent=e.card.dataset.reason||e.card.querySelector('.purpose')?.textContent||e.card.querySelector('p').textContent;
     const words=document.createElement('div');words.append(title,reason);
-    b.append(type,words,$('#nextIcon').content.cloneNode(true));
-    b.onclick=()=>showDetail(id);
+    b.append(type,words,e.link?e.link.lastElementChild.cloneNode(true):$('#nextIcon').content.cloneNode(true));
+    if(!e.link)b.onclick=()=>showDetail(id);
     return b;
   }));
   syncDetailBasket();
@@ -1969,12 +1995,11 @@ copyButton.onclick=()=>copyText(Array.from(basket.values(),v=>v.text).join('\n\n
 document.addEventListener('click',event=>{
   const btn=event.target.closest('button'),card=event.target.closest('article');
   if(![panel,basketButton,guide,guideButton].some(el=>event.composedPath().includes(el)))setPanel(null);
-  if(!card||event.target.closest('.pack')||card.closest('dialog')&&!btn)return;
+  if(!card||card.dataset.library==='references'||event.target.closest('.pack')||card.closest('dialog')&&!btn)return;
   if(!btn){
     if(!event.target.closest('a')&&!window.getSelection()?.toString())showDetail(card.dataset.key);
     return;
   }
-  if(btn.matches('.peek')){previewSite(card);return}
   if(btn.matches('.related,.open-skill')){showDetail(card.dataset.key);return}
   if(btn.matches('.add-basket')){
     const id=btn.dataset.addBasket;
