@@ -13,7 +13,8 @@
 ## 使用目录
 
 - **30 项 Skill** 可按触发方式筛选。「复制 Skill」复制技能标识和来源链接，「复制安装指令」生成可发给助手的安装请求。点击标题查看详情或复制示例提示词。实际调用取决于安装和客户端。
-- **13 项其他资源** 标明 Skill 合集、插件、组件库、配置指南等类型，提供对应的获取入口。
+- **[5 个 Skill 合集](https://ouruiyi66.github.io/vibe-coding-directory/#work/all?mode=pack)** 包含 175 个子项，可在站内按名称或用途搜索，逐项复制标识与对应的 SKILL.md 链接。
+- **8 项其他资源** 包括插件、组件库、配置指南等，提供对应的获取入口。
 - **25 条提示词、关键词和命令** 可点标题打开预览，或直接复制。
 - **12 个灵感与参考入口** 单独浏览。电脑端可尝试独立小窗预览，实际打开方式由浏览器决定。
 - **技能篮** 点加号收集，点减号移出。使用当前浏览器的本地存储保存所选条目的编号。禁止存储时仅在当前页面有效。清空后可撤销。
@@ -22,3 +23,16 @@
 [Figma to HTML](https://github.com/ouruiyi66/figma-to-html-skill) 支持[下载公开版 ZIP](https://github.com/ouruiyi66/figma-to-html-skill/archive/refs/heads/main.zip)。
 
 页面内嵌的 Lucide 图标许可信息见 HTML 文件末尾。
+
+
+## 合集明细
+
+| 合集 | 收录项 | 需点名 |
+| --- | ---: | ---: |
+| [Stitch Skills](https://github.com/google-labs-code/stitch-skills/tree/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins) | 16 | 0 |
+| [Jakub’s Skills](https://github.com/jakubkrehel/skills/tree/0c1a63218beb7600046ab5e8b5bd6b6518468a36/skills) | 17 | 8 |
+| [GSAP](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills) | 8 | 0 |
+| [Blender Skills](https://github.com/arjun988/blender-skills/tree/7738b6a02d974a4c6c40ae071ac9e5976b104f26/.claude/skills) | 95 | 0 |
+| [Matt Pocock Skills](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills) | 39 | 24 |
+
+子项来自上表所列仓库快照，Blender 只计算一套同名技能，Matt Pocock 的开发中条目单独分组。部分子项也有独立入口。更新时请同步检查名称、路径与调用配置。若 SKILL.md 设置了 `disable-model-invocation: true` 或 agents/openai.yaml 设置了 `allow_implicit_invocation: false`，目录会标注「需点名」。实际触发行为取决于客户端。
