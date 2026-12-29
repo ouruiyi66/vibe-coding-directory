@@ -152,7 +152,7 @@ article p{font-size:14px;line-height:1.72;color:var(--sub);overflow-wrap:anywher
 .link-list{flex-wrap:wrap}
 .card-actions button,.card-actions a{font-weight:550;white-space:nowrap}
 .card-actions .icon{width:16px;height:16px}
-.use-tip,.copy-skill,.copy-tip{color:var(--blue);height:35px;border-radius:8px;gap:6px}
+.use-tip,.copy-skill,.copy-pack,.copy-tip{color:var(--blue);height:35px;border-radius:8px;gap:6px}
 .install-tip,.peek,.link-list a,.related{color:var(--sub);min-height:34px}
 .related{color:var(--faint);width:28px}
 #content .related .icon{width:18px;height:18px}
@@ -655,10 +655,10 @@ main.list #content .kind{margin-right:-4px}
  #lead article[data-key="58"] .link-list{gap:3px}
 }
 /* Browse the individual skills without leaving the directory. */
-#content .resource-card[data-kind="Skill 合集"] .related{color:var(--blue);width:auto;font-size:13px;gap:3px;margin:0}
+#content .resource-card[data-kind="Skill 合集"] .related{color:var(--sub);width:auto;font-size:13px;gap:3px;margin:0}
 #content .resource-card[data-kind="Skill 合集"] .related span{display:inline}
 #content .resource-card[data-kind="Skill 合集"] .related .icon{width:14px}
-#content .resource-card[data-kind="Skill 合集"] .card-actions{justify-content:flex-end}
+#content .resource-card[data-kind="Skill 合集"] .related:hover{color:var(--blue)}
 #connections.has-pack{width:min(680px,100vw - 24px);scroll-padding-top:178px}
 .has-pack .detail-bar{height:54px}
 #detailBody .pack h3{font-size:16px;line-height:1.5}
@@ -703,7 +703,30 @@ main.list #content .kind{margin-right:-4px}
  #detailBody .pack small{font-size:12px}
 }
 @media(max-height:480px){.pack-controls{position:static}}
-main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{position:absolute;left:20px;bottom:20px;height:34px;margin:0}
+main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;align-self:flex-start}
+main.list #content [data-kind="Skill 合集"] .card-actions{gap:18px}
+@media(max-width:720px){
+ main.list #content [data-kind="Skill 合集"] .trigger-badge{justify-self:start}
+}
+.copy-pack{font-size:13px;min-width:102px;justify-content:flex-start}
+.copy-pack:hover{color:#2425b0}
+.copy-pack.copied{color:#07765a}
+#detailBody .copy-pack{font-weight:650}
+@media(max-width:540px){
+ .has-pack #detailBody .card-actions{display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
+ .has-pack #detailBody .link-list{display:contents}
+ .has-pack #detailBody .card-actions a{justify-self:start;font-size:12px}
+ .has-pack #detailBody .add-basket{grid-area:1/2;justify-self:end}
+}
+@media(max-width:420px){
+ #content .copy-pack .icon{display:none}
+ #content .copy-pack{min-width:0;font-size:12px}
+ main.list #content [data-kind="Skill 合集"] .card-actions{gap:14px}
+ #content .resource-card[data-kind="Skill 合集"] .related{font-size:12px;gap:1px}
+}
+@media(max-width:365px){
+ main.list #content [data-kind="Skill 合集"]:has(.trigger-badge) .card-actions{grid-row:4;justify-self:stretch;justify-content:space-between}
+}
 #content .trigger-badge.prerequisite{color:#46539e}
 #content .trigger-badge.prerequisite:before{background:#6a79cc}
 #detailBody article>p strong{color:var(--ink);font-weight:600}
@@ -718,7 +741,7 @@ main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{position:abso
 </div></div></header>
 <aside id="guidePanel" hidden><strong>使用指南</strong>
 <h3>按工作步骤找资源</h3><p>每个步骤先展示一个常见场景和一个适用工具，顺序不代表能力排名。点「怎么选」比较不同场景。点提示词标题预览正文，点右侧复制。按 / 搜索整个目录，按 Esc 返回。</p>
-<h3>选择 Skill</h3><p>「复制 Skill」复制技能标识和来源链接。想安装请点「复制安装指令」，粘贴给助手。点名称可查看和复制示例提示词。打开合集后可按用途筛选，逐项复制。标有「需点名」的 Skill 要在请求里写出技能名。其余技能能否被自动调用，取决于助手和安装配置。</p>
+<h3>选择 Skill</h3><p>「复制 Skill」复制技能标识和来源链接。想安装请点「复制安装指令」，粘贴给助手。点名称可查看和复制示例提示词。「复制所有 Skill」会复制完整合集的技能标识和来源链接，不受筛选影响。打开合集后也可逐项复制。标有「需点名」的 Skill 要在请求里写出技能名。其余技能能否被自动调用，取决于助手和安装配置。</p>
 <h3>收集与安装</h3><p>点 ＋ 加入技能篮，点 − 移出。选择会保存在当前浏览器。可复制资源清单或批量安装指令。安装前请核对项目要求和权限，加入技能篮不会自动安装。</p>
 <h3>灵感与参考</h3><p>浏览案例、模板、设计规范和工具网站。电脑端可点「小窗预览」打开独立窗口。手机点站点链接打开。</p></aside>
 <div class="wrap layout">
@@ -1243,12 +1266,19 @@ const cards=[...document.querySelectorAll('#content article')].map(card=>{
     label.textContent=pack?'查看合集':'详情';
     detail.prepend(label);
     if(pack){
+      const all=document.createElement('button'),status=document.createElement('span');
+      all.className='copy-pack';
+      all.title='复制合集内所有 Skill 的名称和来源链接';
+      status.textContent='复制所有 Skill';
+      status.setAttribute('aria-live','polite');
+      all.append(card.querySelector('.use-tip svg').cloneNode(true),status);
+      card.querySelector('.link-list').prepend(all);
       const count=pack.items.filter(item=>item[4]).length;
       if(count||pack.requires){
         const badge=document.createElement('span');
         badge.className='trigger-badge '+(pack.requires?'prerequisite':'manual');
         badge.textContent=pack.requires||(count===pack.items.length?'需主动调用':'部分需主动调用');
-        card.querySelector('.card-top').append(badge);
+        card.querySelector('.card-actions').before(badge);
       }
     }
   }
@@ -1538,6 +1568,9 @@ $('#explore').onclick=$('#exploreNext').onclick=explore;
 
 const dialog=$('#connections');
 // Each tuple holds the declared skill name, Chinese summary, group, source path and optional explicit-invocation flag.
+function memberURL(pack,source){
+  return 'https://github.com/'+pack.repo+'/blob/main/'+source;
+}
 function collectionPanel(entry){
   const pack=collections[entry.key],items=pack.items;
   const section=document.createElement('section');
@@ -1570,7 +1603,7 @@ function collectionPanel(entry){
         lastGroup=group;
       }
       const row=document.createElement('div');row.className='pack-row';
-      const url='https://github.com/'+pack.repo+'/blob/main/'+source;
+      const url=memberURL(pack,source);
       const info=document.createElement('div'),link=document.createElement('a'),text=document.createElement('div');
       link.href=url;link.target='_blank';link.rel='noopener noreferrer';
       link.title='查看 '+name+' 的 SKILL.md';link.textContent=name;
@@ -1634,7 +1667,10 @@ function showDetail(key,back=false){
   if(preview){
     preview.hidden=false;preview.removeAttribute('id');copy.querySelector('h3').textContent=entry.title;
   }
-  copy.querySelectorAll('[data-label]').forEach(b=>b.querySelector('span').textContent=b.dataset.label);
+  copy.querySelectorAll('[data-label]').forEach(b=>{
+    b.classList.remove('copied');
+    b.querySelector('span').textContent=b.dataset.label;
+  });
   $('#detailType').textContent=entry.library==='prompts'?entry.kind:entry.kind+' · '+categoryName(entry.group);
   $('#detailBody').replaceChildren(copy);
   $('#prevDetail').hidden=path.length===1;
@@ -1825,6 +1861,10 @@ document.addEventListener('click',event=>{
     if(dialog.open)syncDetailBasket();
   }else if(btn.matches('.preview')){
     showDetail(card.dataset.key);
+  }else if(btn.matches('.copy-pack')){
+    const pack=collections[card.dataset.key];
+    const text=pack.items.map(([name,,,source])=>name+'\n'+memberURL(pack,source)).join('\n\n');
+    copyText(text,btn.querySelector('span'),btn.dataset.label,'已复制 '+pack.items.length+' 项');
   }else if(btn.matches('.copy-skill')){
     copyText(skillReference(card),btn.querySelector('span'),btn.dataset.label,'已复制名称和链接');
   }else if(btn.matches('.use-tip')){copyText(card.dataset.use,btn.querySelector('span'),btn.dataset.label)}else if(btn.matches('.copy-tip,.install-tip')){
@@ -1834,7 +1874,7 @@ document.addEventListener('click',event=>{
   }
 });
 
-document.querySelectorAll('.copy-tip,.install-tip,.use-tip,.copy-skill').forEach(btn=>{
+document.querySelectorAll('.copy-tip,.install-tip,.use-tip,.copy-skill,.copy-pack').forEach(btn=>{
   btn.dataset.label=btn.textContent;
   btn.setAttribute('aria-label',btn.textContent+' · '+btn.closest('article').querySelector('h3').textContent);
 });
