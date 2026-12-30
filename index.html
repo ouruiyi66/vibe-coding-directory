@@ -299,7 +299,7 @@ main.list #content .identity h3{line-height:1.4}
  main.list #content .identity{display:block;padding-left:49px;line-height:1.35}
  main.list #content .mark{grid-area:1/1}
  main.list #content .add-basket{grid-area:1/2}
- main.list #content .trigger-badge{grid-area:3/1;min-width:0;margin:0;font-size:12px}
+ main.list #content .trigger-badge{grid-area:3/1;justify-self:start;min-width:0;margin:0;font-size:12px}
  main.list #content .card-actions{grid-area:3/1/4/3;justify-self:end}
  main.list #content article>p{grid-column:1/-1;margin:0;font-size:14px}
  #content .identity h3{font-size:16px}
@@ -410,6 +410,23 @@ main.list #content .kind{margin-right:-4px}
 #detailBody .detail-trigger{display:inline;font-size:12px;color:var(--sub)}
 #detailBody .detail-trigger:before{content:' · '}
 #detailBody .trigger-badge{display:none}
+/* GitHub counts are metadata, separate from the copy and basket controls. */
+.star-order,.repo-stars{color:var(--faint);font-size:12px;font-weight:450}
+.star-order{margin-right:auto}
+.repo-stars{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:inherit}
+.repo-stars svg{width:14px;height:14px}
+#detailBody .repo-stars{display:none}
+#content .repo-stars{order:-1}
+#content .link-list{margin-left:auto}
+main.list #content .repo-stars{margin-right:8px}
+@media(max-width:720px){
+ .star-order{display:none}
+ main.list #content .repo-stars{margin-right:4px}
+}
+@media(max-width:379px){
+ main.list #content .repo-stars{margin-right:0;gap:3px;font-size:11px}
+ main.list #content :is(.copy-skill,.copy-pack){min-width:44px}
+}
 /* Browse the individual skills without leaving the directory. */
 #connections.has-pack{width:min(680px,100vw - 24px);scroll-padding-top:178px}
 .has-pack .detail-bar{height:54px}
@@ -575,6 +592,7 @@ main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;alig
 </div></div></header>
 <aside id="guidePanel" hidden><strong>使用指南</strong>
 <h3>按工作步骤找资源</h3><p>选择工作步骤，查看相关提示词和技能。点「怎么选」比较不同场景。点提示词标题预览正文，点右侧复制。按 / 搜索整个目录，按 Esc 返回。</p>
+<h3>Skill 排序</h3><p>按 GitHub 仓库星数从高到低排列。同一仓库的技能共用星数，未查到星数的资源排在末尾。数据更新于 <time id="starsDate"></time>。</p>
 <h3>使用资源</h3><p>复制后粘贴到 Codex，让它检查环境、安装或配置资源并验证。登录和授权可能需要你操作。点卡片查看详情与来源。合集卡片复制全部技能，打开后可逐条复制。标有「需主动调用」的技能请在请求中写出名称。</p>
 <h3>收集与安装</h3><p>点 ＋ 加入技能篮，点 − 移出。选择会保存在当前浏览器。可复制资源清单或整篮的 Codex 指令。安装前请核对项目要求和权限，加入技能篮不会自动安装。</p>
 <h3>灵感与参考</h3><p>按网页与交互、影像与三维、创作工具浏览。点击卡片，在新标签页打开对应网站。</p></aside>
@@ -600,7 +618,7 @@ main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;alig
 <div class="prompt-head"><h2 id="promptTitle">提示词 <small></small></h2>
 <button id="moreTips" aria-expanded="false" aria-controls="promptList"></button></div><div id="promptList"></div>
 </section>
-<div class="skill-head"><h2><span id="listHeading">Skill 与工具</span><small></small></h2>
+<div class="skill-head"><h2><span id="listHeading">Skill 与工具</span><small></small></h2><span class="star-order">按 GitHub 星数降序</span>
 <label class="mode-box"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></svg><select class="modes" aria-label="按资源类型或触发方式筛选"><option data-trigger-filter="all" value="all">全部类型</option><option data-trigger-filter="skill" value="skill">仅看 Skill</option><option data-trigger-filter="pack" value="pack">Skill 合集</option><option data-trigger-filter="manual" value="manual">需主动调用</option><option data-trigger-filter="collection" value="collection">其他工具</option><option data-trigger-filter="workflow" value="workflow">工作流</option></select><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label><div class="view" role="group" aria-label="显示方式"><button id="grid" aria-label="网格视图" aria-pressed="false" title="网格视图"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></button><button id="list" aria-label="列表视图" aria-pressed="true" title="列表视图"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg></button></div></div>
 <div id="referenceLibrary" hidden>
 <section class="site-group" aria-labelledby="sites-web"><h2 id="sites-web">网页与交互</h2><div class="site-grid">
@@ -1112,6 +1130,53 @@ const promptHints={
   "story": "不知道短片怎么开场？从用户遇到的问题切入，逐镜列出操作画面、时长、字幕和所需素材。",
   "slides": "汇报材料很多，重点不突出时，每页提炼一个结论，配上证据和图表建议，列明需要评审决定的事项。"
 };
+// Keep the directory usable offline. All entries from the same repository share one count.
+const starsAsOf='2026-12-30';
+const githubStars={
+  "AnimaEcho/last-mile": 98,
+  "DietrichGebert/ponytail": 222107,
+  "JCodesMore/ai-website-cloner-template": 41656,
+  "Jaksenc/icon-design": 1195,
+  "Jakubantalik/transitions.dev": 8681,
+  "Leonxlnx/cinetic": 15941,
+  "Leonxlnx/taste-skill": 135139,
+  "Manavarya09/design-extract": 5443,
+  "Nutlope/hallmark": 73706,
+  "TiElixir/blender-anything": 2824,
+  "abdiraimov-otabek/dashboard-design-skill": 1740,
+  "addyosmani/web-quality-skills": 3381,
+  "alchaincyf/huashu-design": 33035,
+  "arjun988/blender-skills": 10309,
+  "backnotprop/pstack": 10042,
+  "cathrynlavery/diagram-design": 84757,
+  "diego3g/craft": 603,
+  "doorlessai/explainer-video": 7806,
+  "emilkowalski/skills": 69264,
+  "figma/mcp-server-guide": 2679,
+  "google-labs-code/stitch-skills": 19170,
+  "google/elephant-goldfish-model": 28682,
+  "greensock/gsap-skills": 20684,
+  "heydamir/unslop": 35347,
+  "img2threejs/img2threejs": 24232,
+  "jakubkrehel/skills": 14749,
+  "jasonku09/grill-with-ui": 734,
+  "kaankiziltug/logo-design-skill": 10342,
+  "leishifu666/LeiBox": 655,
+  "lemomo-ai/lemo-animi": 779,
+  "mattpocock/skills": 361297,
+  "meta/astryx": 38281,
+  "nextlevelbuilder/ui-ux-pro-max-skill": 176036,
+  "nolangz/pixel2motion": 2843,
+  "oil-oil/oil-ui": 4962,
+  "oso95/scroll-world": 12068,
+  "ouruiyi66/figma-to-html-skill": 1,
+  "pbakaus/impeccable": 133280,
+  "showheyohtaki/motion-prompt": 3136,
+  "tt-a1i/archify": 115571,
+  "xikhar/papercraft": 5531,
+  "zarazhangrui/frontend-slides": 35291
+};
+$('#starsDate').textContent=starsAsOf;
 const sites=$('#referenceLibrary');
 const cards=[...document.querySelectorAll('#content article,#referenceLibrary article')].map(card=>{
   const {key,kind,library,group,search,tags}=card.dataset;
@@ -1121,7 +1186,22 @@ const cards=[...document.querySelectorAll('#content article,#referenceLibrary ar
     const keywords=normalize([title,kind,tags,link.href,card.querySelector('p').textContent,card.closest('section').querySelector('h2').textContent].join(' '));
     return {key,kind,library,group,card,title,keywords,link};
   }
+  let stars=null;
   if(library==='agent'){
+    const source=card.querySelector('.link-list a[href^="https://github.com/"]');
+    const repo=source?.pathname.split('/').slice(1,3).join('/');
+    stars=githubStars[repo]??null;
+    if(stars!==null){
+      const count=document.createElement('span');
+      count.className='repo-stars';
+      const value=stars.toLocaleString('en-US');
+      count.title=repo+' · '+value+' GitHub Stars · '+starsAsOf;
+      count.setAttribute('role','img');
+      count.setAttribute('aria-label',count.title);
+      count.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.5 7.2 1-5.2 5.1 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.2-5.1 7.2-1Z"/></svg>';
+      count.append(value);
+      card.querySelector('.card-actions').append(count);
+    }
     const tag=document.createElement('span');
     tag.className='kind';tag.textContent=kind;
     const name=card.querySelector('.purpose');
@@ -1176,7 +1256,7 @@ const cards=[...document.querySelectorAll('#content article,#referenceLibrary ar
     hint.textContent=promptHints[key];card.querySelector('.card-top').after(hint);
     list.append(card);
   }
-  return {key,kind,library,group,card,title,keywords};
+  return {key,kind,library,group,card,title,keywords,stars};
 });
 const records=new Map(cards.map(c=>[c.key,c]));
 const content=$('#content');
@@ -1295,6 +1375,8 @@ function applyLibrary(){
   document.body.classList.toggle('browsing',refs);
   const tips=results.filter(e=>e.library==='prompts');
   const skills=results.filter(e=>e.library!=='prompts');
+  // Stable sort keeps the existing step or search order for ties, including shared repos.
+  if(!refs)skills.sort((a,b)=>(b.stars??-1)-(a.stars??-1));
   if(!q&&!skills.some(e=>fitsMode(e,trigger)))trigger='all';
   const filtered=skills.filter(e=>q||refs||fitsMode(e,trigger));
   renderChoices(current,skills,q||refs);
