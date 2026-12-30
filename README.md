@@ -18,11 +18,11 @@
 
 ## 使用目录
 
-- **30 项 Skill** 可按触发方式筛选。「复制」生成包含技能标识、来源、安装和验证步骤的指令。点击标题查看详情或复制示例提示词。实际调用取决于安装和客户端。
-- **[5 个 Skill 合集](https://ouruiyi66.github.io/vibe-coding-directory/#work/all?mode=pack)** 包含 175 个子项，点击卡片打开明细。合集上的「复制」会生成整套安装指令，包含全部技能标识与 SKILL.md 链接。搜索和筛选只影响显示，也可以单独复制某一项。
+- **37 项 Skill** 可按触发方式筛选。「复制」生成包含技能标识、来源、安装和验证步骤的指令。点击标题查看详情或复制示例提示词。实际调用取决于安装和客户端。
+- **[10 个 Skill 合集](https://ouruiyi66.github.io/vibe-coding-directory/#work/all?mode=pack)** 包含 211 个子项，点击卡片打开明细。合集上的「复制」会生成整套安装指令，包含全部技能标识与 SKILL.md 链接。搜索和筛选只影响显示，也可以单独复制某一项。
 - **6 项其他资源** 各自提供适用于 Codex 的插件安装、服务连接、模板初始化、组件接入或故障排查指令。
 - **25 条提示词、关键词和命令** 可点标题打开预览，或直接复制。
-- **12 个灵感与参考入口** 在同一页按「网页与交互」「影像与三维」「创作工具」分组。点击整张卡片，直接在新标签页打开对应网站。
+- **13 个灵感与参考入口** 在同一页按「网页与交互」「影像与三维」「创作工具」分组。点击整张卡片，直接在新标签页打开对应网站。
 - **技能篮** 点加号收集，点减号移出。使用当前浏览器的本地存储保存所选条目的编号。禁止存储时仅在当前页面有效。清空后可撤销。
 - **复制清单** 包含所有所选项的名称、用途和链接。**复制** 将技能篮里的全部资源整理成分项指令，包含合集的所有子项。粘贴到 Codex 后执行，登录、授权或部分插件安装仍可能需要手动确认。
 
@@ -40,7 +40,12 @@
 | [GSAP](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills) | 8 | 0 |
 | [Blender Skills](https://github.com/arjun988/blender-skills/tree/7738b6a02d974a4c6c40ae071ac9e5976b104f26/.claude/skills) | 95 | 0 |
 | [Matt Pocock Skills](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills) | 39 | 24 |
+| [Emil Skills](https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills) | 16 | 4 |
+| [Transitions.dev](https://github.com/Jakubantalik/transitions.dev/tree/cc33d357f8b58122b30d722fd08468a16ca30716/skills) | 4 | 0 |
+| [Oil UI](https://github.com/oil-oil/oil-ui/tree/5c8578209764900df93fba6762cd74ba88e23cab) | 3 | 0 |
+| [Web Quality Skills](https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills) | 6 | 0 |
+| [Craft](https://github.com/diego3g/craft/tree/a61231f83f6c299663858a25369681643aa14a6e/skills) | 7 | 0 |
 
 Stitch 需要先[连接 Stitch MCP](https://stitch.withgoogle.com/docs/mcp/setup/)。合集内有不同触发方式时，列表标注「部分需主动调用」。
 
-子项来自上表所列仓库快照，Blender 只计算一套同名技能，Matt Pocock 的开发中条目单独分组。部分子项也有独立入口。更新时请同步检查名称、路径与调用配置。若 SKILL.md 设置了 `disable-model-invocation: true` 或 agents/openai.yaml 设置了 `allow_implicit_invocation: false`，目录会标注「需主动调用」。实际触发行为取决于客户端。
+子项来自上表所列仓库快照，Blender 只计算一套同名技能，Matt Pocock 的开发中条目单独分组。部分子项也有独立入口。更新时请同步检查名称、路径与调用配置。若 SKILL.md 设置了 `disable-model-invocation: true` 或 agents/openai.yaml 设置了 `allow_implicit_invocation: false`，目录会标注「需主动调用」。Grill with UI 按作者说明需点名启动本地问答页。实际触发行为取决于客户端。
