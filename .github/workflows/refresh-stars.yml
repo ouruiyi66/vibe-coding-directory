@@ -9,6 +9,7 @@ on:
     paths:
       - '.github/workflows/refresh-stars.yml'
       - '.github/scripts/refresh_stars.py'
+      - '.github/scripts/refresh_digest.py'
 
 concurrency:
   group: refresh-stars
@@ -25,22 +26,31 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        id: checkout
         with:
           ref: main
       - name: Read star counts from the listed repositories
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/refresh_stars.py
-      - name: Save only the embedded snapshot
+      - name: Refresh the design digest and screen new projects
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/refresh_digest.py
+      - name: Save the updated snapshots
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        id: save
         run: |
           if ! git diff --quiet -- index.html; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add index.html
-            git commit -m "自动更新 GitHub 星数和排序"
+            git commit -m "自动刷新 GitHub 设计小报与目录星数"
             git push origin HEAD:main
           fi
       - name: Publish the current main branch if Pages is behind
+        if: ${{ !cancelled() && steps.save.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
