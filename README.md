@@ -2,17 +2,25 @@
 
 [打开在线目录](https://ouruiyi66.github.io/vibe-coding-directory/) 或下载 [index.html](index.html) 在浏览器打开。目录无需安装依赖，访问外部资源需要联网。
 
-## GitHub 设计小报
+## 设计资源
 
-首页展示人工筛选的设计工具、用户研究、用户体验、产品设计和少量前端交互项目。标题说明项目用途，更新时间来自 GitHub 的最近推送时间，点击时间可打开提交记录。可按领域筛选、搜索或切换星数排序。
+首页默认打开「按任务找」。设计资源和灵感与参考共用搜索。原有任务链接仍可使用，旧的 `#digest` 链接会打开「最近更新」。
 
-在线版先展示内置快照。[Sync design activity](https://github.com/ouruiyi66/vibe-coding-directory/actions/workflows/digest-live.yml) 在每小时第 47 分钟读取当期项目的推送时间和星数，只将 live.json 发布到独立的 digest-data 分支。页面打开或保持可见时每小时尝试同步，也可以点「刷新动态」直接查询 GitHub。遇到限流或断网时保留已有数据。离线打开 HTML 时只读取快照。
+- **[按任务找](https://ouruiyi66.github.io/vibe-coding-directory/#work/all)** 优先显示已收录的 27 条提示词、关键词和命令，以及 53 项技能和工具。首页先展示需求、页面布局、设计还原三个例子。选择「全部任务」或左侧领域进一步筛选。
+- **[热门排行](https://ouruiyi66.github.io/vibe-coding-directory/#work/all?view=popular)** 先列出有星数的已收录技能与工具，再按领域单列 GitHub 项目，两组分别按星数降序排列。
+- **[最近更新](https://ouruiyi66.github.io/vibe-coding-directory/#work/all?view=updates)** 查看所选领域的 GitHub 动态，可按最近推送、星数或新项目优先排序。点时间查看提交记录。
 
-「新项目」与跟踪项目共用一份列表。每日任务，筛选近 60 天内创建的项目，按主题、许可信息、星数和重复性过滤，控制各领域数量。选择「新项目优先」可将它们排在前面。点「复制」获取 Codex 接入指令，或点 ＋ 与技能一起收集。项目本身不会自动安装。维护跟踪清单和筛选规则请查看 [.github/scripts/refresh_digest.py](.github/scripts/refresh_digest.py)。
+## GitHub 自动更新
+
+自动筛选仅刷新 GitHub 项目区，保留人工整理的目录、文案和任务归属。已收录的技能与工具另行同步仓库星数。
+
+在线版先展示内置快照。[Sync design activity](https://github.com/ouruiyi66/vibe-coding-directory/actions/workflows/digest-live.yml) 在每小时第 47 分钟读取当期项目的推送时间和星数，只将 live.json 发布到独立的 digest-data 分支。打开 GitHub 项目区时尝试同步，保持可见时每小时检查一次，也可以点「刷新动态」直接查询 GitHub。遇到限流或断网时保留已有数据。离线打开 HTML 时只读取快照。
+
+「新项目」与跟踪项目共用一份列表。每日任务筛选近 60 天内创建的项目，按主题、许可信息、星数和重复性过滤，控制各领域数量。选择「新项目优先」可将它们排在前面。点「复制」获取 Codex 接入指令，或点 ＋ 与技能一起收集。项目本身不会自动安装。维护跟踪清单和筛选规则请查看 [.github/scripts/refresh_digest.py](.github/scripts/refresh_digest.py)。
 
 ## 按任务找资源
 
-小报与工作流共用五个领域，切换时保留所选领域。工作流的领域总览还会列出当期同领域的 GitHub 项目。
+三种浏览方式共用五个领域。领域总览会在已收录内容之后列出同领域的 GitHub 项目。
 
 - **设计工具** 包括界面设计、视觉风格、三维制作、演示与视频。
 - **用户研究** 提供访谈提纲、访谈分析提示词和研究项目。
@@ -22,11 +30,11 @@
 
 每个步骤先展示配套提示词，再列出该步骤的全部技能与工具。没有配套提示词时省略该区。同一资源可出现在多个步骤。点「怎么选」按场景比较，在「全部资源」中可点「随便逛逛」。按 `/` 搜索名称和用途，例如「按钮动效」「界面优化」「设计验收」。按 Esc 退出搜索。
 
-技能与工具按所属 GitHub 仓库的星数降序排列，工作流、全部资源、筛选和搜索结果采用相同规则。同一仓库的条目共用星数，同分保留原有顺序。没有仓库星数的条目排在末尾。页面内置星数快照，可离线排序。提示词和灵感网站保留原有顺序。
+技能与工具按所属 GitHub 仓库的星数降序排列，具体任务、全部资源、筛选和搜索结果采用相同规则。同一仓库的条目共用星数，同分保留原有顺序。没有仓库星数的条目排在末尾。页面内置星数快照，可离线排序。提示词和灵感网站不参与星数排序。
 
 ## 每日更新星数
 
-[Refresh GitHub stars](https://github.com/ouruiyi66/vibe-coding-directory/actions/workflows/refresh-stars.yml) 计划于北京时间每天 08:17 运行，也可在 Actions 中手动运行。它读取已收录技能与工具的仓库链接，更新星数和日期，提交到 main，检查 GitHub Pages 是否已发布相同版本。不会自动将小报项目加入固定技能目录、修改提示词或安装技能。
+[Refresh GitHub stars](https://github.com/ouruiyi66/vibe-coding-directory/actions/workflows/refresh-stars.yml) 计划于北京时间每天 08:17 运行，也可在 Actions 中手动运行。它读取已收录技能与工具的仓库链接，更新星数和日期，提交到 main，检查 GitHub Pages 是否已发布相同版本。不会自动将 GitHub 项目加入固定技能目录、修改提示词或安装技能。
 
 个别仓库暂不可用时保留原有星数，并在运行记录中提示。超过五分之一的仓库不可用、授权出错或遇到限流时，保留上一版并报告失败。在本地编辑前请先同步 main 分支。
 
