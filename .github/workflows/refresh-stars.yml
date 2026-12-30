@@ -1,0 +1,60 @@
+name: Refresh GitHub stars
+
+on:
+  schedule:
+    - cron: '17 0 * * *' # 08:17 China Standard Time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-stars.yml'
+      - '.github/scripts/refresh_stars.py'
+
+concurrency:
+  group: refresh-stars
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+      - name: Read star counts from the listed repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/refresh_stars.py
+      - name: Save only the embedded snapshot
+        run: |
+          if ! git diff --quiet -- index.html; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add index.html
+            git commit -m "自动更新 GitHub 星数和排序"
+            git push origin HEAD:main
+          fi
+      - name: Publish the current main branch if Pages is behind
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A commit made with GITHUB_TOKEN does not trigger branch-based Pages.
+          site="https://ouruiyi66.github.io/vibe-coding-directory/"
+          check_site() {
+            curl -fsSL --max-time 15 "${site}?check=${GITHUB_RUN_ID}-$1" -o "$RUNNER_TEMP/published.html" &&
+              cmp -s index.html "$RUNNER_TEMP/published.html"
+          }
+          if check_site initial; then exit 0; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          for i in {1..18}; do
+            sleep 10
+            if check_site "$i"; then exit 0; fi
+          done
+          echo "::error::Published page does not match the updated snapshot"
+          exit 1
