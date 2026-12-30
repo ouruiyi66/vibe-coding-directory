@@ -57,6 +57,16 @@ NOTES = {
 }
 
 
+SCENARIOS = {
+    "xintu1314/screenbench": "把多个页面放在一起，比对组件、间距和颜色是否一致。也能通过 MCP 连接编程助手。",
+    "lobehub/lobe-mygo": "制作原生 Go 桌面界面时，直接选用配套控件，让窗口、按钮和表单保持一致。",
+    "inspicado/skills": "需要寻找同类产品的设计案例时，通过技能调用 Inspicado 的设计资料。使用前需连接 Inspicado MCP。",
+    "Hui4691/Gex_Echo": "面对多角色、多流程的需求，用一套问题框架梳理业务约束，记录方案取舍。",
+    "wizstar-ai/d2c": "沿用项目里的设计系统，生成可交互的页面，再对照设计稿逐步修正偏差。",
+    "Kaivian/ui-ux-agent-skills": "检查不同屏幕的布局、无障碍和动效，适合希望在多个项目中沿用相同规范的团队。"
+}
+
+
 def api(path):
     headers = {'User-Agent': 'vibe-coding-directory'}
     if os.getenv('GH_TOKEN'):
@@ -80,7 +90,8 @@ def candidate(repo, cutoff):
             snippet = ' '.join(desc.split())
             line = NOTES.get(name, label + ' · ' + (snippet[:90] + '…' if len(snippet) > 90 else snippet))
             return dict(repo=name, topic=topic, title=line, stars=repo['stargazers_count'],
-                        created=repo['created_at'], description=desc[:200])
+                        created=repo['created_at'], pushed=repo.get('pushed_at') or repo['created_at'],
+                        note=SCENARIOS.get(name, ''), description=desc[:200])
 
 
 def build(html, previous, now, get=api, delay=2):

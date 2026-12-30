@@ -24,17 +24,24 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - name: Read public metadata for the reviewed projects
+      - name: Read public metadata for the current digest
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 -B - <<'PY'
           import json, sys, time
           sys.path.insert(0, '.github/scripts')
-          from refresh_digest import WATCH, api
+          from refresh_digest import BLOCK, INDEX, api
           items = {}
-          for repo in WATCH:
-              data = api('repos/' + repo)
+          edition = json.loads(BLOCK.search(INDEX.read_text())[2])
+          for project in edition['items'] + edition['new']:
+              repo = project['repo']
+              try:
+                  data = api('repos/' + repo)
+              except (OSError, ValueError):
+                  if 'created' in project:
+                      continue
+                  raise
               items[repo] = {'stars': data['stargazers_count'], 'pushed': data['pushed_at']}
           with open('live.json', 'w') as out:
               json.dump({'time': int(time.time()*1000), 'items': items}, out, sort_keys=True)
