@@ -44,6 +44,9 @@ RULES = [
 ]
 EXCLUDE = re.compile(r'back.?end|database|infrastructure|kubernetes|blockchain|crypto|bitcoin|wallet|trading|casino|crack|activator|keygen|serial.key|free download|for windows|installer|autodesk|solidworks|\bcad\b|hardware|electronics|simulation suite|industrial design|mechanical design|e.commerce platform|self.hosted server|boilerplate|portfolio|course project|homework|破解|激活码|后端|数据库', re.I)
 NOTES = {
+    'xintu1314/screenbench': '在本地工作台上并排检查多屏设计和设计规范',
+    'lobehub/lobe-mygo': '为 Go 桌面应用搭建沿用 Lobe 风格的界面',
+
     'jubayer910/Loopo': '用配套的 Figma 和 React 组件搭建数据看板',
     'wizstar-ai/d2c': '将 Figma 设计转成前端页面，在浏览器里核对还原度',
     'inspicado/skills': '让助手通过 Inspicado MCP 调研产品设计',

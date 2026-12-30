@@ -6,7 +6,7 @@
 
 首页展示人工筛选的设计工具、用户研究、用户体验、产品设计和少量前端交互项目。标题说明项目用途，更新时间来自 GitHub 的最近推送时间，点击时间可打开提交记录。可按领域筛选、搜索或切换星数排序。
 
-在线版先展示内置快照。页面可见时每小时尝试从 GitHub 读取主栏项目的最新星数和推送时间，也可以点「刷新动态」。遇到限流或断网时保留已有数据。离线打开 HTML 时只读取快照。
+在线版先展示内置快照。[Sync design activity](https://github.com/ouruiyi66/vibe-coding-directory/actions/workflows/digest-live.yml) 在每小时第 47 分钟读取主栏项目的推送时间和星数，只将 live.json 发布到独立的 digest-data 分支。页面打开或保持可见时每小时尝试同步，也可以点「刷新动态」直接查询 GitHub。遇到限流或断网时保留已有数据。离线打开 HTML 时只读取快照。
 
 「新项目速递」随每日任务更新，筛选近 60 天内创建的项目，按主题、许可信息、星数和重复性过滤，控制各领域数量。机器筛选的项目仅提供仓库入口，不会直接加入目录。维护跟踪清单和筛选规则请查看 [.github/scripts/refresh_digest.py](.github/scripts/refresh_digest.py)。
 

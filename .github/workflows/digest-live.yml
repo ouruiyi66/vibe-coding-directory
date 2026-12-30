@@ -1,0 +1,55 @@
+name: Sync design activity
+
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/digest-live.yml'
+      - '.github/scripts/refresh_digest.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: digest-live
+  cancel-in-progress: false
+
+jobs:
+  activity:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Read public metadata for the reviewed projects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B - <<'PY'
+          import json, sys, time
+          sys.path.insert(0, '.github/scripts')
+          from refresh_digest import WATCH, api
+          items = {}
+          for repo in WATCH:
+              data = api('repos/' + repo)
+              items[repo] = {'stars': data['stargazers_count'], 'pushed': data['pushed_at']}
+          with open('live.json', 'w') as out:
+              json.dump({'time': int(time.time()*1000), 'items': items}, out, sort_keys=True)
+          PY
+      - name: Publish only live.json to the data branch
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w live.json)
+          tree=$(printf '100644 blob %s\tlive.json\n' "$blob" | git mktree)
+          if git ls-remote --exit-code --heads origin refs/heads/digest-data; then
+            git fetch --depth=1 origin refs/heads/digest-data
+            commit=$(git commit-tree "$tree" -p FETCH_HEAD -m 'Refresh design activity')
+          else
+            commit=$(git commit-tree "$tree" -m 'Publish design activity')
+          fi
+          git push origin "$commit:refs/heads/digest-data"

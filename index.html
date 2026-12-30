@@ -857,7 +857,7 @@ body.reading .results-head{display:none}
     {
       "repo": "xintu1314/screenbench",
       "topic": "设计工具",
-      "title": "界面组件与设计系统 · Multi-Screen UI Design Systems & Local MCP Visual Workbench for Claude Code, Cursor, Codex…",
+      "title": "在本地工作台上并排检查多屏设计和设计规范",
       "stars": 454,
       "created": "2026-11-30T14:56:27Z",
       "description": "Multi-Screen UI Design Systems & Local MCP Visual Workbench for Claude Code, Cursor, Codex & Antigravity."
@@ -865,7 +865,7 @@ body.reading .results-head{display:none}
     {
       "repo": "lobehub/lobe-mygo",
       "topic": "设计工具",
-      "title": "界面设计与原型 · 🍭 Lobe MyGo - the UI kit for native Go apps: Lobe UI design language for MyGo, drawn on th…",
+      "title": "为 Go 桌面应用搭建沿用 Lobe 风格的界面",
       "stars": 342,
       "created": "2026-11-08T12:24:46Z",
       "description": "🍭 Lobe MyGo - the UI kit for native Go apps: Lobe UI design language for MyGo, drawn on the GPU in pure Go"
@@ -913,7 +913,7 @@ body.reading .results-head{display:none}
 <button id="guide" aria-label="使用指南" aria-expanded="false" aria-controls="guidePanel"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg><span>使用指南</span></button>
 </div></div></header>
 <aside id="guidePanel" hidden><strong>使用指南</strong>
-<h3>GitHub 设计小报</h3><p>按领域查看最近有更新的项目，点标题打开仓库，点时间查看提交记录。「刷新动态」直接核对 GitHub 的推送时间和星数。新项目每天筛选一次。</p>
+<h3>GitHub 设计小报</h3><p>按领域查看最近有更新的项目，点标题打开仓库，点时间查看提交记录。云端每小时同步一次，点「刷新动态」可直接查询 GitHub。新项目每天筛选一次。</p>
 <h3>按工作步骤找资源</h3><p>选择工作步骤，查看相关提示词和技能。点「怎么选」比较不同场景。点提示词标题预览正文，点右侧复制。按 / 搜索整个目录，按 Esc 返回。</p>
 <h3>Skill 排序</h3><p>按 GitHub 仓库星数从高到低排列。同一仓库的技能共用星数，未查到星数的资源排在末尾。数据更新于 <time id="starsDate"></time>。</p>
 <h3>使用资源</h3><p>复制后粘贴到 Codex，让它检查环境、安装或配置资源并验证。登录和授权可能需要你操作。点卡片查看详情与来源。合集卡片复制全部技能，打开后可逐条复制。标有「需主动调用」的技能请在请求中写出名称。</p>
@@ -1525,19 +1525,23 @@ $('#starsDate').textContent=starsAsOf;
 // The page ships with a daily edition. Live reads only refresh the vetted projects.
 const paper=JSON.parse($('#digest-data').textContent);
 const paperKey='vibe-paper-live-v1';
+const activityURL='https://raw.githubusercontent.com/ouruiyi66/vibe-coding-directory/digest-data/live.json';
 let topic='全部',showAll=false,syncedAt=Date.parse(paper.updated),syncing=false,lastAttempt=0;
-try{
-  const cached=JSON.parse(localStorage.getItem(paperKey));
-  if(cached?.time>syncedAt && cached.time<=Date.now()){
-    for(const entry of paper.items){
-      const value=cached.items[entry.repo];
-      if(value && Number.isSafeInteger(value.stars)&&Number.isFinite(Date.parse(value.pushed))){
-        entry.pushed=value.pushed;entry.stars=value.stars;
-      }
-    }
-    syncedAt=cached.time;
+function validActivity(value){
+  return Number.isSafeInteger(value?.stars)&&value.stars>=0&&typeof value.pushed==='string'&&Number.isFinite(Date.parse(value.pushed));
+}
+function applyActivity(snapshot){
+  if(!Number.isSafeInteger(snapshot?.time)||snapshot.time<=syncedAt||snapshot.time>Date.now()+60000||
+      !paper.items.every(item=>validActivity(snapshot.items?.[item.repo])))return false;
+  for(const item of paper.items){
+    const {pushed,stars}=snapshot.items[item.repo];
+    item.pushed=pushed;item.stars=stars;
   }
-}catch{}
+  syncedAt=snapshot.time;
+  try{localStorage.setItem(paperKey,JSON.stringify(snapshot))}catch{}
+  return true;
+}
+try{applyActivity(JSON.parse(localStorage.getItem(paperKey)))}catch{}
 const topicsForPaper=['全部','设计工具','用户研究','用户体验','产品设计','前端交互'];
 const shortTopics=['全部','设计','研究','体验','产品','前端'];
 function node(tag,css,label){
@@ -1623,36 +1627,38 @@ $('#paperMore').onclick=()=>{
 };
 async function refreshPaper(manual=false){
   if(syncing||$('#digest').hidden||document.hidden||location.protocol==='file:')return;
-  if(!manual&&Date.now()-Math.max(syncedAt,lastAttempt)<3600000)return;
+  if(!manual&&Date.now()-lastAttempt<3600000)return;
   const button=$('#paperRefresh'),status=$('#paperTime');
   syncing=true;lastAttempt=Date.now();button.disabled=true;
-  status.textContent='正在核对 GitHub 动态…';
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),22000);
-  let changes={},blocked=false;
+  if(manual)status.textContent='正在核对 GitHub 动态…';
+  let updated=false;
   try{
-    for(const item of paper.items){
-      if(controller.signal.aborted||blocked)break;
+    // Automatic checks cost one JSON read, not a burst of API calls per reader.
+    try{
+      const res=await fetch(activityURL,{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(6000)});
+      if(res.ok)updated=applyActivity(await res.json());
+    }catch{}
+    let partial=0;
+    if(manual){
+      const changes={},controller=new AbortController(),timer=setTimeout(()=>controller.abort(),24000);
       try{
-        const response=await fetch('https://api.github.com/repos/'+item.repo,{signal:controller.signal,credentials:'omit',cache:'no-cache'});
-        if(response.status===403||response.status===429){blocked=true;break}
-        if(!response.ok)continue;
-        const data=await response.json();
-        if(Number.isSafeInteger(data.stargazers_count)&&Number.isFinite(Date.parse(data.pushed_at))){
-          changes[item.repo]={stars:data.stargazers_count,pushed:data.pushed_at};
+        for(const item of paper.items){
+          if(controller.signal.aborted)break;
+          const res=await fetch('https://api.github.com/repos/'+item.repo,{signal:controller.signal,credentials:'omit',cache:'no-cache'});
+          if(res.status===403||res.status===429)break;
+          if(!res.ok)continue;
+          const data=await res.json(),value={stars:data.stargazers_count,pushed:data.pushed_at};
+          if(validActivity(value))changes[item.repo]=value;
         }
-      }catch{if(!navigator.onLine)break}
+      }catch{}finally{clearTimeout(timer)}
+      partial=Object.keys(changes).length;
+      if(partial===paper.items.length)updated=applyActivity({time:Date.now(),items:changes})||updated;
+      else for(const item of paper.items)Object.assign(item,changes[item.repo]);
     }
-    const count=Object.keys(changes).length;
-    if(count){
-      for(const item of paper.items)Object.assign(item,changes[item.repo]);
-      if(count===paper.items.length){
-        syncedAt=Date.now();
-        try{localStorage.setItem(paperKey,JSON.stringify({time:syncedAt,items:changes}))}catch{}
-      }
-      if(!$('#digest').hidden)drawPaper();
-    }
-    status.textContent=count===paper.items.length?syncText():count?'已刷新 '+count+' 项，其余沿用快照':'暂时无法刷新 · '+paperDate(syncedAt,true);
-  }finally{clearTimeout(timer);syncing=false;button.disabled=false}
+    if(!$('#digest').hidden&&(updated||partial))drawPaper();
+    status.textContent=!manual||partial===paper.items.length?syncText():
+      partial?'已刷新 '+partial+' 项，其余沿用快照':'使用最近快照 · '+paperDate(syncedAt,true);
+  }finally{syncing=false;button.disabled=false}
 }
 $('#paperJump').onclick=()=>{ $('#newTitle').focus({preventScroll:true});$('#newTitle').scrollIntoView({block:'start'}) };
 $('#paperRefresh').onclick=()=>refreshPaper(true);
