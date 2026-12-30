@@ -70,25 +70,6 @@ h1{font-size:clamp(29px,2.25vw,36px);font-weight:710;letter-spacing:-.04em;line-
 #choices button:hover strong,#choices button:hover,#moreTips:hover,.open-skill:hover,.link-list a:hover{color:var(--blue)}
 /* Feature and prompts */
 #lead,#promptSection{min-width:0;border-radius:var(--radius)}
-#lead{position:relative;overflow:hidden;background:linear-gradient(116deg,#141731 4%,#222364 63%,#35399a);color:#fff}
-#orbit{position:absolute;right:-7%;width:48%;height:auto;top:50%;transform:translateY(-50%);pointer-events:none}
-#lead article{height:100%;display:flex;flex-direction:column;align-items:flex-start;position:relative;padding:26px 28px;min-height:238px;justify-content:center}
-#lead article>p{max-width:min(71%,460px);font-size:14px;line-height:1.8;color:#e2e4f8;margin:16px 0 22px;text-wrap:pretty}
-#lead .card-top{gap:13px;max-width:85%}
-#lead .mark{width:46px;height:46px;border-radius:13px;background:white!important}
-#lead .identity h3{font-size:21px;letter-spacing:-.02em;line-height:1.45}
-#lead .purpose{color:#d8dcfa;font-size:13px}
-#lead .trigger-badge{display:none}
-#lead .card-actions{margin-top:auto;gap:8px}
-#lead .link-list{gap:8px;flex-wrap:wrap}
-#lead .link-list>*{font-size:13px;height:37px;border-radius:9px;font-weight:550;padding-inline:13px;background:#ffffff18;color:white;white-space:nowrap}
-#lead .link-list :is(.copy-skill,.copy-pack){color:#282e7a;background:#fff;font-weight:650}
-#lead .link-list :is(.copy-skill,.copy-pack):hover{background:#e1e6ff}
-#lead .link-list>*:hover,#lead .add-basket:hover{background:#ffffff38}
-#lead .link-list a:not([download]){display:none}
-#lead .open-skill:hover{color:white;text-decoration:underline;text-underline-offset:4px}
-#lead .add-basket{position:absolute;top:18px;right:18px;background:#191c5277;border-color:#ffffff6b;color:white}
-#lead .add-basket.added{background:white;color:var(--blue)}
 .prompt-head,.skill-head,.basket-head,.basket-item,.footer-inner{justify-content:space-between}
 h2{font-size:20px;line-height:1.45;letter-spacing:-.02em}
 #promptTitle,.skill-head h2{display:flex;align-items:center;gap:9px}
@@ -109,8 +90,8 @@ h2 small{font-size:13px;color:var(--faint);font-weight:450;font-variant-numeric:
 .view [aria-pressed=true]{background:white;color:#303650;box-shadow:0 1px 3px #16161614}
 .card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 article{min-width:0;cursor:pointer}
-#content article{background:white;border:1px solid var(--line);border-radius:15px;position:relative}
-#content article:hover{border-color:#c7caee}
+:is(#content,#lead) article{background:white;border:1px solid var(--line);border-radius:15px;position:relative}
+:is(#content,#lead) article:hover{border-color:#c7caee}
 .mark{display:inline-grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;overflow:hidden}
 .mark svg{width:24px;height:24px}
 .identity{min-width:0}
@@ -128,31 +109,31 @@ article p{font-size:14px;line-height:1.72;color:var(--sub);overflow-wrap:anywher
 .card-actions .icon{width:16px;height:16px}
 .use-tip,.copy-skill,.copy-pack,.copy-tip{color:var(--blue);height:35px;border-radius:8px;gap:6px}
 .link-list a{color:var(--sub);min-height:34px}
-#content article .link-list a{display:none}
-#content :is(.copy-skill,.copy-pack):hover,.preview:hover,#compare:hover,#explore:hover{color:#2425b0}
+:is(#content,#lead) article .link-list a{display:none}
+:is(#content,#lead) :is(.copy-skill,.copy-pack):hover,.preview:hover,#compare:hover,#explore:hover{color:#2425b0}
 .add-basket{position:relative;display:grid;place-items:center;width:34px;height:34px;border:1px solid #dfe3eb;border-radius:50%;color:#555d6e;flex:none}
 .add-basket:before,.add-basket:after{content:'';position:absolute;width:14px;height:1.7px;border-radius:3px;background:currentColor}
 .add-basket:after{transform:rotate(90deg);transition:transform .18s}
 .add-basket.added:after{transform:rotate(0)}
 .add-basket:hover{background:var(--soft);border-color:#cecefe;color:var(--blue)}
 .add-basket.added{background:var(--blue);color:#fff;border-color:var(--blue)}
-#content article{display:flex;flex-direction:column;padding:20px;gap:13px}
-#content .card-top{padding-right:40px}
-#content .add-basket{position:absolute;right:18px;top:22px}
-#content .card-actions{margin-top:auto;justify-content:space-between}
+:is(#content,#lead) article{display:flex;flex-direction:column;padding:20px;gap:13px}
+:is(#content,#lead) .card-top{padding-right:40px}
+:is(#content,#lead) .add-basket{position:absolute;right:18px;top:22px}
+:is(#content,#lead) .card-actions{margin-top:auto;justify-content:space-between}
 main.list #content{display:block;background:white;border-radius:var(--radius);border:1px solid var(--line)}
-main.list #content article{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-items:center;gap:4px 17px;border-radius:0;border:none;background:transparent;padding:20px 24px}
+main.list :is(#content,#lead) article{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-items:center;gap:4px 17px;border-radius:0;border:none;background:transparent;padding:20px 24px}
 main.list #content article:first-child{border-radius:var(--radius) var(--radius) 0 0}
 main.list #content article:last-child{border-radius:0 0 var(--radius) var(--radius)}
 main.list #content article:not([hidden])+article{border-top:1px solid var(--line)}
-main.list #content article:hover{background:#fafaff}
-main.list #content .card-top{display:contents}
-main.list #content .identity{display:flex;gap:11px;align-items:baseline;flex-wrap:wrap;grid-area:1/1;row-gap:1px;padding-left:58px}
-main.list #content .mark{grid-area:1/1/3/2}
-main.list #content .trigger-badge{grid-area:1/2/3/3;min-width:86px}
-main.list #content .card-actions{grid-area:1/3/3/4;margin:0;justify-content:flex-end;gap:10px}
-main.list #content .add-basket{position:relative;inset:auto;grid-area:1/4/3/5}
-main.list #content article>p{grid-area:2/1;margin-left:58px;max-width:70ch}
+main.list :is(#content,#lead) article:hover{background:#fafaff}
+main.list :is(#content,#lead) .card-top{display:contents}
+main.list :is(#content,#lead) .identity{display:flex;gap:11px;align-items:baseline;flex-wrap:wrap;grid-area:1/1;row-gap:1px;padding-left:58px}
+main.list :is(#content,#lead) .mark{grid-area:1/1/3/2}
+main.list :is(#content,#lead) .trigger-badge{grid-area:1/2/3/3;min-width:86px}
+main.list :is(#content,#lead) .card-actions{grid-area:1/3/3/4;margin:0;justify-content:flex-end;gap:10px}
+main.list :is(#content,#lead) .add-basket{position:relative;inset:auto;grid-area:1/4/3/5}
+main.list :is(#content,#lead) article>p{grid-area:2/1;margin-left:58px;max-width:70ch}
 .footer-inner{color:var(--faint);padding:12px 0 28px;font-size:12px}
 /* Secondary surfaces */
 #basketFab{position:fixed;z-index:16;left:18px;bottom:20px;width:calc(var(--side) - 36px);height:50px;border-radius:12px;justify-content:flex-start;gap:10px;padding-inline:14px;background:#242638;color:white;box-shadow:0 0 0 14px white;font-weight:550}
@@ -219,25 +200,16 @@ body:has(dialog[open]){overflow:hidden}
 #empty button{padding:9px 18px;background:var(--soft);color:var(--blue);border-radius:8px}
 /* Scan summaries, detail and art separation */
 .summary{display:none}
-#content article>p:not(.summary){display:none}
-#content .summary{display:block;text-wrap:pretty}
-#lead .card-top{max-width:calc(100% - 25px)}
-#lead .link-list .icon{width:15px;height:15px}
-#lead article>p{max-width:min(62%,430px)}
-#orbit{right:-8%;width:47%;mask-image:linear-gradient(90deg,transparent,#000 23%)}
+:is(#content,#lead) article>p:not(.summary){display:none}
+:is(#content,#lead) .summary{display:block;text-wrap:pretty}
 
-#lead .mark svg{width:29px;height:29px}
-
-#lead .link-list{gap:7px}
-#lead .card-actions{flex-wrap:wrap;gap:5px}
-#lead .link-list>*{padding-inline:12px}
-#content .card-top{padding-right:42px}
-main.list #content .card-actions{grid-column:3/4}
-main.list #content .identity{padding-left:57px}
-main.list #content article>p{margin-left:57px}
-main.list #content article{padding-block:21px}
-main.list #content .mark{align-self:center}
-main.list #content .identity h3{line-height:1.4}
+:is(#content,#lead) .card-top{padding-right:42px}
+main.list :is(#content,#lead) .card-actions{grid-column:3/4}
+main.list :is(#content,#lead) .identity{padding-left:57px}
+main.list :is(#content,#lead) article>p{margin-left:57px}
+main.list :is(#content,#lead) article{padding-block:21px}
+main.list :is(#content,#lead) .mark{align-self:center}
+main.list :is(#content,#lead) .identity h3{line-height:1.4}
 
 @media(min-width:981px) and (max-height:800px){
  .sidebar{padding-top:20px}
@@ -249,39 +221,26 @@ main.list #content .identity h3{line-height:1.4}
  :root{--g:30px;--side:214px;--bar:66px}
  .sidebar{padding-inline:14px}
  .brand{padding-left:22px;font-size:20px}
- #lead article{padding:22px}
- #lead .link-list>*{padding-inline:10px;font-size:12px}
- #lead article>p{font-size:14px;max-width:70%}
- #lead .identity h3{font-size:19px}
- main.list #content article{padding:18px 20px;column-gap:10px}
- #content .trigger-badge{font-size:12px}
- #content .card-actions{gap:5px}
- #content .identity h3{font-size:15px}
- #content .identity .purpose{font-size:12px}
+ main.list :is(#content,#lead) article{padding:18px 20px;column-gap:10px}
+ :is(#content,#lead) .trigger-badge{font-size:12px}
+ :is(#content,#lead) .card-actions{gap:5px}
+ :is(#content,#lead) .identity h3{font-size:15px}
+ :is(#content,#lead) .identity .purpose{font-size:12px}
  #basketFab{bottom:18px}
 }
 @media(max-width:1100px){
  :root{--side:193px;--g:24px}
  .nav-link{font-size:14px;gap:10px;padding-inline:12px}
- #lead article{padding:20px;min-height:234px}
- #lead .mark{width:38px;height:38px;border-radius:10px}
- #lead .identity h3{font-size:18px}
- #lead .card-top{gap:9px}
- #lead article>p{font-size:13px;max-width:74%}
- #lead .link-list>*{padding-inline:9px}
- #lead .add-basket{top:14px;right:14px}
- #lead .link-list :is(.copy-skill,.copy-pack){gap:4px}
- #orbit{width:46%;right:-12%}
- #content .card-top{gap:9px}
- #content .identity h3{font-size:15px}
- #content article>p{font-size:13px}
+ :is(#content,#lead) .card-top{gap:9px}
+ :is(#content,#lead) .identity h3{font-size:15px}
+ :is(#content,#lead) article>p{font-size:13px}
  .preview{font-size:13px}
  .library-tabs{gap:24px}
  .tools{gap:14px}
  .bar .brand{padding-left:19px;font-size:19px;gap:7px}
  .skill-head h2{font-size:19px}
- #content .trigger-badge{font-size:11px;min-width:76px}
- main.list #content .trigger-badge{min-width:76px}
+ :is(#content,#lead) .trigger-badge{font-size:11px;min-width:76px}
+ main.list :is(#content,#lead) .trigger-badge{min-width:76px}
 }
 @media(max-width:980px){
  :root{--side:0px;--bar:62px}
@@ -316,20 +275,14 @@ main.list #content .identity h3{line-height:1.4}
  :root{--g:19px}
  .library-tab .icon,#guide span,#guide:before,#find span{display:none}
  .bar:has(#searchBox:not([hidden])) .brand{font-size:0;gap:0}
- #lead .link-list>*{padding-inline:8px}
- #lead .link-list .icon{display:none}
- #lead .card-actions{gap:2px}
- #lead article{padding:19px}
- #lead article>p{max-width:78%;margin-bottom:16px}
- #lead .add-basket{width:30px;height:30px}
- #content .card-actions .icon{width:15px}
- .mode-box,#content .card-actions{font-size:12px}
+ :is(#content,#lead) .card-actions .icon{width:15px}
+ .mode-box,:is(#content,#lead) .card-actions{font-size:12px}
  #choices{grid-template-columns:1fr;padding-inline:16px}
  #choices button+button:nth-child(2){border-top:1px solid var(--line)}
- main.list #content article{padding:17px 16px}
+ main.list :is(#content,#lead) article{padding:17px 16px}
  .mark{width:36px;height:36px;border-radius:10px}
- main.list #content .identity{padding-left:48px}
- main.list #content article>p{margin-left:48px}
+ main.list :is(#content,#lead) .identity{padding-left:48px}
+ main.list :is(#content,#lead) article>p{margin-left:48px}
 }
 @media(max-width:720px){
  :root{--bar:59px;--g:16px;--radius:14px}
@@ -337,28 +290,20 @@ main.list #content .identity h3{line-height:1.4}
  .bar .brand{font-size:18px;letter-spacing:-.04em}
  .library-tabs{margin-left:auto;gap:18px}
  .tools{margin-left:20px;gap:10px}
- #lead article{min-height:206px;padding:21px}
- #lead article>p{font-size:14px;max-width:67%;line-height:1.7;margin:13px 0 18px}
- #lead .link-list>*{padding-inline:12px;font-size:13px}
- #lead .link-list .icon{display:block}
- #lead .card-actions{gap:6px}
- #lead .identity h3{font-size:19px}
- #lead .add-basket{top:16px;right:16px;width:32px;height:32px}
- #lead .card-top{gap:12px}
  .results-head{margin-bottom:14px}
  .skill-head{gap:8px;margin-bottom:12px}
  .skill-head h2{font-size:17px}
  #content.card-grid{grid-template-columns:1fr;gap:12px}
- main.list #content article{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:8px 6px;padding:17px 16px 12px}
- main.list #content .card-top{display:contents}
- main.list #content .identity{display:block;padding-left:49px;line-height:1.35}
- main.list #content .mark{grid-area:1/1}
- main.list #content .add-basket{grid-area:1/2}
- main.list #content .trigger-badge{grid-area:3/1;min-width:0;margin:0;font-size:12px}
- main.list #content .card-actions{grid-area:3/1/4/3;justify-self:end}
- main.list #content article>p{grid-column:1/-1;margin:0;font-size:14px}
- #content .identity h3{font-size:16px}
- #content :is(.copy-skill,.copy-pack){font-size:13px}
+ main.list :is(#content,#lead) article{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:8px 6px;padding:17px 16px 12px}
+ main.list :is(#content,#lead) .card-top{display:contents}
+ main.list :is(#content,#lead) .identity{display:block;padding-left:49px;line-height:1.35}
+ main.list :is(#content,#lead) .mark{grid-area:1/1}
+ main.list :is(#content,#lead) .add-basket{grid-area:1/2}
+ main.list :is(#content,#lead) .trigger-badge{grid-area:3/1;min-width:0;margin:0;font-size:12px}
+ main.list :is(#content,#lead) .card-actions{grid-area:3/1/4/3;justify-self:end}
+ main.list :is(#content,#lead) article>p{grid-column:1/-1;margin:0;font-size:14px}
+ :is(#content,#lead) .identity h3{font-size:16px}
+ :is(#content,#lead) :is(.copy-skill,.copy-pack){font-size:13px}
  .use-tip{min-height:36px}
  .basket-head,.basket-foot{padding:16px}
  .basket-actions button{padding-inline:6px}
@@ -394,16 +339,6 @@ main.list #content .identity h3{line-height:1.4}
  .nav-link .icon{display:none}
  .sidebar.unfold .nav-link{justify-content:center;padding:0}
  main{padding-top:19px}
- #lead article{padding:19px 17px;min-height:206px}
- #lead .mark{width:36px;height:36px}
- #lead .mark svg{width:23px;height:23px}
- #lead .card-top{max-width:calc(100% - 30px);gap:9px}
- #lead .identity h3{font-size:17px}
- #lead .purpose{font-size:12px}
- #lead article>p{font-size:13px;max-width:78%}
- #lead .link-list .icon{display:none}
- #lead .link-list>*{font-size:12px;padding-inline:9px}
- #lead .card-actions{gap:2px}
  .view button{width:30px}
  .skill-head h2{gap:5px}
 }
@@ -412,10 +347,6 @@ main.list #content .identity h3{line-height:1.4}
  .tools{gap:5px}
  .library-tab{font-size:13px}
  .unfold nav{grid-template-columns:repeat(2,minmax(0,1fr))}
- #lead .link-list>*{padding-inline:7px}
- #lead .link-list{gap:5px}
- #lead article>p{max-width:85%}
- #orbit{opacity:.62}
  .skill-head h2{font-size:16px}
  .skill-head h2 small{display:none}
  .view button{width:26px}
@@ -423,35 +354,16 @@ main.list #content .identity h3{line-height:1.4}
  .basket-actions button{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media print{.sidebar,header,#basketFab,#basketPanel,.card-actions,.add-basket,.view,#compare,#orbit,.mode-box{display:none!important}.layout,footer{margin:0;padding:0}#lead,#lead article>p,#lead .purpose{background:#fff;color:black}article{break-inside:avoid}}
+@media print{.sidebar,header,#basketFab,#basketPanel,.card-actions,.add-basket,.view,#compare,.mode-box{display:none!important}.layout,footer{margin:0;padding:0}#lead,#lead article>p,#lead .purpose{background:#fff;color:black}article{break-inside:avoid}}
 .lead-type{display:none}
-#lead .lead-type{display:inline-flex;align-items:center;font-size:12px;color:#d8dcfa;margin-left:9px}
-#lead .lead-type:before{content:'·';margin-right:9px}
-#lead article[data-key="20"] .mark{color:#6247df!important}
-#lead article>.card-top .identity{line-height:1.65}
-#lead article>p{max-width:min(62%,430px)}
-#orbit{mask-image:linear-gradient(90deg,transparent 5%,black 32%)}
-#content .trigger-badge{font-size:12px}
+:is(#content,#lead) .trigger-badge{font-size:12px}
 #suggestions span{white-space:normal}
-#lead .mark{flex-shrink:0}
-#lead .add-basket{background:#1a1e5bba}
 @media(min-width:981px){
  .searching .layout:before{display:none}
  .searching .layout,.searching footer{margin:0 auto;max-width:1180px}
  .searching #basketFab{width:50px;justify-content:center;box-shadow:0 4px 18px #12142622}
  .searching #basketFab .icon:last-child,.searching .basket-label{display:none}
  .searching #basketCount:not(:empty){position:absolute;right:-4px;top:-4px}
-}
-@media(max-width:1270px){
- #lead article>p{max-width:69%}
- #orbit{mask-image:linear-gradient(90deg,transparent 14%,black 38%)}
-}
-@media(max-width:1100px){
- #lead article>p{max-width:72%}
- #lead .lead-type{margin-left:6px}
- #lead .lead-type:before{margin-right:6px}
- #lead .link-list{gap:5px}
- #lead article>.card-top .identity{line-height:1.45}
 }
 @media(max-width:980px){
  #basketFab{width:100%;bottom:0;left:0;border-radius:0;background:#fff;color:var(--ink);font-weight:600;height:calc(50px + env(safe-area-inset-bottom));padding:0 var(--g) env(safe-area-inset-bottom);justify-content:flex-start;box-shadow:none;border-top:1px solid var(--line)}
@@ -463,86 +375,41 @@ main.list #content .identity h3{line-height:1.4}
  #basketCount:not(:empty){position:static}
  #basketPanel{bottom:calc(61px + env(safe-area-inset-bottom))}
  .footer-inner{padding-bottom:66px}
- #content .trigger-badge{font-size:11px}
-}
-@media(max-width:800px){
- #lead .lead-type{display:none}
- #lead .card-actions{gap:3px}
- #lead article>p{max-width:73%}
+ :is(#content,#lead) .trigger-badge{font-size:11px}
 }
 @media(max-width:720px){
- #lead article>p:not(.summary){display:none}
- #lead article>p.summary{display:block;max-width:68%;font-size:14px;color:#f1f2ff;margin-block:15px 18px}
- #lead article{min-height:194px}
- #lead .lead-type{display:inline-flex}
- #orbit{mask-image:linear-gradient(90deg,transparent 13%,black 43%)}
- main.list #content .trigger-badge{font-size:12px}
- #lead .card-top{max-width:95%}
- #lead .card-actions{gap:6px}
- #lead .link-list>*{height:37px}
-}
-@media(max-width:560px){
- #lead article{min-height:188px;padding-block:17px}
- #lead article>p.summary{max-width:69%;font-size:13px;line-height:1.7;margin-block:13px 17px;text-wrap:balance}
- #lead .lead-type{font-size:11px}
- #lead .card-actions{gap:3px}
- #lead .link-list>*{height:36px;padding-inline:8px}
- #lead .card-top{max-width:calc(100% - 29px)}
- #lead .open-skill{line-height:1.45}
+ main.list :is(#content,#lead) .trigger-badge{font-size:12px}
 }
 @media(max-width:379px){
- #lead .lead-type{display:none}
- #lead .link-list>*{padding-inline:6px}
- #lead .link-list{gap:4px}
- #lead .card-top{max-width:calc(100% - 28px)}
- #lead .identity h3{font-size:16px}
- #lead .mark{width:32px;height:32px}
- #lead article{padding-inline:14px}
- #lead .add-basket{right:11px;width:30px;height:30px}
  .basket-actions button{font-size:12px;white-space:nowrap}
 }
 /* Keep actions and summaries legible when the column narrows. */
-#lead article>p.summary{text-wrap:pretty}
 @media(max-width:720px){
- #content .trigger-badge{font-size:11px}
- #lead article[data-key="58"] .summary{max-width:67%}
- #lead .add-basket{background:#222665}
+ :is(#content,#lead) .trigger-badge{font-size:11px}
 }
 @media(max-width:420px){
- #lead article[data-key="58"] .summary{max-width:184px}
- #lead article[data-key="58"] .link-list{gap:5px}
- #lead .identity h3{letter-spacing:-.025em}
  #detailType{font-size:12px}
 }
 /* Resource type and trigger labels. */
 .kind{display:inline-flex;align-items:center;vertical-align:1px;font-size:12px;line-height:20px;padding:0 6px;border-radius:5px;white-space:nowrap;font-weight:600;background:#e4f6f2;color:#166456;margin-right:8px}
 [data-kind="Skill"] .kind{background:#eeedff;color:#4947cd}
 [data-kind="Skill 合集"] .kind{background:#f3eefe;color:#7940b9}
-main.list #content .kind{margin-right:-4px}
-#lead .kind{color:#e5e5ff;background:#ffffff21;line-height:19px;font-size:11px}
-#lead article>p{margin-block:12px 17px}
-#content .use-tip,#lead .use-tip{display:none}
+main.list :is(#content,#lead) .kind{margin-right:-4px}
+:is(#content,#lead) .use-tip{display:none}
 #detailBody .example .use-tip{display:flex;font-size:13px;font-weight:550;margin-top:6px}
 
 @media(max-width:720px){
- main.list #content .kind{margin-right:6px}
- #lead .kind,.kind{font-size:11px;padding-inline:5px}
- #lead .lead-type{margin-left:5px}
- #lead .lead-type:before{margin-right:5px}
+ main.list :is(#content,#lead) .kind{margin-right:6px}
+ .kind{font-size:11px;padding-inline:5px}
 }
 @media(max-width:379px){
- #lead .link-list>*{padding-inline:6px}
- main.list #content .copy-skill .icon{display:none}
+ main.list :is(#content,#lead) .copy-skill .icon{display:none}
  .skill-head h2{font-size:15px}
 }
 #detailBody .kind{display:none}
 #detailBody .lead-type{display:inline;font-size:12px;color:var(--sub)}
 #detailBody .lead-type:before{content:' · '}
 #detailBody .trigger-badge{display:none}
-@media(max-width:360px){
- #lead article[data-key="58"] .link-list>*{padding-inline:5px}
- #lead article[data-key="58"] .link-list{gap:3px}
-}
 /* Browse the individual skills without leaving the directory. */
 #connections.has-pack{width:min(680px,100vw - 24px);scroll-padding-top:178px}
 .has-pack .detail-bar{height:54px}
@@ -568,7 +435,7 @@ main.list #content .kind{margin-right:-4px}
 .pack-copy .icon{width:15px}
 .pack-copy:hover,.manual-filter:hover{background:var(--soft)}
 .pack-copy.copied{color:#07765a}
-.explicit,#content .trigger-badge.manual,.manual-filter[aria-pressed=true]{color:#98500d}
+.explicit,:is(#content,#lead) .trigger-badge.manual,.manual-filter[aria-pressed=true]{color:#98500d}
 .explicit{display:inline-block;margin-left:7px;background:#fff3df;padding:0 6px;border-radius:5px;font-weight:550;font-size:12px;vertical-align:1px}
 .manual-filter{border-radius:7px;padding:0 9px;border:1px solid var(--line);color:var(--sub);height:32px}
 .manual-filter[aria-pressed=true]{background:#fff3df;border-color:#f5cc99}
@@ -588,13 +455,10 @@ main.list #content .kind{margin-right:-4px}
  #detailBody .pack small{font-size:12px}
 }
 @media(max-height:480px){.pack-controls{position:static}}
-main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;align-self:flex-start}
+main:not(.list) :is(#content,#lead) [data-kind="Skill 合集"] .trigger-badge{margin:0;align-self:flex-start}
 @media(max-width:720px){
- main.list #content [data-kind="Skill 合集"] .trigger-badge{justify-self:start}
+ main.list :is(#content,#lead) [data-kind="Skill 合集"] .trigger-badge{justify-self:start}
 }
-.pack-note{display:none}
-#lead .pack-note{display:inline;font-size:12px;color:#eef0ff}
-#detailBody .pack-note{display:none}
 .copy-pack:hover{color:#2425b0}
 .copy-pack.copied{color:#07765a}
 #detailBody .copy-pack{font-weight:650}
@@ -605,35 +469,34 @@ main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;alig
  .has-pack #detailBody .add-basket{grid-area:1/2;justify-self:end}
 }
 
-#content .trigger-badge.prerequisite{color:#46539e}
-#content .trigger-badge.prerequisite:before{background:#6a79cc}
+:is(#content,#lead) .trigger-badge.prerequisite{color:#46539e}
+:is(#content,#lead) .trigger-badge.prerequisite:before{background:#6a79cc}
 #detailBody article>p strong{color:var(--ink);font-weight:600}
-#content [data-kind="Skill 合集"] .open-skill:hover{text-decoration:underline;text-underline-offset:4px}
+:is(#content,#lead) [data-kind="Skill 合集"] .open-skill:hover{text-decoration:underline;text-underline-offset:4px}
 #detailBody .copy-skill{font-weight:650}
 
-#lead [data-key="14"] .mark{color:#7442ce!important}
-#lead [data-key="17"] .mark{color:#418007!important}
-#lead [data-key="8"] .mark{color:#2657bc!important}
 /* The recommended resource, matching prompts and additional tools share one reading axis. */
 #highlights{display:grid;grid-template-columns:minmax(0,1fr);gap:27px;margin-bottom:29px}
-#lead{background:linear-gradient(112deg,#121631 1%,#20245c 60%,#363b99)}
-#orbit{width:min(39%,422px);height:auto;right:2%;opacity:.96;mask-image:linear-gradient(90deg,transparent 0%,black 15%)}
-#lead article{padding:23px 30px 24px;min-height:216px}
-#lead .card-top{gap:13px;max-width:66%}
-#lead .identity h3{font-size:23px;letter-spacing:-.025em}
-#lead .mark{width:48px;height:48px}
-#lead article>p{font-size:14px;line-height:1.7;max-width:min(55%,570px);text-wrap:balance;margin:11px 0 17px}
-#lead .link-list>*{font-size:14px;padding-inline:17px;gap:7px}
-#lead .link-list button .icon{display:block}
-#lead .card-actions{gap:10px}
-#lead .add-basket{top:20px;right:22px}
-.rank{display:none}
-#lead .rank{display:flex;align-items:center;gap:13px;margin:0 32px 13px 0;color:#e3e6ff;font-size:13px;line-height:1.5}
-.rank strong{font-weight:600;color:#f6f7ff}
-.rank a{color:#e3e6ff;gap:6px;font-size:13px;font-variant-numeric:tabular-nums}
-.rank a:hover{text-decoration:underline;text-underline-offset:4px}
-.rank strong:after{content:'';display:inline-block;height:11px;width:1px;background:#ffffff55;vertical-align:-1px;margin-left:13px}
-.rank svg{color:#ffd67e;width:15px;height:15px}
+/* The top pick shares the directory's row, grid and narrow-screen controls. */
+.rank{display:flex;align-items:center;gap:15px;margin-bottom:13px;flex-wrap:wrap;row-gap:4px}
+.rank h2{display:flex;align-items:center;gap:8px;font-size:20px;line-height:1.45;letter-spacing:-.015em}
+.rank h2 svg{width:23px;height:23px;flex:none}
+.rank a{font-size:13px;color:#60687c;gap:5px;font-variant-numeric:tabular-nums}
+.rank a svg{width:15px;height:15px;color:#c0820d}
+.rank a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+main #lead > article.resource-card{border:1px solid #a7aafb;border-radius:var(--radius);background:linear-gradient(106deg,#f2f2ff 0%,#fff 58%);transition:border-color .16s}
+main #lead > article.resource-card:hover,main #lead > article.resource-card:focus-within{border-color:#686dea}
+#lead .identity h3{font-size:18px}
+#lead .kind{background:#e6e6ff;color:#3939b4}
+#lead .add-basket:not(.added){color:var(--blue);border-color:#bcbff9}
+#lead :is(.copy-skill,.copy-pack){font-weight:650}
+@media(max-width:720px){
+ .rank{gap:5px 12px;margin-bottom:11px}
+ .rank h2{font-size:17px;gap:6px}
+ .rank h2 svg{width:20px;height:20px}
+ .rank a{font-size:12px}
+ #lead .identity h3{font-size:16px}
+}
 #promptSection{min-width:0;scroll-margin-top:100px}
 #promptTitle{font-size:20px}
 .prompt-head{margin-bottom:13px}
@@ -646,18 +509,14 @@ main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;alig
 #promptList .mark{width:27px;height:27px;border-radius:7px;background:#f0f1ff!important;color:#5155cb!important}
 #promptList .mark svg{width:17px;height:17px}
 #promptList .copy-tip,.copy-skill,.copy-pack,.pack-copy{color:var(--blue);font-size:13px;gap:6px;min-width:62px;width:auto;justify-content:center;border-radius:8px}
-#content .copy-skill,#content .copy-pack{min-width:62px;justify-content:center}
-#promptList .copy-tip:hover,#content .copy-skill:hover,#content .copy-pack:hover{background:var(--soft)}
-#promptList .copy-tip.copied,#content .copied{color:#07765a}
+:is(#content,#lead) .copy-skill,:is(#content,#lead) .copy-pack{min-width:62px;justify-content:center}
+#promptList .copy-tip:hover,:is(#content,#lead) .copy-skill:hover,:is(#content,#lead) .copy-pack:hover{background:var(--soft)}
+#promptList .copy-tip.copied,:is(#content,#lead) .copied{color:#07765a}
 .copied:is(.copy-tip,.copy-skill,.copy-pack,.pack-copy,.use-tip) svg{display:none!important}
 .prompt-hint{font-size:13px;color:var(--sub);line-height:1.6}
 #detailBody .prompt-hint{display:none}
 #detailBody .example .use-tip{margin-top:8px}
 @media(max-width:1100px){
- #lead article{padding:21px 23px;min-height:210px}
- #lead .identity h3{font-size:21px}
- #lead .mark{width:42px;height:42px}
- #orbit{width:40%;right:0}
  #promptList{padding:0 16px}
  #promptList article{grid-template-columns:minmax(218px,34%) minmax(0,1fr) auto;gap:12px}
  #promptList .preview{font-size:14px}
@@ -665,17 +524,6 @@ main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;alig
 }
 @media(max-width:720px){
  #highlights{gap:22px;margin-bottom:23px}
- #lead article{min-height:0;padding:18px}
- #lead .rank{font-size:12px;gap:10px;margin-bottom:12px}
- .rank strong:after{margin-left:10px}
- .rank a{font-size:12px;gap:5px}
- #lead .add-basket{top:13px;right:14px}
- #lead .identity h3{font-size:18px}
- #lead .mark{width:37px;height:37px}
- #lead .card-top{max-width:100%;gap:10px}
- #lead article>p.summary{font-size:13px;max-width:62%;margin:12px 0 15px;line-height:1.7}
- #lead .link-list>*{font-size:13px;padding-inline:13px;height:35px}
- #orbit{width:45%;right:-8%;max-width:258px;mask-image:linear-gradient(90deg,transparent 5%,black 34%)}
  #promptTitle{font-size:17px}
  .prompt-head{margin-bottom:11px}
  #promptList{padding:0 14px}
@@ -686,19 +534,7 @@ main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;alig
  #promptList .copy-tip{min-width:50px;gap:4px;font-size:12px}
  #promptList .copy-tip svg{width:14px}
 }
-@media(max-width:500px){
- #orbit{width:54%;right:-17%;top:58%;mask-image:linear-gradient(90deg,transparent 9%,black 46%)}
- #lead .identity h3{font-size:17px}
- #lead .card-top{max-width:90%}
- #lead .purpose{font-size:12px}
- #lead article>p.summary{max-width:66%}
-}
 @media(max-width:365px){
- #lead article{padding:16px 14px}
- #lead .card-top{max-width:95%}
- #lead .identity h3{font-size:16px}
- #lead .rank{gap:7px}
- .rank strong:after{margin-left:7px}
  #promptList{padding:0 10px}
  #promptList .mark{display:none}
  .manual-filter{padding-inline:4px}
@@ -781,7 +617,10 @@ main:not(.list) #content [data-kind="Skill 合集"] .trigger-badge{margin:0;alig
 <main class="list">
 <div class="results-head"><h1 id="heading">界面设计</h1><span id="count" role="status"></span><button id="compare" aria-controls="choices" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/></svg>怎么选<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button id="explore" hidden aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>随便逛逛</button></div>
 <section id="choices" hidden aria-label="按场景选择工具"></section>
-<section id="highlights"><div id="lead" hidden><canvas id="orbit" width="820" height="640" aria-hidden="true"></canvas></div><section id="promptSection" aria-labelledby="promptTitle">
+<section id="highlights"><section id="lead" aria-labelledby="leadTitle" hidden>
+<div class="rank"><h2 id="leadTitle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="#ffcc55" stroke="#a95d07" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M4.5 16.8 2 6.7l5.5 3.5L12 3l4.5 7.2L22 6.7l-2.5 10.1z"/><path d="M5 20h14"/></svg><span>首选 Skill</span></h2>
+<a target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.7 15.2 8.2 22.5 9.3 17.2 14.5 18.5 21.8 12 18.4 5.5 21.8 6.8 14.5 1.5 9.3 8.8 8.2Z"/></svg><span></span></a></div>
+</section><section id="promptSection" aria-labelledby="promptTitle">
 <div class="prompt-head"><h2 id="promptTitle">提示词 <small></small></h2>
 <button id="moreTips" aria-expanded="false" aria-controls="promptList"></button></div><div id="promptList"></div>
 </section></section>
@@ -1024,48 +863,6 @@ const $ = selector => document.querySelector(selector);
 const input = $('#search'), panel = $('#basketPanel'), guide = $('#guidePanel');
 const basketButton = $('#basketFab'), guideButton = $('#guide'), copyButton = $('#basketCopy');
 const main = $('main'), nav = $('nav'), basket = new Map();
-// Render an original wire sculpture once per step, at print density.
-function drawOrbit(step){
-  const canvas=$('#orbit');
-  if(canvas.dataset.step===step)return;
-  canvas.dataset.step=step;
-  const ctx=canvas.getContext('2d');
-  if(!ctx)return;
-  const index=['ui','brief','motion','model','demo','build','review','dev','style'].indexOf(step);
-  const period=2*Math.PI, strands=74, slices=198, wave=2+index%3;
-  const phase=[.1,.8,.32,1.2,.92,.53,1.8,2.4,.59][index]||0;
-  const plot=(a,w)=>{
-    const twist=wave*a/2+phase,r=98+w*50*Math.cos(twist)+14*Math.sin(wave*a+.2),
-      y=r*Math.sin(a),x=r*Math.cos(a),z=w*52*Math.sin(twist)+30*Math.cos(wave*a+phase);
-    const tilt=.72,rot=-.54,v=y*Math.cos(tilt)-z*Math.sin(tilt),d=y*Math.sin(tilt)+z*Math.cos(tilt);
-    const scale=1.06+0.0012*d;
-    return [(x*Math.cos(rot)-v*Math.sin(rot))*scale,(x*Math.sin(rot)+v*Math.cos(rot))*scale,d];
-  };
-  ctx.resetTransform();ctx.clearRect(0,0,820,640);
-  ctx.translate(434,329);ctx.scale(2.28,2.28);
-  const pieces=[];
-  for(let i=0;i<slices;i++){
-    const a=period*i/slices;
-    pieces.push({a,d:plot(a,0)[2]});
-  }
-  pieces.sort((a,b)=>a.d-b.d);
-  for(const {a,d} of pieces){
-    const end=a+period*1.08/slices;
-    const back=[plot(a,-1),plot(a,1),plot(end,1),plot(end,-1)];
-    ctx.beginPath();
-    for(const [x,y] of back)ctx.lineTo(x,y);
-    ctx.closePath();ctx.fillStyle='rgba(24,34,135,.59)';ctx.fill();
-    for(let i=0;i<=strands;i++){
-      const w=2*i/strands-1,[x,y,z]=plot(a,w),[u,v]=plot(end,w);
-      const l=(z+145)/290,light=.5+.5*Math.sin(a*3.5+w*1.7+phase);
-      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);
-      ctx.lineWidth=i===0||i===strands?1.2:.54;
-      ctx.strokeStyle='hsla('+(217+26*light+14*w)+',100%,'+(43+25*l+20*light+7*w)+'%,'+(.61+.32*l)+')';
-      ctx.stroke();
-    }
-  }
-}
-
 const tabs=[...document.querySelectorAll('.library-tab')];
 const categories=[...nav.querySelectorAll('[data-cat]')];
 const modes=[...document.querySelectorAll('[data-trigger-filter]')];
@@ -1392,14 +1189,8 @@ const cards=[...document.querySelectorAll('#content article,#referenceLibrary ar
   if(library==='agent'){
     const repo=Array.from(card.querySelectorAll('.link-list a'),a=>a.hostname==='github.com'?a.pathname.split('/').slice(1,3).join('/'):'').find(Boolean);
     if(repo&&githubStars[repo]!=null){
-      const rank=document.createElement('div'),link=document.createElement('a');
-      rank.className='rank';
-      rank.innerHTML='<strong>本阶段推荐</strong>';
-      link.href='https://github.com/'+repo;link.target='_blank';link.rel='noopener noreferrer';
-      link.title=repo+' · 本阶段仓库星数最高 · '+starsAsOf;
-      link.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.7 15.2 8.2 22.5 9.3 17.2 14.5 18.5 21.8 12 18.4 5.5 21.8 6.8 14.5 1.5 9.3 8.8 8.2Z"/></svg>';
-      link.append(githubStars[repo].toLocaleString('en-US')+' GitHub Stars');
-      rank.append(link);card.prepend(rank);card.dataset.stars=githubStars[repo];
+      card.dataset.repo=repo;
+      card.dataset.stars=githubStars[repo];
     }
     const tag=document.createElement('span');
     tag.className='kind';tag.textContent=kind;
@@ -1432,9 +1223,6 @@ const cards=[...document.querySelectorAll('#content article,#referenceLibrary ar
       badge.className='trigger-badge '+(pack.requires?'prerequisite':'manual');
       badge.textContent=pack.requires||(count===pack.items.length?'需主动调用':'部分需主动调用');
       card.querySelector('.card-actions').before(badge);
-      const note=document.createElement('span');
-      note.className='pack-note';note.textContent=badge.textContent;
-      card.querySelector('.card-actions').append(note);
     }
   }
   const lead=featured.indexOf(key);
@@ -1592,7 +1380,11 @@ function applyLibrary(){
     const el=recommended.card;
     el.hidden=false;
     if(last!==el)lead.append(el);
-    drawOrbit(current.dataset.step);
+    $('#leadTitle span').textContent=recommended.kind.startsWith('Skill')?'首选 Skill':'首选'+recommended.kind;
+    const link=lead.querySelector('.rank a');
+    link.href='https://github.com/'+el.dataset.repo;
+    link.title=el.dataset.repo+' · 本阶段仓库星数最高 · '+starsAsOf;
+    link.querySelector('span').textContent=recommended.stars.toLocaleString('en-US')+' GitHub Stars';
   }
   showTips(!q&&trigger==='pack'&&active==='all'?[]:tips);
   $('.skill-head').hidden=refs||!remaining.length;
@@ -1809,7 +1601,6 @@ function showDetail(key,back=false){
   const add=copy.querySelector('.add-basket');
   if(add)copy.querySelector('.card-actions').append(add);
   copy.classList.remove('recommended');
-  copy.querySelector('.rank')?.remove();
   if(copy.querySelector('.open-skill')){
     const head=copy.querySelector('h3');head.textContent=head.textContent;
     const example=document.createElement('div');example.className='example';
