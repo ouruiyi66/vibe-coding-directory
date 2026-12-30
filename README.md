@@ -17,7 +17,7 @@
 
 在线版先展示内置快照。[Sync design activity](https://github.com/ouruiyi66/vibe-coding-directory/actions/workflows/digest-live.yml) 在每小时第 47 分钟读取当期项目的推送时间和星数，只将 live.json 发布到独立的 digest-data 分支。打开 GitHub 项目区时尝试同步，保持可见时每小时检查一次，也可以点「刷新动态」直接查询 GitHub。遇到限流或断网时保留已有数据。离线打开 HTML 时只读取快照。
 
-「新项目」与跟踪项目共用一份列表。每日任务筛选近 60 天内创建的项目，按主题、许可信息、星数和重复性过滤，控制各领域数量。点「复制」获取 Codex 接入指令，或点 ＋ 与技能一起收集。项目本身不会自动安装。维护跟踪清单和筛选规则请查看 [.github/scripts/refresh_digest.py](.github/scripts/refresh_digest.py)。
+项目按主要使用方式标注类型，如 Skill、Skill 合集、MCP、插件、组件库和独立应用。已核对的类型保存在 `REVIEWED_TYPES`。每日新增项目按仓库简介识别，信息不足时显示「待分类」。类型可搜索，也会参与「全部资源」中的类型筛选。「新」单独标记近 60 天内创建的仓库。每日任务筛选近 60 天内创建的项目，按主题、许可信息、星数和重复性过滤，控制各领域数量。点「复制」获取 Codex 接入指令，或点 ＋ 与技能一起收集。项目本身不会自动安装。维护跟踪清单和筛选规则请查看 [.github/scripts/refresh_digest.py](.github/scripts/refresh_digest.py)。
 
 ## 按任务找资源
 

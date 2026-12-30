@@ -67,6 +67,56 @@ SCENARIOS = {
 }
 
 
+# Classify by the main way to use a project, not by optional integrations.
+REVIEWED_TYPES = {
+    'nexu-io/open-design': '独立应用',
+    'ZSeven-W/op-studio': '独立应用',
+    'storytold/figcraft': '独立应用',
+    'itmeo/webgradients': '素材库',
+    'cassiocassio/bristlenose': '独立应用',
+    'cookiy-ai/user-research-skill': 'Skill',
+    'kirstenhosic/user-research-assistant': 'Skill',
+    'microsoft/Genesia': '工具包',
+    'FigmaAI/klever': 'Figma 插件',
+    'keen-mcp/hallwaytest': 'MCP',
+    'shahvatsalofficial/rachnasutra': 'Skill 合集',
+    'imsaif/aiex': '独立应用',
+    'franklinxkk/ai-delivery-spec': 'Skill',
+    'alextraykov/glyph-kit': 'Skill',
+    'punt-labs/prfaq': 'Claude Code 插件',
+    'AxWise-GmbH/axwise-flow': 'MCP',
+    'onlook-dev/onlook': '独立应用',
+    'reshaped-ui/reshaped': '组件库',
+    'xintu1314/screenbench': 'MCP',
+    'lobehub/lobe-mygo': '组件库',
+    'inspicado/skills': 'Skill',
+    'Hui4691/Gex_Echo': '命令行工具',
+    'wizstar-ai/d2c': 'Skill',
+    'Kaivian/ui-ux-agent-skills': 'Skill 合集',
+}
+TYPE_RULES = [
+    (r'\bfigma (?:design )?plugin\b|figma\s*插件', 'Figma 插件'),
+    (r'\bclaude code plugin\b', 'Claude Code 插件'),
+    (r'\b(?:agent|codex|claude(?: code)?|design|ux|ui|research) skills\b|\bskills (?:pack|collection|bundle)\b|\b\d+ (?:agent )?skills\b|技能合集', 'Skill 合集'),
+    (r'\b(?:agent|codex|claude(?: code)?|design|ux|ui|research) skill\b|\bskill\.md\b|\bskill for\b', 'Skill'),
+    (r'\bmcp[ -](?:server|service|toolkit)\b|mcp\s*服务', 'MCP'),
+    (r'\b(?:ui components?|component library|ui kit|react components?)\b|组件库', '组件库'),
+    (r'\b(?:plugin|extension)\b|插件', '插件'),
+    (r'\b(?:desktop|web|native|mobile|standalone) (?:application|app)\b|桌面应用|独立应用', '独立应用'),
+    (r'\b(?:cli tool|command.line tool)\b|命令行工具', '命令行工具'),
+    (r'\b(?:toolkit|sdk)\b|工具包', '工具包'),
+]
+
+
+def project_kind(item):
+    if item['repo'] in REVIEWED_TYPES:
+        return REVIEWED_TYPES[item['repo']]
+    for pattern, kind in TYPE_RULES:
+        if re.search(pattern, item.get('description', ''), re.I):
+            return kind
+    return '待分类'
+
+
 def api(path):
     headers = {'User-Agent': 'vibe-coding-directory'}
     if os.getenv('GH_TOKEN'):
@@ -105,7 +155,7 @@ def build(html, previous, now, get=api, delay=2):
             if meta['archived'] or meta['disabled']:
                 continue
             item = dict(repo=repo, topic=topic, title=title, note=note,
-                        pushed=meta['pushed_at'], stars=meta['stargazers_count'])
+                        pushed=meta['pushed_at'], stars=meta['stargazers_count'], created=meta.get('created_at'))
         except (OSError, KeyError, ValueError) as error:
             print(f'::warning::{repo} unavailable ({error})')
             if repo not in cached:
@@ -137,7 +187,10 @@ def build(html, previous, now, get=api, delay=2):
     for item in sorted(found.values(),key=lambda i:-i['stars']):
         if sum(i['topic']==item['topic'] for i in new) < (1 if item['topic']=='前端交互' else 2):
             new.append(item)
-    return dict(updated=stamp,discovered=stamp if successes else previous.get('discovered',previous.get('updated',stamp)),items=items,new=new[:6])
+    new = new[:6]
+    for item in items + new:
+        item['kind'] = project_kind(item)
+    return dict(updated=stamp,discovered=stamp if successes else previous.get('discovered',previous.get('updated',stamp)),items=items,new=new)
 
 
 def write(data):

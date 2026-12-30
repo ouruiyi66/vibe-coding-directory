@@ -39,7 +39,7 @@ jobs:
               try:
                   data = api('repos/' + repo)
               except (OSError, ValueError):
-                  if 'created' in project:
+                  if project in edition['new']:
                       continue
                   raise
               items[repo] = {'stars': data['stargazers_count'], 'pushed': data['pushed_at']}

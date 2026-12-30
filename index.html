@@ -601,7 +601,11 @@ main:not(.list) :is(#content,#paperList) [data-kind="Skill 合集"] .trigger-bad
 .skill-head h2{letter-spacing:-.015em}
 .copy-skill,.copy-pack{font-weight:550}
 #paperList .mark,.basket-flight .mark:has(svg[viewBox="0 0 24 24"]:only-child):not([style]){background:#eef0f7;color:#485570}
-#paperList .kind{background:#eef0f6;color:#525d75}
+#paperList .project-tags{display:inline-flex;align-items:center;gap:5px;margin-right:7px;vertical-align:1px}
+main #paperList .project-tags .kind{margin:0}
+main.list #paperList .project-tags{margin-right:-4px}
+@media(max-width:720px){main.list #paperList .project-tags{margin-right:6px}}
+.new-mark{font-size:11px;font-weight:650;line-height:18px;padding:0 4px;border-radius:5px;background:#fff0da;color:#944900}
 #paperList .purpose{overflow-wrap:anywhere}
 .project-link{display:block;color:inherit;text-align:left}
 .project-link:after{content:'';position:absolute;inset:0}
@@ -680,7 +684,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "和团队在同一个画布里改原型",
       "note": "把网页、演示稿和动效放进同一个工作区，边看方案边留反馈，让 AI 接着改。",
       "pushed": "2026-12-30T07:53:58Z",
-      "stars": 114071
+      "stars": 114071,
+      "created": "2026-04-28T04:25:20Z",
+      "kind": "独立应用"
     },
     {
       "repo": "ZSeven-W/op-studio",
@@ -688,7 +694,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "把矢量图、原型和三维场景放在一起编辑",
       "note": "做产品展示时，在同一编辑器里调整图形和立体场景，还能导出 GLB 模型。",
       "pushed": "2026-12-30T06:15:50Z",
-      "stars": 8162
+      "stars": 8162,
+      "created": "2026-02-17T10:51:46Z",
+      "kind": "独立应用"
     },
     {
       "repo": "storytold/figcraft",
@@ -696,7 +704,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "在协作画布上画界面、串原型",
       "note": "想试试开源设计工具时，可以从界面绘制、原型连接和多人协作这三步开始体验。",
       "pushed": "2026-12-30T05:17:17Z",
-      "stars": 6339
+      "stars": 6339,
+      "created": "2026-10-09T16:02:13Z",
+      "kind": "独立应用"
     },
     {
       "repo": "itmeo/webgradients",
@@ -704,7 +714,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "从 180 组渐变里挑一套配色",
       "note": "做封面或网页背景时，先看色彩过渡，再取用对应的 CSS、Figma 或 Sketch 素材。",
       "pushed": "2026-12-29T21:46:47Z",
-      "stars": 2516
+      "stars": 2516,
+      "created": "2017-01-08T10:33:28Z",
+      "kind": "素材库"
     },
     {
       "repo": "cassiocassio/bristlenose",
@@ -712,7 +724,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "从访谈记录里找出反复出现的主题",
       "note": "把多份访谈转写稿放在一起分析，回到受访者的原话核对每个判断。",
       "pushed": "2026-12-28T10:44:58Z",
-      "stars": 10
+      "stars": 10,
+      "created": "2026-01-30T18:19:50Z",
+      "kind": "独立应用"
     },
     {
       "repo": "cookiy-ai/user-research-skill",
@@ -720,7 +734,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "为一次用户研究安排访谈和问卷",
       "note": "从招募参与者到开展访谈和定量调查。也能先用模拟用户试跑问题，正式结论仍需真人验证。",
       "pushed": "2026-12-29T06:03:35Z",
-      "stars": 1522
+      "stars": 1522,
+      "created": "2026-04-10T13:29:47Z",
+      "kind": "Skill"
     },
     {
       "repo": "kirstenhosic/user-research-assistant",
@@ -728,7 +744,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "从研究问题写到调研报告",
       "note": "在 AI 对话里整理研究目标、准备问题，再把收集到的材料归纳成报告。",
       "pushed": "2026-12-24T12:55:32Z",
-      "stars": 45
+      "stars": 45,
+      "created": "2026-10-26T13:52:04Z",
+      "kind": "Skill"
     },
     {
       "repo": "microsoft/Genesia",
@@ -736,7 +754,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "用不同用户画像预演产品体验",
       "note": "招募真实用户前，先让模拟角色试走产品流程，找出值得在访谈里追问的地方。",
       "pushed": "2026-12-22T16:24:03Z",
-      "stars": 13
+      "stars": 13,
+      "created": "2026-11-23T07:00:06Z",
+      "kind": "工具包"
     },
     {
       "repo": "FigmaAI/klever",
@@ -744,7 +764,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "在 Figma 里预演可用性测试",
       "note": "用插件让智能体尝试完成原型里的任务，观察它在哪一步找不到下一次操作。",
       "pushed": "2026-12-29T16:14:36Z",
-      "stars": 15
+      "stars": 15,
+      "created": "2024-05-30T04:59:29Z",
+      "kind": "Figma 插件"
     },
     {
       "repo": "keen-mcp/hallwaytest",
@@ -752,7 +774,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "邀请真人试用你的设计",
       "note": "通过支持 MCP 的助手发起可用性测试，检查真实用户能否独立完成指定任务。",
       "pushed": "2026-12-22T18:01:30Z",
-      "stars": 35
+      "stars": 35,
+      "created": "2026-12-01T18:47:52Z",
+      "kind": "MCP"
     },
     {
       "repo": "shahvatsalofficial/rachnasutra",
@@ -760,7 +784,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "从无障碍问题定位到具体代码",
       "note": "离线检查前端界面，对照 WCAG 规则查看问题所在的文件和行号，方便和开发一起修正。",
       "pushed": "2026-12-30T05:38:47Z",
-      "stars": 7
+      "stars": 7,
+      "created": "2026-10-30T20:37:09Z",
+      "kind": "Skill 合集"
     },
     {
       "repo": "imsaif/aiex",
@@ -768,7 +794,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "用一张截图检查 AI 产品的体验",
       "note": "根据 AI 交互模式评估界面，看看哪些反馈还不够清楚、哪些设计值得先改。",
       "pushed": "2026-12-30T07:01:19Z",
-      "stars": 6
+      "stars": 6,
+      "created": "2025-04-18T06:59:10Z",
+      "kind": "独立应用"
     },
     {
       "repo": "franklinxkk/ai-delivery-spec",
@@ -776,7 +804,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "把模糊需求变成可验收的原型",
       "note": "从澄清需求开始，逐步形成 PRD 和交互原型，跟踪需求变化对验收的影响。",
       "pushed": "2026-12-30T07:49:59Z",
-      "stars": 43
+      "stars": 43,
+      "created": "2026-06-07T09:25:46Z",
+      "kind": "Skill"
     },
     {
       "repo": "alextraykov/glyph-kit",
@@ -784,7 +814,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "直接在对话里画出流程和线框图",
       "note": "讨论产品方案时，用文本图示快速表达页面布局、交互路径和动效，减少来回解释。",
       "pushed": "2026-12-09T20:10:38Z",
-      "stars": 91
+      "stars": 91,
+      "created": "2026-10-19T06:15:18Z",
+      "kind": "Skill"
     },
     {
       "repo": "punt-labs/prfaq",
@@ -792,7 +824,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "先写发布稿，再判断功能值不值得做",
       "note": "从用户能得到的好处倒推需求，用一份发布稿和常见问答梳理价值、证据与取舍。",
       "pushed": "2026-12-29T00:22:20Z",
-      "stars": 26
+      "stars": 26,
+      "created": "2026-02-13T19:29:27Z",
+      "kind": "Claude Code 插件"
     },
     {
       "repo": "AxWise-GmbH/axwise-flow",
@@ -800,7 +834,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "从访谈证据推导产品需求",
       "note": "把人物画像、访谈和证据分析串起来，整理成需求文档和团队交付说明。",
       "pushed": "2026-12-05T21:17:14Z",
-      "stars": 62
+      "stars": 62,
+      "created": "2025-05-08T10:09:08Z",
+      "kind": "MCP"
     },
     {
       "repo": "onlook-dev/onlook",
@@ -808,7 +844,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "在运行中的网页上直接调整样式",
       "note": "想改真实页面的间距和排版时，可以通过可视化操作调整界面，对应修改落到代码里。",
       "pushed": "2026-12-27T01:07:08Z",
-      "stars": 28808
+      "stars": 28808,
+      "created": "2024-06-25T19:16:02Z",
+      "kind": "独立应用"
     },
     {
       "repo": "reshaped-ui/reshaped",
@@ -816,7 +854,9 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "title": "让 Figma 和 React 共用一套组件",
       "note": "搭建设计系统时，对照设计稿和代码里的可访问组件，减少设计交付后重复造控件。",
       "pushed": "2026-12-29T22:06:04Z",
-      "stars": 2265
+      "stars": 2265,
+      "created": "2023-06-13T19:00:15Z",
+      "kind": "组件库"
     }
   ],
   "new": [
@@ -828,7 +868,8 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "created": "2026-11-30T14:56:27Z",
       "pushed": "2026-12-29T10:29:30Z",
       "note": "把多个页面放在一起，比对组件、间距和颜色是否一致。也能通过 MCP 连接编程助手。",
-      "description": "Multi-Screen UI Design Systems & Local MCP Visual Workbench for Claude Code, Cursor, Codex & Antigravity."
+      "description": "Multi-Screen UI Design Systems & Local MCP Visual Workbench for Claude Code, Cursor, Codex & Antigravity.",
+      "kind": "MCP"
     },
     {
       "repo": "lobehub/lobe-mygo",
@@ -838,7 +879,8 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "created": "2026-11-08T12:24:46Z",
       "pushed": "2026-12-04T06:30:54Z",
       "note": "制作原生 Go 桌面界面时，直接选用配套控件，让窗口、按钮和表单保持一致。",
-      "description": "🍭 Lobe MyGo - the UI kit for native Go apps: Lobe UI design language for MyGo, drawn on the GPU in pure Go"
+      "description": "🍭 Lobe MyGo - the UI kit for native Go apps: Lobe UI design language for MyGo, drawn on the GPU in pure Go",
+      "kind": "组件库"
     },
     {
       "repo": "inspicado/skills",
@@ -848,7 +890,8 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "created": "2026-12-07T12:46:28Z",
       "pushed": "2026-12-15T18:00:28Z",
       "note": "需要寻找同类产品的设计案例时，通过技能调用 Inspicado 的设计资料。使用前需连接 Inspicado MCP。",
-      "description": "Agent skills for product design research with the Inspicado MCP"
+      "description": "Agent skills for product design research with the Inspicado MCP",
+      "kind": "Skill"
     },
     {
       "repo": "Hui4691/Gex_Echo",
@@ -858,7 +901,8 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "created": "2026-12-18T03:00:30Z",
       "pushed": "2026-12-21T06:39:52Z",
       "note": "面对多角色、多流程的需求，用一套问题框架梳理业务约束，记录方案取舍。",
-      "description": "面向复杂业务系统的 AI 产品设计与决策框架 · An AI-powered product design and decision framework for complex business systems."
+      "description": "面向复杂业务系统的 AI 产品设计与决策框架 · An AI-powered product design and decision framework for complex business systems.",
+      "kind": "命令行工具"
     },
     {
       "repo": "wizstar-ai/d2c",
@@ -868,7 +912,8 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "created": "2026-12-21T07:59:45Z",
       "pushed": "2026-12-25T03:58:17Z",
       "note": "沿用项目里的设计系统，生成可交互的页面，再对照设计稿逐步修正偏差。",
-      "description": "From Figma to high-fidelity, interactive, maintainable frontend code. An AI skill that reuses your design system and automatically checks, fixes, and rechecks the UI in a real browser."
+      "description": "From Figma to high-fidelity, interactive, maintainable frontend code. An AI skill that reuses your design system and automatically checks, fixes, and rechecks the UI in a real browser.",
+      "kind": "Skill"
     },
     {
       "repo": "Kaivian/ui-ux-agent-skills",
@@ -878,7 +923,8 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
       "created": "2026-12-09T02:12:54Z",
       "pushed": "2026-12-19T12:00:12Z",
       "note": "检查不同屏幕的布局、无障碍和动效，适合希望在多个项目中沿用相同规范的团队。",
-      "description": "Universal UI/UX Design Skills & Agent Plugin for Claude Code, Cursor, OpenAI Codex, Antigravity & Gemini CLI — Design Systems, Accessibility (WCAG), UX Audit, Responsive Layout & Motion."
+      "description": "Universal UI/UX Design Skills & Agent Plugin for Claude Code, Cursor, OpenAI Codex, Antigravity & Gemini CLI — Design Systems, Accessibility (WCAG), UX Audit, Responsive Layout & Motion.",
+      "kind": "Skill 合集"
     }
   ]
 }</script>
@@ -1013,7 +1059,7 @@ main:not(.list) :is(#content,#paperList) .purpose{display:inline}
 <section id="digest" hidden aria-labelledby="paperTitle">
   <div class="paper-head"><h2 id="paperTitle">GitHub 项目</h2><div class="paper-sync"><span id="paperTime" role="status"></span><button id="paperRefresh" title="从 GitHub 获取最新推送时间和星数" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5"/></svg>刷新动态</button></div></div>
   <div id="paperList" role="region" class="card-grid" aria-label="GitHub 项目"></div>
-  <details><summary>项目怎么选，如何使用？</summary><p>本组按仓库星数或最近推送时间排序。点日期可查看提交记录。标有「新项目」的仓库创建于近 60 天，每天从 GitHub 按领域、许可和星数筛选，排除归档、分支副本和偏后端的项目。</p><p>点标题查看 GitHub 仓库，点「复制」获取 Codex 指令。技能、组件和独立工具的接入方式各有不同，请先核对来源和权限。点 ＋ 可加入技能篮，和工作流里的资源一起复制。</p><p id="discoveryDate"></p></details>
+  <details><summary>项目怎么选，如何使用？</summary><p>本组按仓库星数或最近推送时间排序。点日期可查看提交记录。「新」表示仓库在近 60 天内创建。每天从 GitHub 按领域、许可和星数筛选项目。</p><p>Skill 和合集供助手调用，MCP 需连接服务，插件需在对应软件中使用。组件库和素材库用于制作页面，独立应用需单独打开。</p><p>点标题查看 GitHub 仓库，点「复制」获取 Codex 指令。技能、组件和独立工具的接入方式各有不同，请先核对来源和权限。点 ＋ 可加入技能篮，和工作流里的资源一起复制。</p><p id="discoveryDate"></p></details>
 </section>
 </main></div>
 <dialog id="connections" aria-labelledby="detailTitle">
@@ -1397,6 +1443,10 @@ const collections={
 };
 function fitsMode(e,mode){
   if(mode==='all')return true;
+  if(!e.card){
+    const type={'Skill':'skill','Skill 合集':'pack','工作流':'workflow'}[e.kind]||'collection';
+    return type===mode;
+  }
   if(mode==='skill')return !!e.card.dataset.skill;
   const pack=collections[e.key];
   if(pack)return mode==='pack'||(mode==='manual'&&pack.items.some(item=>item[4]));
@@ -1457,6 +1507,10 @@ const paper=JSON.parse($('#digest-data').textContent);
 const paperKey='vibe-paper-live-v1';
 const activityURL='https://raw.githubusercontent.com/ouruiyi66/vibe-coding-directory/digest-data/live.json';
 const projects=paper.items.concat(paper.new);
+function isNewProject(item){
+  const age=Date.now()-Date.parse(item.created);
+  return age>=0&&age<60*86400000;
+}
 let syncedAt=Date.parse(paper.updated),syncing=false,lastAttempt=0;
 function validActivity(value){
   return Number.isSafeInteger(value?.stars)&&value.stars>=0&&typeof value.pushed==='string'&&Number.isFinite(Date.parse(value.pushed));
@@ -1543,14 +1597,20 @@ const projectTasks={
 function matchesTask(item,step){return !!projectTasks[step]?.includes(item.repo)}
 function newsItem(item){
   const row=node('article','resource-card news-row'),key='gh:'+item.repo;
-  Object.assign(row.dataset,{topic:item.topic,library:'digest',key,basketId:key,kind:'GitHub 项目'});
+  Object.assign(row.dataset,{topic:item.topic,library:'digest',key,basketId:key,kind:item.kind});
   const top=node('div','card-top'),mark=node('span','mark'),identity=node('div','identity'),h=node('h3');
   mark.setAttribute('aria-hidden','true');
   mark.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V5a3 3 0 0 1 3-3h13v15H7a2.5 2.5 0 0 0 0 5h2M20 17v5h-2M8 6h7M12 17v5l1.5-1 1.5 1v-5"/></svg>';
   h.append(projectLink(item,'project-link',item.title));
-  const tag=node('span','kind',item.created?'新项目':'GitHub');
-  if(item.created)tag.title=paperDate(item.created)+' 创建';
-  identity.append(h,tag,node('span','purpose',item.repo));
+  const tags=node('span','project-tags');
+  tags.append(node('span','kind',item.kind));
+  if(isNewProject(item)){
+    const badge=node('span','new-mark','新');
+    badge.title='近 60 天创建 · '+paperDate(item.created);
+    badge.setAttribute('aria-label',badge.title);
+    tags.append(badge);
+  }
+  identity.append(h,tags,node('span','purpose',item.repo));
   top.append(mark,identity);
   const copy=projectCopy.cloneNode(true);
   copy.dataset.label='复制';
@@ -1571,7 +1631,7 @@ function newsItem(item){
   return row;
 }
 function paperMatches(item,q){
-  return !q||normalize([item.repo,item.topic,item.title,item.note,item.description,item.created?'新项目':'','GitHub 设计小报 最近更新'].join(' ')).includes(normalize(q));
+  return !q||normalize([item.repo,item.topic,item.title,item.note,item.description,item.kind,isNewProject(item)?'新项目':'','GitHub 设计小报 最近更新'].join(' ')).includes(normalize(q));
 }
 let visibleProjects=[];
 function drawPaper(){
@@ -1684,7 +1744,7 @@ const projectCopy=$('#content .copy-skill').cloneNode(true);
 const records=new Map(cards.map(c=>[c.key,c]));
 function projectRecord(item){
   const key='gh:'+item.repo;
-  const entry={key,library:'digest',title:item.title||item.repo,repo:item.repo,kind:'GitHub 项目'};
+  const entry={key,library:'digest',title:item.title||item.repo,repo:item.repo,kind:item.kind||'开源项目'};
   records.set(key,entry);
   return entry;
 }
@@ -1813,7 +1873,9 @@ function applyLibrary(){
     if(sortBy==='recent')skills.sort(latest);
     else skills.sort((a,b)=>(b.stars??-1)-(a.stars??-1));
   }
-  const available=mode=>mode==='all'||skills.some(e=>fitsMode(e,mode));
+  const scopedProjects=refs?[]:matchedProjects.filter(item=>
+    (!domain||item.topic===domain.dataset.domain)&&(!parent||matchesTask(item,current.dataset.step)));
+  const available=mode=>mode==='all'||skills.some(e=>fitsMode(e,mode))||scopedProjects.some(item=>fitsMode(item,mode));
   if(catalog&&!available(trigger))trigger='all';
   const mode=catalog?trigger:'all';
   for(const b of modes)b.hidden=b.disabled=!available(b.dataset.triggerFilter);
@@ -1839,8 +1901,7 @@ function applyLibrary(){
     for(const section of sites.children)section.hidden=!section.querySelector('article:not([hidden])');
   }else content.append(...filtered.map(e=>e.card));
 
-  visibleProjects=refs||mode!=='all'?[]:matchedProjects.filter(item=>
-    (!domain||item.topic===domain.dataset.domain)&&(!parent||matchesTask(item,current.dataset.step)));
+  visibleProjects=scopedProjects.filter(item=>fitsMode(item,mode));
   const digest=$('#digest');
   digest.hidden=!visibleProjects.length;
   digest.classList.toggle('secondary',!!filtered.length);
