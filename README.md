@@ -27,8 +27,8 @@
 
 桌面侧栏直接列出设计任务。手机端点「设计工具」后可以选任务。各任务均可按星标或最近更新排序。
 
-- **设计工具** 包括[页面设计](https://ouruiyi66.github.io/vibe-coding-directory/#work/ui)、[视觉风格](https://ouruiyi66.github.io/vibe-coding-directory/#work/style)、[样式设计](https://ouruiyi66.github.io/vibe-coding-directory/#work/styling)、三维制作、演示视频、需求梳理和方案推演。选「视觉风格」确定整体方向，选「样式设计」细化颜色、字体、图标和组件。
-- **用户研究** 包括访谈准备和访谈分析。
+- **设计工具** 包括需求梳理、方案推演、[页面设计](https://ouruiyi66.github.io/vibe-coding-directory/#work/ui)、[视觉设计](https://ouruiyi66.github.io/vibe-coding-directory/#work/style)、三维制作和演示视频。搭布局、补状态选「页面设计」，定风格、搭配颜色和字体、精修图标与组件选「视觉设计」。
+- **用户研究** 包括案例调研、访谈准备和访谈分析。
 - **用户体验** 包括体验走查和测试验收。
 - **前端交互** 包括交互动效、设计还原和开发协作。
 
