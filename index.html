@@ -803,6 +803,43 @@ html:not([data-appearance=system]) .mode-system,html:not([data-appearance=light]
  .bar .tools{gap:1px}
  .bar .tools :is(#guide,#find,#appearanceButton){width:29px}
 }
+
+/* Direct task navigation */
+#taskHint{margin:-4px 0 20px;color:var(--sub);font-size:14px}
+#tasks .icon{display:none}
+@media(min-width:981px){
+  .sidebar>h2{display:none}
+  .sidebar #steps{gap:3px}
+  .sidebar #steps .nav-link{height:40px}
+  .sidebar #steps .nav-link[data-cat=all]{margin-bottom:2px}
+  #steps [data-cat=tools] .icon{display:none}
+  #steps [data-cat=tools],#steps .nav-heading{
+    margin:13px 0 4px;padding:0 15px;height:30px;display:flex;align-items:center;
+    color:var(--faint);font-size:12px;font-weight:600;letter-spacing:.04em;
+  }
+  #steps [data-cat=tools] small{display:block;margin-left:auto;font-size:12px;letter-spacing:0}
+  #steps [data-cat=tools]:is(:hover,.active){color:var(--blue)}
+  #steps .nav-heading{flex:none}
+  [data-theme=dark] #steps [data-cat=tools].active{border:0}
+  .sidebar{bottom:82px;padding-bottom:12px}
+}
+@media(min-width:981px) and (max-height:800px){
+  body .sidebar{padding-top:14px}
+  .sidebar #steps .nav-link{height:clamp(31px,4.6vh,37px)}
+  #steps [data-cat=tools],#steps .nav-heading{margin-top:7px;margin-bottom:1px;height:24px}
+}
+@media(max-width:980px){
+  #tasks.design-tasks{display:grid;grid-template-columns:repeat(8,1fr);gap:0;overflow:visible}
+  #tasks.design-tasks button{padding-inline:0;font-size:14px}
+  #taskHint{margin:0;font-size:13px}
+  #tasks.design-tasks:not([hidden])~#sortBar{margin-top:14px}
+}
+@media(max-width:720px){
+  #tasks.design-tasks{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border:0}
+  #tasks.design-tasks button{font-size:clamp(12px,3.55vw,14px);min-height:36px;border-radius:var(--radius)}
+  #tasks.design-tasks button[aria-pressed=true]{background:var(--soft)}
+  #tasks.design-tasks button:after{display:none}
+}
 </style></head>
 <body id="top" class="modern">
 <!-- Paired, local symbols: Lucide (light) and IBM Carbon (dark). -->
@@ -1193,7 +1230,7 @@ html:not([data-appearance=system]) .mode-system,html:not([data-appearance=light]
 </div></div></header>
 <aside id="guidePanel" hidden><strong>使用指南</strong>
 <h3>切换外观</h3><p>默认跟随系统。点右上角的外观图标可固定浅色或深色，选择会保存在当前浏览器。</p>
-<h3>按任务浏览</h3><p>先选领域，再选具体任务。点「怎么选」比较使用场景。点标题看详情，点「复制」获取 Codex 指令。按 / 搜索，按 Esc 退出。</p>
+<h3>按任务浏览</h3><p>在「设计工具」中按任务找资源。选「视觉风格」定方向，选「样式设计」调细节。点「怎么选」比较使用场景。点标题看详情，点「复制」获取 Codex 指令。按 / 搜索，按 Esc 退出。</p>
 <h3>星标最多</h3><p>技能和工具按 GitHub 仓库星数降序排列，同一仓库的技能共用星数。没有星数的排在末尾。星数同步于 <time id="starsDate"></time>。</p>
 <h3>最近更新</h3><p>技能与工具按首次在本站收录的时间排序。下方的 GitHub 项目按仓库最近推送时间排序，可在详情里查看提交记录。各组独立排序。</p>
 <h3>使用资源</h3><p>复制后粘贴到 Codex，让它检查环境、安装或配置资源并验证。登录和授权可能需要你操作。点卡片查看详情与来源。合集卡片复制全部技能，打开后可逐条复制。标有「需主动调用」的技能请在请求中写出名称。</p>
@@ -1202,30 +1239,32 @@ html:not([data-appearance=system]) .mode-system,html:not([data-appearance=light]
 <div class="wrap layout">
 <aside class="sidebar"><h2>资源分类</h2><nav id="steps" aria-label="设计资源分类">
 <button class="nav-link" data-cat="all" data-lib="" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-all"/><use href="#d-all"/></svg><span>全部资源</span><small></small></button>
-<button class="nav-link" data-cat="tools" data-lib="work" data-step="tools" data-domain="设计工具" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-tools"/><use href="#d-tools"/></svg><span>设计工具</span><small></small></button>
+<button class="nav-link" data-cat="tools" data-lib="work" data-step="tools" data-domain="设计工具" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-tools"/><use href="#d-tools"/></svg><span>设计工具</span><small>全部</small></button>
+<div class="nav-heading" id="otherHeading">研究与交付</div>
 <button class="nav-link" data-cat="research" data-lib="work" data-step="research" data-domain="用户研究" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-research"/><use href="#d-research"/></svg><span>用户研究</span><small></small></button>
 <button class="nav-link" data-cat="experience" data-lib="work" data-step="experience" data-domain="用户体验" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-experience"/><use href="#d-experience"/></svg><span>用户体验</span><small></small></button>
-<button class="nav-link" data-cat="product" data-lib="work" data-step="product" data-domain="产品设计" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-product"/><use href="#d-product"/></svg><span>产品设计</span><small></small></button>
 <button class="nav-link" data-cat="frontend" data-lib="work" data-step="frontend" data-domain="前端交互" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-frontend"/><use href="#d-frontend"/></svg><span>前端交互</span><small></small></button>
 </nav><button id="expandSteps" aria-label="展开全部分类" aria-expanded="false" aria-controls="steps"><svg class="icon" aria-hidden="true"><use href="#l-down"/><use href="#d-down"/></svg></button></aside>
 <main class="list">
 <div class="results-head"><h1 id="heading">全部资源</h1><span id="count" role="status"></span><button id="compare" aria-controls="choices" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#l-map"/><use href="#d-map"/></svg>怎么选<svg class="icon" aria-hidden="true"><use href="#l-down"/><use href="#d-down"/></svg></button><button id="explore" hidden aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#l-random"/><use href="#d-random"/></svg>随便逛逛</button></div>
 <div id="tasks" role="group" aria-label="按任务筛选" hidden>
 <button id="domainAll">全部</button>
-<button data-parent="tools" data-cat="group-1" data-lib="work" data-step="ui" data-order="4 68 73 77 72 75 45 10 13 48 14 12" aria-pressed="false"><span>页面设计</span><small></small></button>
-<button data-parent="tools" data-cat="group-2" data-lib="work" data-step="style" data-order="11 69 72 73 12 14 45 15 4" aria-pressed="false"><span>视觉风格</span><small></small></button>
-<button data-parent="tools" data-cat="model" data-lib="work" data-step="model" data-order="50 49 53 19 18" aria-pressed="false"><span>三维制作</span><small></small></button>
-<button data-parent="tools" data-cat="demo" data-lib="work" data-step="demo" data-order="27 68 52 54 21 16 25" aria-pressed="false"><span>演示视频</span><small></small></button>
+<button data-parent="tools" data-cat="group-1" data-lib="work" data-step="ui" data-order="4 73 77 75 45 10 13 48 12" data-hint="搭页面、排布局，补齐各种界面状态" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-tools"/><use href="#d-tools"/></svg><span>页面设计</span></button>
+<button data-parent="tools" data-cat="group-2" data-lib="work" data-step="style" data-order="11 69 68 12 4" data-hint="选择构图和视觉方向，统一品牌气质" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-color"/><use href="#d-color"/></svg><span>视觉风格</span></button>
+<button data-parent="tools" data-cat="styling" data-lib="work" data-step="styling" data-order="14 15 72 71 45 77" data-hint="细化配色、字体、图标和组件样式" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-tune"/><use href="#d-tune"/></svg><span>样式设计</span></button>
+<button data-parent="tools" data-cat="model" data-lib="work" data-step="model" data-order="50 49 53 19 18" data-hint="建模、布光，制作三维场景" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-box"/><use href="#d-box"/></svg><span>三维制作</span></button>
+<button data-parent="tools" data-cat="demo" data-lib="work" data-step="demo" data-order="27 68 52 54 21 16 25" data-hint="制作演示文稿、产品短片和操作演示" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-motion"/><use href="#d-motion"/></svg><span>演示视频</span></button>
+<button data-parent="tools" data-cat="group-4" data-lib="work" data-step="brief" data-order="59 76 60 22 16 24 25 23" data-hint="明确目标、使用场景和验收条件" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-chat"/><use href="#d-chat"/></svg><span>需求梳理</span></button>
+<button data-parent="tools" data-cat="plan" data-lib="work" data-step="plan" data-order="76 16 25 73 68" data-hint="梳理流程、比较方案，确定取舍" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#l-map"/><use href="#d-map"/></svg><span>方案推演</span></button>
 <button data-parent="research" data-cat="interview" data-lib="work" data-step="interview" data-order="" aria-pressed="false"><span>访谈准备</span><small></small></button>
 <button data-parent="research" data-cat="insights" data-lib="work" data-step="insights" data-order="" aria-pressed="false"><span>访谈分析</span><small></small></button>
 <button data-parent="experience" data-cat="audit" data-lib="work" data-step="audit" data-order="45 74 77 14 15 78" aria-pressed="false"><span>体验走查</span><small></small></button>
 <button data-parent="experience" data-cat="qa" data-lib="work" data-step="review" data-order="29 78 74 77 45 61 14 64 65" aria-pressed="false"><span>测试验收</span><small></small></button>
-<button data-parent="product" data-cat="group-4" data-lib="work" data-step="brief" data-order="59 76 60 22 16 24 25 23" aria-pressed="false"><span>需求梳理</span><small></small></button>
 <button data-parent="frontend" data-cat="group-3" data-lib="work" data-step="motion" data-order="20 70 67 17 13 7 51 18" aria-pressed="false"><span>交互动效</span><small></small></button>
 <button data-parent="frontend" data-cat="figma" data-lib="work" data-step="build" data-order="58 57 47 71 8 29" aria-pressed="false"><span>设计还原</span><small></small></button>
 <button data-parent="frontend" data-cat="group-5" data-lib="work" data-step="dev" data-order="46 23 66 62 63 64 65 61" aria-pressed="false"><span>开发协作</span><small></small></button>
-<button data-parent="product" data-cat="plan" data-lib="work" data-step="plan" data-order="76 16 25 73 68" aria-pressed="false"><span>方案推演</span><small></small></button>
 </div>
+<p id="taskHint" hidden></p>
 <div id="sortBar">
   <div id="sortOptions" role="group" aria-label="资源排序">
     <button data-sort="stars" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#l-star"/><use href="#d-star"/></svg>星标最多</button>
@@ -1266,8 +1305,8 @@ html:not([data-appearance=system]) .mode-system,html:not([data-appearance=light]
 <article data-kind="Skill" data-key="11" data-scenario="拿不准产品适合什么风格？结合受众搭配首屏构图、字体和图片，再检查不同屏宽下的效果。" data-summary="根据产品定位选构图、字体和图片，验证不同屏宽下的效果。" data-library="agent" data-group="group-2" data-related="4 top" data-tags="配色 排版 找风格 视觉方向 品牌" data-reason="还没想好网页整体要什么风格" class="resource-card" data-basket-id="item-11" data-trigger="auto" data-search="确定页面的视觉方向 Taste Skill design-taste-frontend https://github.com/Leonxlnx/taste-skill" data-skill="design-taste-frontend"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-pen"/><use href="#d-pen"/></svg></span><div class="identity"><h3>为网页确定整体视觉风格</h3><span class="purpose">Taste Skill</span></div></div><p>告诉它产品定位和目标用户，让它安排首屏构图、字体和图片，再用浏览器检查不同屏宽下的效果。主技能名为 design-taste-frontend。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/Leonxlnx/taste-skill#install" target="_blank" rel="noopener noreferrer">安装说明</a></div><button class="add-basket" data-add-basket="item-11" aria-pressed="false"></button></div></article>
 <article data-kind="Skill" data-key="45" data-scenario="用户看完页面还不知道该点哪里？先检查阅读顺序和信息层级，再调整间距、对齐和操作反馈。" data-summary="检查信息层级和阅读顺序，精修间距、对齐与交互反馈。" data-library="agent" data-group="group-2" data-related="15 design" data-tags="走查 检查设计 改版 美化 优化界面 视觉优化" data-reason="页面主次不清，想边评审边改" class="resource-card" data-basket-id="item-45" data-trigger="auto" data-search="评审并精修已有界面 Impeccable impeccable https://github.com/pbakaus/impeccable" data-skill="impeccable"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-tune"/><use href="#d-tune"/></svg></span><div class="identity"><h3>理清界面主次并精修细节</h3><span class="purpose">Impeccable</span></div></div><p>把页面交给它，用 critique 找出信息层级和阅读顺序的问题，再用 polish 调整间距、对齐和交互细节。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/pbakaus/impeccable#installation" target="_blank" rel="noopener noreferrer">安装说明</a></div><button class="add-basket" data-add-basket="item-45" aria-pressed="false"></button></div></article>
 <article data-kind="Skill" data-key="12" data-scenario="每块内容都套着相同的卡片？合并重复布局，减掉抢眼的渐变和装饰，让主要操作更突出。" data-summary="找出重复卡片、过度装饰和不合适的渐变，突出主要操作。" data-library="agent" data-group="group-2" data-related="45 design" data-tags="去AI味 改版 美化 优化界面" data-reason="卡片和装饰太多，想直接改页面" class="resource-card" data-basket-id="item-12" data-trigger="auto" data-search="去掉页面的模板感 unslop unslop https://github.com/heydamir/unslop" data-skill="unslop"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-design"/><use href="#d-design"/></svg></span><div class="identity"><h3>去掉网页的模板感</h3><span class="purpose">unslop</span></div></div><p>把现有页面交给它。它会找出抢眼的渐变、重复的装饰和混乱的间距，再结合产品内容改动代码，突出真正重要的操作。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/heydamir/unslop#install" target="_blank" rel="noopener noreferrer">安装说明</a></div><button class="add-basket" data-add-basket="item-12" aria-pressed="false"></button></div></article>
-<article data-kind="Skill" data-key="14" data-scenario="配色和字体单看都不错，放在一起却不协调？按产品类型挑选组合，再检查文字对比度。" data-summary="为产品搭配配色和字体，检查文字对比度与触控区域。" data-library="agent" data-group="group-2" data-related="15 design" data-tags="设计规范 设计系统 选字体 配色" data-reason="还没选好搭配的颜色和字体" class="resource-card" data-basket-id="item-14" data-trigger="auto" data-search="搭配颜色与字体 UI/UX Pro Max ui-ux-pro-max https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" data-skill="ui-ux-pro-max"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-color"/><use href="#d-color"/></svg></span><div class="identity"><h3>为产品搭配颜色和字体</h3><span class="purpose">UI/UX Pro Max</span></div></div><p>说出产品类型，比如预约小程序。它会推荐配色与字体组合，还能检查表单、触控区域和文字对比度。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#installation" target="_blank" rel="noopener noreferrer">安装说明</a></div><button class="add-basket" data-add-basket="item-14" aria-pressed="false"></button></div></article>
-<article data-kind="Skill 合集" data-key="15" data-scenario="整体布局已经定了，局部看着还别扭？可以先列出最值得改的细节，也能单独调整某个组件。" data-summary="按需选择评审或细节优化，处理圆角、投影和图标对齐。" data-library="agent" data-group="group-2" data-related="45 design" data-tags="UI检查 视觉走查 改版 美化" data-reason="布局已定，只想精修局部细节" class="resource-card" data-basket-id="item-15" data-trigger="collection" data-search="检查界面并精修细节 Jakub’s Skills  https://github.com/jakubkrehel/skills"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-pen"/><use href="#d-pen"/></svg></span><div class="identity"><h3>精修圆角、阴影和图标对齐</h3><span class="purpose">Jakub’s Skills</span></div></div><p>想知道页面哪里别扭，用 better-interface 获取按优先级排列的修改建议。只想调圆角、阴影和图标对齐，可以单选 better-ui。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/jakubkrehel/skills#install" target="_blank" rel="noopener noreferrer">挑选并安装技能</a></div><button class="add-basket" data-add-basket="item-15" aria-pressed="false"></button></div></article>
+<article data-kind="Skill" data-key="14" data-scenario="配色和字体单看都不错，放在一起却不协调？按产品类型挑选组合，再检查文字对比度。" data-summary="为产品搭配配色和字体，检查文字对比度与触控区域。" data-library="agent" data-group="styling" data-related="15 design" data-tags="设计规范 设计系统 选字体 配色" data-reason="还没选好搭配的颜色和字体" class="resource-card" data-basket-id="item-14" data-trigger="auto" data-search="搭配颜色与字体 UI/UX Pro Max ui-ux-pro-max https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" data-skill="ui-ux-pro-max"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-color"/><use href="#d-color"/></svg></span><div class="identity"><h3>为产品搭配颜色和字体</h3><span class="purpose">UI/UX Pro Max</span></div></div><p>说出产品类型，比如预约小程序。它会推荐配色与字体组合，还能检查表单、触控区域和文字对比度。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#installation" target="_blank" rel="noopener noreferrer">安装说明</a></div><button class="add-basket" data-add-basket="item-14" aria-pressed="false"></button></div></article>
+<article data-kind="Skill 合集" data-key="15" data-scenario="整体布局已经定了，局部看着还别扭？可以先列出最值得改的细节，也能单独调整某个组件。" data-summary="按需选择评审或细节优化，处理圆角、投影和图标对齐。" data-library="agent" data-group="styling" data-related="45 design" data-tags="UI检查 视觉走查 改版 美化" data-reason="布局已定，只想精修局部细节" class="resource-card" data-basket-id="item-15" data-trigger="collection" data-search="检查界面并精修细节 Jakub’s Skills  https://github.com/jakubkrehel/skills"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-pen"/><use href="#d-pen"/></svg></span><div class="identity"><h3>精修圆角、阴影和图标对齐</h3><span class="purpose">Jakub’s Skills</span></div></div><p>想知道页面哪里别扭，用 better-interface 获取按优先级排列的修改建议。只想调圆角、阴影和图标对齐，可以单选 better-ui。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/jakubkrehel/skills#install" target="_blank" rel="noopener noreferrer">挑选并安装技能</a></div><button class="add-basket" data-add-basket="item-15" aria-pressed="false"></button></div></article>
 <article data-kind="Skill" data-key="20" data-scenario="叫不出动效名称时，可以对照样例挑选效果，再复制参数或让助手直接应用到网页。" data-summary="从动效库挑选样例，复制参数或直接应用到网页。" data-library="agent" data-group="group-3" data-related="17 bencho" data-tags="动画 交互 转场 参数 样例" data-reason="叫不出动效名称，想看样例选" class="resource-card" data-basket-id="item-20" data-trigger="auto" data-search="看样例挑选动效 Motion Prompt motion-prompt https://github.com/showheyohtaki/motion-prompt https://showheyohtaki.github.io/motion-prompt/" data-skill="motion-prompt"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-motion"/><use href="#d-motion"/></svg></span><div class="identity"><h3>从动效样例里挑选动画参数</h3><span class="purpose">Motion Prompt</span></div></div><p>不知道动画叫什么时，先在示例库勾选喜欢的效果，复制参数给助手。安装技能后，还能让助手直接把选中的效果做进网页。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/showheyohtaki/motion-prompt#install" target="_blank" rel="noopener noreferrer">安装说明</a><a href="https://showheyohtaki.github.io/motion-prompt/" target="_blank" rel="noopener noreferrer">预览动效</a></div><button class="add-basket" data-add-basket="item-20" aria-pressed="false"></button></div></article>
 <article data-kind="Skill 合集" data-key="17" data-scenario="想让标题先出现、图片再随滚动展开时，接入 GSAP，安排每个元素出现的时机和速度。" data-summary="按滚动距离控制元素进场、画面衔接和动画节奏。" data-library="agent" data-group="group-3" data-related="20 codrops" data-tags="动效 动画 滚动动画 视差" data-reason="想精确控制多个元素的出场顺序" class="resource-card" data-basket-id="item-17" data-trigger="collection" data-search="编排滚动与转场动画 GSAP 官方 Skills  https://github.com/greensock/gsap-skills"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-touch"/><use href="#d-touch"/></svg></span><div class="identity"><h3>按滚动进度编排网页动画</h3><span class="purpose">GSAP 官方 Skills</span></div></div><p>让标题先出现，再让图片随滚动展开。这组技能教助手用 GSAP 控制先后顺序、时长和滚动位置。网页项目还需引入 GSAP。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/greensock/gsap-skills#installing" target="_blank" rel="noopener noreferrer">查看技能安装说明</a></div><button class="add-basket" data-add-basket="item-17" aria-pressed="false"></button></div></article>
 <article data-kind="Skill" data-key="7" data-scenario="想让访客往下滚动时从街道走进室内？把场景视频做成由滚动控制的网页。生成视频需要付费额度。" data-summary="将视频做成随滚动推进的沉浸式页面，生成视频需要付费额度。" data-library="agent" data-group="group-3" data-related="17 20 codrops" data-tags="3D 三维 滚动动效 滚动动画 有动效 产品官网" data-reason="想用滚动控制视频镜头" class="resource-card" data-basket-id="item-7" data-trigger="auto" data-search="做滚动推进的镜头动画 Scroll World scroll-world https://github.com/oso95/scroll-world" data-skill="scroll-world"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-motion"/><use href="#d-motion"/></svg></span><div class="identity"><h3>让视频镜头随页面滚动推进</h3><span class="purpose">Scroll World</span></div></div><p>给出品牌和场景顺序，它把生成的视频做成滚动网页。访客向下滚动时，镜头会从街道推进室内。生成视频需要付费额度。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/oso95/scroll-world#install" target="_blank" rel="noopener noreferrer">安装说明</a></div><button class="add-basket" data-add-basket="item-7" aria-pressed="false"></button></div></article>
@@ -1301,11 +1340,11 @@ html:not([data-appearance=system]) .mode-system,html:not([data-appearance=light]
 <article data-kind="Skill" data-key="54" data-scenario="产品原理或步骤很难用文字说清时，按脚本制作三维场景和图解，逐步演示，配上字幕后导出。" data-summary="用三维场景和图解讲清操作流程，配好字幕后导出。" data-library="agent" data-group="demo" data-related="16 montage" data-tags="解说 视频 动画 产品演示" data-reason="要逐步讲清操作或原理" class="resource-card" data-basket-id="item-54" data-trigger="auto" data-search="制作流程解说视频 Explainer Video explainer-video https://github.com/doorlessai/explainer-video" data-skill="explainer-video"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-box"/><use href="#d-box"/></svg></span><div class="identity"><h3>用解说视频演示操作流程</h3><span class="purpose">Explainer Video</span></div></div><p>把产品原理或操作流程写成脚本，选好画面风格，它会用三维场景和图解演示每一步，配上字幕并导出视频。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/doorlessai/explainer-video#quick-start" target="_blank" rel="noopener noreferrer">安装说明</a></div><button class="add-basket" data-add-basket="item-54" aria-pressed="false"></button></div></article>
 <article data-kind="Skill" data-key="21" data-scenario="想让角色像手捏的黏土一样动起来？给出故事梗概，选好材质和画面风格，再制作定格短片。" data-summary="从故事梗概开始，制作黏土等手工质感的定格短片。" data-library="agent" data-group="demo" data-related="52 atlas" data-tags="黏土 动画 视频 定格" data-reason="想做黏土等手工质感的动画" class="resource-card" data-basket-id="item-21" data-trigger="auto" data-search="制作定格动画短片 Lemo-Animi lemo-animi https://github.com/lemomo-ai/lemo-animi https://lemomo-ai.github.io/lemo-animi/" data-skill="lemo-animi"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-motion"/><use href="#d-motion"/></svg></span><div class="identity"><h3>把故事做成定格动画短片</h3><span class="purpose">Lemo-Animi</span></div></div><p>给一句故事梗概，选择黏土等材质风格，让它生成一段定格短片。先看样片，再按说明配置图像生成和视频工具。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/lemomo-ai/lemo-animi#install" target="_blank" rel="noopener noreferrer">安装说明</a><a href="https://lemomo-ai.github.io/lemo-animi/" target="_blank" rel="noopener noreferrer">看动画样片</a></div><button class="add-basket" data-add-basket="item-21" aria-pressed="false"></button></div></article>
 <article data-kind="Skill 合集" data-key="67" data-scenario="拖到一半松手会跳动，连点又从头播放？检查动画中断时的位置，让下一次动作自然接上。" data-summary="检查动画卡顿和连续点击，让拖拽、弹窗和转场自然衔接。" data-library="agent" data-group="group-3" data-related="70 bencho" data-tags="Emil Kowalski 动画 卡顿 掉帧 连点 手势 中断 原型 交互研究" data-reason="动效被打断后会跳回起点" class="resource-card" data-basket-id="item-67" data-trigger="collection" data-search="精修动效与手势反馈 Emil Skills  https://github.com/emilkowalski/skills"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-speed"/><use href="#d-speed"/></svg></span><div class="identity"><h3>让拖拽和连点时的动效更顺畅</h3><span class="purpose">Emil Skills</span></div></div><p>连续点击让动画重播，或拖到一半松手时画面突然跳动？用它检查中断、缓动和手势，逐项修复。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener noreferrer">合集仓库</a></div><button class="add-basket" data-add-basket="item-67" aria-pressed="false"></button></div></article>
-<article data-kind="Skill" data-key="68" data-scenario="同一款产品要交付多种材料时，先比较三种风格，再按选定的方向做原型、宣传图或演示稿。" data-summary="比较三种视觉方向，选定后做成网页、原型或演示稿。" data-library="agent" data-group="group-1" data-related="73 27 top" data-tags="Huashu Design 花叔设计 原型 幻灯片 PPTX App Store 宣传图" data-reason="要统一原型和宣传材料的风格" class="resource-card" data-basket-id="item-68" data-trigger="auto" data-search="从设计方向做到交付稿 花叔 Design huashu-design https://github.com/alchaincyf/huashu-design/blob/main/SKILL.md" data-skill="huashu-design"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-shapes"/><use href="#d-shapes"/></svg></span><div class="identity"><h3>让原型和宣传材料风格统一</h3><span class="purpose">花叔 Design</span></div></div><p>给出产品和目标用户，先看三个方向的草稿。选定后可继续做 App 原型、商店宣传图或可编辑的 PPT。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/alchaincyf/huashu-design/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">技能原文</a></div><button class="add-basket" data-add-basket="item-68" aria-pressed="false"></button></div></article>
+<article data-kind="Skill" data-key="68" data-scenario="同一款产品要交付多种材料时，先比较三种风格，再按选定的方向做原型、宣传图或演示稿。" data-summary="比较三种视觉方向，选定后做成网页、原型或演示稿。" data-library="agent" data-group="group-2" data-related="73 27 top" data-tags="Huashu Design 花叔设计 原型 幻灯片 PPTX App Store 宣传图" data-reason="要统一原型和宣传材料的风格" class="resource-card" data-basket-id="item-68" data-trigger="auto" data-search="从设计方向做到交付稿 花叔 Design huashu-design https://github.com/alchaincyf/huashu-design/blob/main/SKILL.md" data-skill="huashu-design"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-shapes"/><use href="#d-shapes"/></svg></span><div class="identity"><h3>让原型和宣传材料风格统一</h3><span class="purpose">花叔 Design</span></div></div><p>给出产品和目标用户，先看三个方向的草稿。选定后可继续做 App 原型、商店宣传图或可编辑的 PPT。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/alchaincyf/huashu-design/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">技能原文</a></div><button class="add-basket" data-add-basket="item-68" aria-pressed="false"></button></div></article>
 <article data-kind="Skill" data-key="69" data-scenario="标志放大好看，缩小就认不清？从品牌名称出发设计几版，检查单色和小尺寸效果，再导出图标。" data-summary="设计品牌标志，检查小尺寸和单色效果，导出所需文件。" data-library="agent" data-group="group-2" data-related="72 51 11" data-tags="品牌标识 商标 标志 logo favicon 矢量 SVG" data-reason="要兼顾品牌标志和浏览器小图标" class="resource-card" data-basket-id="item-69" data-trigger="auto" data-search="设计并交付品牌标志 Logo Design logo-design https://github.com/kaankiziltug/logo-design-skill/blob/main/skills/logo-design/SKILL.md" data-skill="logo-design"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-pen"/><use href="#d-pen"/></svg></span><div class="identity"><h3>设计可用于不同尺寸的品牌标志</h3><span class="purpose">Logo Design</span></div></div><p>从品牌名称和受众出发画出几版标志，检查缩到 16 像素后是否清晰，再导出 SVG 和网站图标。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/kaankiziltug/logo-design-skill/blob/main/skills/logo-design/SKILL.md" target="_blank" rel="noopener noreferrer">技能原文</a></div><button class="add-basket" data-add-basket="item-69" aria-pressed="false"></button></div></article>
 <article data-kind="Skill 合集" data-key="70" data-scenario="按钮按下没反馈，弹窗出现太突然？从免费示例里挑过渡效果，再调移动距离和速度。" data-summary="选用免费转场，为按钮、弹窗和卡片设置进出效果。" data-library="agent" data-group="group-3" data-related="transitions 67" data-tags="动效案例 弹窗 按钮 组件 过渡 转场 动画" data-reason="想给组件加现成的过渡效果" class="resource-card" data-basket-id="item-70" data-trigger="collection" data-search="给组件配上转场动效 Transitions.dev  https://github.com/Jakubantalik/transitions.dev"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-motion"/><use href="#d-motion"/></svg></span><div class="identity"><h3>给按钮和弹窗加过渡动画</h3><span class="purpose">Transitions.dev</span></div></div><p>对照案例挑选合适的动效，再调整距离和速度，补齐按下、展开与收起的反馈。只收录免费技能。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/Jakubantalik/transitions.dev" target="_blank" rel="noopener noreferrer">合集仓库</a></div><button class="add-basket" data-add-basket="item-70" aria-pressed="false"></button></div></article>
 <article data-kind="Skill" data-key="71" data-scenario="新页面要沿用现有网站的风格时，输入网址，提取配色、字体和间距，导出 CSS 变量并检查偏差。" data-summary="从网址提取设计变量，再对照规范检查实现偏差。" data-library="agent" data-group="figma" data-related="58 design" data-tags="designlang extract-design 字体 配色 间距 圆角 设计系统 Design Tokens 视觉还原" data-reason="有参考网址，想提取样式变量" class="resource-card" data-basket-id="item-71" data-trigger="auto" data-search="提取网站设计规范 Design Extract extract-design https://github.com/Manavarya09/design-extract/blob/main/skills/extract-design/SKILL.md" data-skill="extract-design"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-globe"/><use href="#d-globe"/></svg></span><div class="identity"><h3>从网站提取可复用的设计规范</h3><span class="purpose">Design Extract</span></div></div><p>输入可访问的网址，提取配色、字体、间距和圆角。可导出 CSS 变量，也能检查新页面哪些地方偏离了规范。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/Manavarya09/design-extract/blob/main/skills/extract-design/SKILL.md" target="_blank" rel="noopener noreferrer">技能原文</a></div><button class="add-basket" data-add-basket="item-71" aria-pressed="false"></button></div></article>
-<article data-kind="Skill" data-key="72" data-scenario="图标库里缺了几个图标时，参照已有样式补画 SVG，放回按钮里检查线宽、留白和居中。" data-summary="补画缺失的 SVG，统一线宽和视觉重心。" data-library="agent" data-group="group-1" data-related="69 58 45" data-tags="图标设计 SVG 图标库 线宽 居中 矢量图标" data-reason="缺少和现有图标配套的 SVG" class="resource-card" data-basket-id="item-72" data-trigger="auto" data-search="补画同风格的图标 Icon Design icon-design https://github.com/Jaksenc/icon-design/blob/main/skills/icon-design/SKILL.md" data-skill="icon-design"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-shapes"/><use href="#d-shapes"/></svg></span><div class="identity"><h3>照着现有风格补画图标</h3><span class="purpose">Icon Design</span></div></div><p>拿已有图标做参照，补画缺失的 SVG。放进真实按钮，在深浅背景和不同尺寸下检查线宽、留白与居中。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/Jaksenc/icon-design/blob/main/skills/icon-design/SKILL.md" target="_blank" rel="noopener noreferrer">技能原文</a></div><button class="add-basket" data-add-basket="item-72" aria-pressed="false"></button></div></article>
+<article data-kind="Skill" data-key="72" data-scenario="图标库里缺了几个图标时，参照已有样式补画 SVG，放回按钮里检查线宽、留白和居中。" data-summary="补画缺失的 SVG，统一线宽和视觉重心。" data-library="agent" data-group="styling" data-related="69 58 45" data-tags="图标设计 SVG 图标库 线宽 居中 矢量图标" data-reason="缺少和现有图标配套的 SVG" class="resource-card" data-basket-id="item-72" data-trigger="auto" data-search="补画同风格的图标 Icon Design icon-design https://github.com/Jaksenc/icon-design/blob/main/skills/icon-design/SKILL.md" data-skill="icon-design"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-shapes"/><use href="#d-shapes"/></svg></span><div class="identity"><h3>照着现有风格补画图标</h3><span class="purpose">Icon Design</span></div></div><p>拿已有图标做参照，补画缺失的 SVG。放进真实按钮，在深浅背景和不同尺寸下检查线宽、留白与居中。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/Jaksenc/icon-design/blob/main/skills/icon-design/SKILL.md" target="_blank" rel="noopener noreferrer">技能原文</a></div><button class="add-basket" data-add-basket="item-72" aria-pressed="false"></button></div></article>
 <article data-kind="Skill 合集" data-key="73" data-scenario="拿不准哪种排版更清楚？把同一份内容排成三版网页，放在一起比较，再细调选中的方案。" data-summary="把三种界面方案放在同一页对比，再按截图优化。" data-library="agent" data-group="group-1" data-related="68 77" data-tags="方案对比 三版 风格探索 比稿 截图 UX" data-reason="同一份内容想试三种排法" class="resource-card" data-basket-id="item-73" data-trigger="collection" data-search="并排比较三版界面 Oil UI  https://github.com/oil-oil/oil-ui"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-states"/><use href="#d-states"/></svg></span><div class="identity"><h3>并排比较三种界面布局</h3><span class="purpose">Oil UI</span></div></div><p>同一份内容试三种布局，做成可并排查看的 HTML。选定后沿操作流程检查体验，再微调动效。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/oil-oil/oil-ui" target="_blank" rel="noopener noreferrer">合集仓库</a></div><button class="add-basket" data-add-basket="item-73" aria-pressed="false"></button></div></article>
 <article data-kind="Skill 合集" data-key="74" data-scenario="上线前，检查首屏加载、点击响应和布局跳动，再验证用户能否通过键盘和读屏软件完成操作。" data-summary="定位页面变慢、布局跳动与键盘操作问题。" data-library="agent" data-group="qa" data-related="78" data-tags="Addy Osmani 可访问性 无障碍 Lighthouse 性能优化 加载速度 SEO 读屏 键盘" data-reason="发布前要检查性能和无障碍" class="resource-card" data-basket-id="item-74" data-trigger="collection" data-search="检查网页性能与无障碍 Web Quality Skills  https://github.com/addyosmani/web-quality-skills"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-speed"/><use href="#d-speed"/></svg></span><div class="identity"><h3>检查网页速度和无障碍体验</h3><span class="purpose">Web Quality Skills</span></div></div><p>检查首屏加载、点击响应和布局跳动，验证键盘与读屏操作。按影响排序，列出修复后要复测的项目。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/addyosmani/web-quality-skills" target="_blank" rel="noopener noreferrer">合集仓库</a></div><button class="add-basket" data-add-basket="item-74" aria-pressed="false"></button></div></article>
 <article data-kind="Skill" data-key="75" data-scenario="数字太多，看不出哪里异常？先排出指标主次，再选图表和对比基准，配好时间筛选。" data-summary="组织关键指标、图表、时间筛选和异常状态。" data-library="agent" data-group="group-1" data-related="10 77 14" data-tags="仪表盘 后台 图表 KPI dashboard 数据可视化 看板" data-reason="数据很多，想让异常一眼可见" class="resource-card" data-basket-id="item-75" data-trigger="auto" data-search="设计数据看板 Dashboard Design dashboard-design https://github.com/abdiraimov-otabek/dashboard-design-skill/blob/main/skills/dashboard-design/SKILL.md" data-skill="dashboard-design"><div class="card-top"><span class="mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#l-chart"/><use href="#d-chart"/></svg></span><div class="identity"><h3>让数据看板突出关键指标</h3><span class="purpose">Dashboard Design</span></div></div><p>把最需要关注的指标放到前面，选对图表和对比基准，处理缺失数据、筛选和小屏布局。</p><div class="card-actions"><div class="link-list"><a href="https://github.com/abdiraimov-otabek/dashboard-design-skill/blob/main/skills/dashboard-design/SKILL.md" target="_blank" rel="noopener noreferrer">技能原文</a></div><button class="add-basket" data-add-basket="item-75" aria-pressed="false"></button></div></article>
@@ -1466,6 +1505,15 @@ for(const domain of domains){
   const keys=children.flatMap(t=>t.dataset.order.split(' ')).filter(Boolean);
   domain.dataset.order=[...new Set(keys)].join(' ');
 }
+// The same controls live in the desktop sidebar or the compact task switcher.
+const wideNav=matchMedia('(min-width:981px)');
+const designTasks=tasks.filter(t=>t.dataset.parent==='tools');
+function placeDesignTasks(){
+  for(const button of designTasks)button.classList.toggle('nav-link',wideNav.matches);
+  if(wideNav.matches)$('#otherHeading').before(...designTasks);
+  else $('#domainAll').after(...designTasks);
+}
+placeDesignTasks();
 const modes=[...document.querySelectorAll('[data-trigger-filter]')];
 const collections={
   67:{repo:"emilkowalski/skills",items:[
@@ -1843,7 +1891,9 @@ function resourceStat(stars,iso,repo,project=false){
 // A new discovery appears in its domain immediately. Only show it in a task when it has been assigned.
 const projectTasks={
   ui:['nexu-io/open-design','storytold/figcraft','xintu1314/screenbench','lobehub/lobe-mygo','jubayer910/Loopo','salahudinalyb/SalkarsaUI'],
-  style:['itmeo/webgradients'],model:['ZSeven-W/op-studio'],demo:['nexu-io/open-design'],
+  style:['itmeo/webgradients','inspicado/skills'],
+  styling:['itmeo/webgradients','xintu1314/screenbench','lobehub/lobe-mygo','reshaped-ui/reshaped'],
+  model:['ZSeven-W/op-studio'],demo:['nexu-io/open-design'],
   interview:['cookiy-ai/user-research-skill','kirstenhosic/user-research-assistant','microsoft/Genesia'],
   insights:['cassiocassio/bristlenose','kirstenhosic/user-research-assistant'],
   audit:['imsaif/aiex','shahvatsalofficial/rachnasutra','Kaivian/ui-ux-agent-skills'],
@@ -1853,6 +1903,14 @@ const projectTasks={
   build:['onlook-dev/onlook','reshaped-ui/reshaped','wizstar-ai/d2c'],
   dev:['reshaped-ui/reshaped']
 };
+// Preserve the digest's separate discovery quotas while grouping the results by task.
+function projectDomain(item){
+  return item.topic==='产品设计'?'设计工具':item.topic;
+}
+function inDomain(item,domain){
+  return domain.dataset.domain===projectDomain(item)||
+    tasks.some(t=>t.dataset.parent===domain.dataset.cat&&matchesTask(item,t.dataset.step));
+}
 function matchesTask(item,step){return !!projectTasks[step]?.includes(item.repo)}
 const projectSymbols=new Map([['Skill','tune'],['Skill 合集','package'],['MCP','plugin'],['组件库','box'],
     ['独立应用','monitor'],['素材库','image'],['工具包','package'],['命令行工具','terminal'],['工作流','map']]);
@@ -1864,7 +1922,7 @@ function projectIcon(kind=''){
 }
 function newsItem(item){
   const row=node('article','resource-card news-row'),key='gh:'+item.repo;
-  Object.assign(row.dataset,{topic:item.topic,library:'digest',key,basketId:key,kind:item.kind});
+  Object.assign(row.dataset,{topic:projectDomain(item),library:'digest',key,basketId:key,kind:item.kind});
   const top=node('div','card-top'),mark=node('span','mark'),identity=node('div','identity'),h=node('h3');
   mark.setAttribute('aria-hidden','true');
   mark.append(projectIcon(item.kind));
@@ -2017,7 +2075,7 @@ projects.forEach(projectRecord);
 const content=$('#content');
 const steps=categories.filter(b=>b.dataset.step);
 const aliases={research:'调研 用户调研 用户访谈',brief:'梳理需求 需求分析 理需求 理清需求',demo:'演示与视频',ui:'界面设计 设计界面 做界面 做设计 UI设计',motion:'制作动效 做动效 做交互 制作动画',
- build:'做还原 还原设计 还原设计稿 还原页面',review:'交付验收 做验收 验收 页面验收',model:'3D 三维',style:'找风格 视觉设计'};
+ build:'做还原 还原设计 还原设计稿 还原页面',review:'交付验收 做验收 验收 页面验收',model:'3D 三维',style:'找风格 视觉设计 视觉分割 品牌风格',styling:'样式 界面样式 组件样式 字体配色 样式精修'};
 const sectionOf=e=>e.library==='references'?'references':'work';
 const orderOf=b=>b?.dataset.order?.split(' ').filter(Boolean)||[];
 const belongs=(e,b)=>b.dataset.step?orderOf(b).includes(e.key):e.group===b.dataset.cat;
@@ -2027,7 +2085,8 @@ function fromHash(){
   const [section,filters]=location.hash.slice(1).split('?');
   const params=new URLSearchParams(filters||'');
   const legacy=params.get('cat')||section;
-  const step=steps.find(b=>b.dataset.step===(section.split('/')[1]||params.get('task')));
+  const route=section.split('/')[1]||params.get('task')||legacy;
+  const step=steps.find(b=>b.dataset.step===(route==='product'?'tools':route));
   const old=categories.find(b=>b.dataset.cat===legacy);
   library=section==='references'||['group-7','effects','inspo','world','spec','group-8'].includes(legacy)||params.get('task')==='ideas'?'references':'work';
   category=library==='work'?(step?.dataset.cat||old?.dataset.cat||'all'):'all';
@@ -2081,7 +2140,9 @@ function queryFor(value){
   const clean=phrase.replace(/^(找一下|做一个|制作一个|找一个|做个|找个|做|找|把|制作|生成)/,'');
   const step=steps.find(b=>[categoryName(b.dataset.cat),...(aliases[b.dataset.step]||'').split(' ').filter(Boolean)]
     .some(t=>phrase===normalize(t)||clean===normalize(t)));
-  const picks=topics.find(([re])=>re.test(phrase))?.[1].split(' ')||[];
+  const picks=clean==='产品设计'
+    ?designTasks.filter(b=>['brief','plan'].includes(b.dataset.step)).flatMap(orderOf)
+    :topics.find(([re])=>re.test(phrase))?.[1].split(' ')||[];
   const keys=value.toLowerCase().trim().replace(/^(我想要?|我要|请帮我|帮我|如何|怎么|我需要|给我|想要)/,'').replace(/^(找一下|做一个|制作一个|找一个|做个|找个|做|找|把|制作|生成)/,'').split(/\s+|转成?|生成|变成|还原成|做成|[，,、]|的/).map(normalize).filter(Boolean);
   return {step,raw,keys,picks,phrase};
 }
@@ -2096,7 +2157,7 @@ function applyLibrary(){
   const pool=q?cards.filter(e=>matches(e,query)):cards;
   const matchedProjects=q?projects.filter(item=>paperMatches(item,q)||
     (query.step?.dataset.parent&&matchesTask(item,query.step.dataset.step))||
-    query.step?.dataset.domain===item.topic):projects;
+    (query.step?.dataset.domain&&inDomain(item,query.step))):projects;
   const totals=Object.fromEntries(tabs.map(t=>[t.dataset.target,pool.filter(e=>sectionOf(e)===t.dataset.target).length]));
   totals.work+=matchedProjects.length;
   const bestMatch=q&&(pool.find(e=>normalize(e.title)===query.raw)||records.get(query.picks[0]));
@@ -2121,12 +2182,16 @@ function applyLibrary(){
   $('.sidebar').hidden=!catalog;
   $('#sortBar').hidden=refs;
   for(const b of sortOptions)b.setAttribute('aria-pressed',b.dataset.sort===sortBy);
-  $('#tasks').hidden=!catalog||!domain;
+  const design=domain?.dataset.cat==='tools';
+  const expanded=design&&wideNav.matches;
+  $('#tasks').hidden=!catalog||!domain||expanded;
+  $('#tasks').classList.toggle('design-tasks',design);
   $('#domainAll').setAttribute('aria-pressed',!parent);
   $('#domainAll').onclick=()=>domain.click();
   for(const b of categories){
-    const key=b.dataset.cat,selected=key===active||key===parent;
-    b.hidden=key!=='all'&&(b.dataset.lib!==scope||!!b.dataset.parent&&b.dataset.parent!==domain?.dataset.cat);
+    const key=b.dataset.cat,selected=key===active||key===parent&&!expanded;
+    const pinned=wideNav.matches&&b.dataset.parent==='tools';
+    b.hidden=key!=='all'&&(b.dataset.lib!==scope||!pinned&&!!b.dataset.parent&&b.dataset.parent!==domain?.dataset.cat);
     b.classList.toggle('active',selected);
     b.setAttribute('aria-pressed',selected);
   }
@@ -2139,7 +2204,7 @@ function applyLibrary(){
     else skills.sort((a,b)=>(b.stars??-1)-(a.stars??-1));
   }
   const scopedProjects=refs?[]:matchedProjects.filter(item=>
-    (!domain||item.topic===domain.dataset.domain)&&(!parent||matchesTask(item,current.dataset.step)));
+    !domain||(parent?matchesTask(item,current.dataset.step):inDomain(item,domain)));
   const available=mode=>mode==='all'||skills.some(e=>fitsMode(e,mode))||scopedProjects.some(item=>fitsMode(item,mode));
   if(catalog&&!available(trigger))trigger='all';
   const mode=catalog?trigger:'all';
@@ -2173,7 +2238,10 @@ function applyLibrary(){
   drawPaper();
   if(!digest.hidden)refreshPaper();
 
-  $('#heading').textContent=q?'搜索结果':refs?'灵感与参考':categoryName(parent||active);
+  $('#heading').textContent=q?'搜索结果':refs?'灵感与参考':categoryName(expanded?active:parent||active);
+  const hint=$('#taskHint');
+  hint.textContent=current?.dataset.hint||'';
+  hint.hidden=!catalog||!hint.textContent;
   $('#count').textContent=(q||refs)?totals[scope]+' 项':'';
   $('#clear').hidden=!input.value;
   $('#empty').hidden=!!(filtered.length||visibleProjects.length);
@@ -2251,6 +2319,7 @@ $('#clear').onclick=()=>focusSearch(true);
 $('#find').onclick=()=>focusSearch();
 $('#stopSearch').onclick=closeSearch;
 window.addEventListener('hashchange',()=>{hideSearch();fromHash();refresh(false)});
+wideNav.addEventListener('change',()=>{placeDesignTasks();applyLibrary();collapseNav()});
 window.addEventListener('pageshow',()=>{applyLibrary();collapseNav()});
 new ResizeObserver(()=>{
   if(nav.clientWidth&&!$('.sidebar').classList.contains('unfold'))collapseNav();
@@ -2442,7 +2511,10 @@ function showDetail(key,back=false){
     b.classList.remove('copied');
     b.querySelector('span').textContent=b.dataset.label;
   });
-  $('#detailType').textContent=[entry.kind,entry.project?.topic||categoryName(entry.group)].filter(Boolean).join(' · ');
+  const task=!input.value.trim()&&tasks.find(t=>t.dataset.cat===category);
+  const inTask=task&&(entry.project?matchesTask(entry.project,task.dataset.step):belongs(entry,task));
+  const context=inTask?categoryName(category):entry.project?projectDomain(entry.project):categoryName(entry.group);
+  $('#detailType').textContent=[entry.kind,context].filter(Boolean).join(' · ');
   $('#detailBody').replaceChildren(copy);
   $('#prevDetail').hidden=path.length===1;
   showSuggestions(entry);
