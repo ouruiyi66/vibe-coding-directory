@@ -8,12 +8,12 @@
 
 ## 设计资源
 
-先选领域和任务，再选择排序。已收录的 53 项技能和工具排在前面，GitHub 动态单独列在后面。单列与双列布局适用于两个分组，浏览器会保存布局偏好。
+直接选择任务，再选择排序。已收录的 53 项技能和工具排在前面，GitHub 动态单独列在后面。单列与双列布局适用于两个分组，浏览器会保存布局偏好。
 
-- **[星标最多](https://ouruiyi66.github.io/vibe-coding-directory/#work/tools)** 默认按仓库星数降序排列，同一仓库的技能共用星数。无星数的资源排在末尾。
-- **[最近更新](https://ouruiyi66.github.io/vibe-coding-directory/#work/tools?sort=recent)** 将星数换为日期。技能和工具按本站首次收录时间排序，以资源首次出现在目录的 Git 提交时间为准。GitHub 项目按最近推送时间排序，可在详情弹窗里查看提交记录。时间使用北京时间。
+- **[星标最多](https://ouruiyi66.github.io/vibe-coding-directory/#work/all)** 默认按仓库星数降序排列，同一仓库的技能共用星数。无星数的资源排在末尾。
+- **[最近更新](https://ouruiyi66.github.io/vibe-coding-directory/#work/all?sort=recent)** 将星数换为日期。技能和工具按本站首次收录时间排序，以资源首次出现在目录的 Git 提交时间为准。GitHub 项目按最近推送时间排序，可在详情弹窗里查看提交记录。时间使用北京时间。
 
-新增人工收录条目时，请在 index.html 的 `published` 日期表中登记资源编号和上线时间。自动筛选的项目默认出现在所属领域的「全部」下，确认适合具体任务后再补充 `projectTasks` 映射。GitHub 仍单独筛选产品设计项目以保留发现名额，展示时并入「设计工具」。原有的产品设计链接会打开设计工具总览，搜索「产品设计」可找到原有的需求和方案资源。
+新增人工收录条目时，请在 index.html 的 `published` 日期表中登记资源编号和上线时间。自动筛选保留原有主题配额，页面优先按 `projectTasks` 中的人工归属显示，未指定的项目按 `defaultTask` 归类。
 
 ## GitHub 自动更新
 
@@ -25,12 +25,22 @@
 
 ## 按任务找资源
 
-桌面侧栏直接列出设计任务。手机端点「设计工具」后可以选任务。各任务均可按星标或最近更新排序。
+桌面侧栏直接列出十个任务，手机端可横滑或展开查看。各任务均可按星标或最近更新排序。
 
-- **设计工具** 包括需求梳理、方案推演、[页面设计](https://ouruiyi66.github.io/vibe-coding-directory/#work/ui)、[视觉设计](https://ouruiyi66.github.io/vibe-coding-directory/#work/style)、三维制作和演示视频。搭布局、补状态选「页面设计」，定风格、搭配颜色和字体、精修图标与组件选「视觉设计」。
-- **用户研究** 包括案例调研、访谈准备和访谈分析。
-- **用户体验** 包括体验走查和测试验收。
-- **前端交互** 包括交互动效、设计还原和开发协作。
+| 任务 | 适用场景 |
+| --- | --- |
+| [需求梳理](https://ouruiyi66.github.io/vibe-coding-directory/#work/brief) | 梳理业务流程，明确需求和验收条件 |
+| [用户研究](https://ouruiyi66.github.io/vibe-coding-directory/#work/research) | 调研竞品、准备访谈、从反馈中提炼需求 |
+| [页面设计](https://ouruiyi66.github.io/vibe-coding-directory/#work/ui) | 安排页面布局，补齐加载、空白和报错状态 |
+| [视觉设计](https://ouruiyi66.github.io/vibe-coding-directory/#work/style) | 定风格，搭配颜色和字体，精修图标与组件 |
+| [交互动效](https://ouruiyi66.github.io/vibe-coding-directory/#work/motion) | 设计点击反馈、页面转场和滚动动画 |
+| [三维制作](https://ouruiyi66.github.io/vibe-coding-directory/#work/model) | 建模、布光，制作三维场景 |
+| [演示视频](https://ouruiyi66.github.io/vibe-coding-directory/#work/demo) | 制作演示文稿、产品短片和操作演示 |
+| [设计还原](https://ouruiyi66.github.io/vibe-coding-directory/#work/build) | 把设计稿做成网页，对照原稿检查还原效果 |
+| [设计走查](https://ouruiyi66.github.io/vibe-coding-directory/#work/audit) | 检查操作是否顺畅、哪里容易误触，以及无障碍体验 |
+| [开发协作](https://ouruiyi66.github.io/vibe-coding-directory/#work/dev) | 看懂架构、排查故障、编写自动化测试 |
+
+原「用户体验」链接会打开「设计走查」。原「方案推演」链接会打开「需求梳理」，搜索「方案推演」可找回原有七项资源。
 
 每个步骤直接展示相关技能、工具和 GitHub 项目。同一资源可出现在多个步骤。点「怎么选」按场景比较，在「全部资源」中可点「随便逛逛」。按 `/` 搜索名称和用途，例如「按钮动效」「界面优化」「设计验收」。按 Esc 退出搜索。
 
