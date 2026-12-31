@@ -7,7 +7,7 @@
 先选领域和任务，再选择排序。已收录的 53 项技能和工具排在前面，GitHub 动态单独列在后面。单列与双列布局适用于两个分组，浏览器会保存布局偏好。
 
 - **[星标最多](https://ouruiyi66.github.io/vibe-coding-directory/#work/tools)** 默认按仓库星数降序排列，同一仓库的技能共用星数。无星数的资源排在末尾。
-- **[最近更新](https://ouruiyi66.github.io/vibe-coding-directory/#work/tools?sort=recent)** 将星数换为日期。技能和工具按本站首次收录时间排序，以资源首次出现在目录的 Git 提交时间为准。GitHub 项目按最近推送时间排序，点击日期可查看提交记录。时间使用北京时间。
+- **[最近更新](https://ouruiyi66.github.io/vibe-coding-directory/#work/tools?sort=recent)** 将星数换为日期。技能和工具按本站首次收录时间排序，以资源首次出现在目录的 Git 提交时间为准。GitHub 项目按最近推送时间排序，可在详情弹窗里查看提交记录。时间使用北京时间。
 
 新增人工收录条目时，请在 index.html 的 `published` 日期表中登记资源编号和上线时间。自动筛选的项目默认出现在所属领域的「全部」下，确认适合具体任务后再补充 `projectTasks` 映射。
 
@@ -17,7 +17,7 @@
 
 在线版先展示内置快照。[Sync design activity](https://github.com/ouruiyi66/vibe-coding-directory/actions/workflows/digest-live.yml) 在每小时第 47 分钟读取当期项目的推送时间和星数，只将 live.json 发布到独立的 digest-data 分支。打开 GitHub 项目区时尝试同步，保持可见时每小时检查一次，也可以点「刷新动态」直接查询 GitHub。遇到限流或断网时保留已有数据。离线打开 HTML 时只读取快照。
 
-项目按主要使用方式标注类型，如 Skill、Skill 合集、MCP、插件、组件库和独立应用。已核对的类型保存在 `REVIEWED_TYPES`。每日新增项目按仓库简介识别，信息不足时显示「待分类」。类型可搜索，也会参与「全部资源」中的类型筛选。「新」单独标记近 60 天内创建的仓库。每日任务筛选近 60 天内创建的项目，按主题、许可信息、星数和重复性过滤，控制各领域数量。点「复制」获取 Codex 接入指令，或点 ＋ 与技能一起收集。项目本身不会自动安装。维护跟踪清单和筛选规则请查看 [.github/scripts/refresh_digest.py](.github/scripts/refresh_digest.py)。
+项目按主要使用方式标注类型，如 Skill、Skill 合集、MCP、插件、组件库和独立应用。已核对的类型保存在 `REVIEWED_TYPES`。每日新增项目按仓库简介识别，信息不足时显示「待分类」。类型可搜索，也会参与「全部资源」中的类型筛选。「新」单独标记近 60 天内创建的仓库。每日任务筛选近 60 天内创建的项目，按主题、许可信息、星数和重复性过滤，控制各领域数量。点击项目先在站内查看用途和接入方式，从详情中打开 GitHub 仓库或提交记录。点「复制」获取 Codex 接入指令，或点 ＋ 与技能一起收集。项目本身不会自动安装。维护跟踪清单和筛选规则请查看 [.github/scripts/refresh_digest.py](.github/scripts/refresh_digest.py)。
 
 ## 按任务找资源
 
