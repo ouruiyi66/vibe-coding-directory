@@ -2,6 +2,10 @@
 
 [打开在线目录](https://ouruiyi66.github.io/vibe-coding-directory/) 或下载 [index.html](index.html) 在浏览器打开。目录无需安装依赖，访问外部资源需要联网。
 
+## 外观
+
+默认跟随系统，系统切换浅色或深色时页面同步更新。点导航栏右上角的「外观」可固定浅色或深色，也可以恢复「跟随系统」。窄屏只显示当前模式的图标。选择保存在当前浏览器中，禁用本地存储时仅本次有效。
+
 ## 设计资源
 
 先选领域和任务，再选择排序。已收录的 53 项技能和工具排在前面，GitHub 动态单独列在后面。单列与双列布局适用于两个分组，浏览器会保存布局偏好。
@@ -48,7 +52,7 @@
 
 [Figma to HTML](https://github.com/ouruiyi66/figma-to-html-skill) 支持[下载公开版 ZIP](https://github.com/ouruiyi66/figma-to-html-skill/archive/refs/heads/main.zip)。
 
-页面内嵌的 Lucide 图标许可信息见 HTML 文件末尾。
+浅色使用 Lucide 线框图标，深色使用 IBM Carbon 图标。两套 SVG 均内嵌，许可信息见 HTML 文件末尾。
 
 
 ## 合集明细
